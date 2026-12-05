@@ -1,0 +1,77 @@
+{
+  "totalPdfsFound": 390,
+  "uniqueLessonsProcessed": 387,
+  "duplicates": [
+    {
+      "lesson": 110,
+      "chosen": "File 106-110/VT_110 (1).pdf",
+      "all": [
+        "File 106-110/VT_110 (1).pdf",
+        "File 106-110/VT_110.pdf"
+      ]
+    },
+    {
+      "lesson": 164,
+      "chosen": "File 161-165/VT_164 (1).pdf",
+      "all": [
+        "File 161-165/VT_164 (1).pdf",
+        "File 161-165/VT_164.pdf"
+      ]
+    },
+    {
+      "lesson": 309,
+      "chosen": "File 306-310/309(1).pdf",
+      "all": [
+        "File 306-310/309(1).pdf",
+        "File 306-310/309.pdf"
+      ]
+    }
+  ],
+  "lessonsWithWarnings": [
+    {
+      "lesson": 16,
+      "status": "converted",
+      "file": "VT-016.md",
+      "words": 11,
+      "warnings": [
+        "empty_meaning:Perambulate"
+      ]
+    },
+    {
+      "lesson": 145,
+      "status": "converted",
+      "file": "VT-145.md",
+      "words": 11,
+      "warnings": [
+        "empty_meaning:Reluctant"
+      ]
+    },
+    {
+      "lesson": 207,
+      "status": "converted",
+      "file": "VT-207.md",
+      "words": 12,
+      "warnings": [
+        "empty_meaning:Initiate"
+      ]
+    },
+    {
+      "lesson": 261,
+      "status": "converted",
+      "file": "VT-261.md",
+      "words": 10,
+      "warnings": [
+        "empty_meaning:Development"
+      ]
+    },
+    {
+      "lesson": 378,
+      "status": "converted",
+      "file": "VT-378.md",
+      "words": 12,
+      "warnings": [
+        "empty_meaning:Ancestor"
+      ]
+    }
+  ]
+}

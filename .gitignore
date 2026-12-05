@@ -1,0 +1,9 @@
+node_modules
+dist
+.pydeps
+.venv
+.DS_Store
+*.log
+.vercel
+__pycache__/
+*.pyc

@@ -1,0 +1,7 @@
+.pydeps
+.venv
+node_modules
+dist
+docs
+scripts
+*.log
