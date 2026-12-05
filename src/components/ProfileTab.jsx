@@ -54,21 +54,6 @@ export default function ProfileTab({
       .slice(0, 25);
   }, [allWords, wordQuery]);
 
-  const exportAnkiCsv = () => {
-    const rows = allWords.map((w) => {
-      const front = `${w.word}${w.pronunciationBn && w.pronunciationBn !== '—' ? ` (${w.pronunciationBn})` : ''}`;
-      const back = `${w.meaningBn}`;
-      return `"${front.replace(/"/g, '""')}","${back.replace(/"/g, '""')}"`;
-    });
-    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'vocabulary-trainer-anki.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="mx-auto max-w-lg space-y-4 pb-24">
       {/* Rank & Stats Banner */}
@@ -247,13 +232,6 @@ export default function ProfileTab({
         </div>
 
         <div className="flex flex-wrap gap-2 pt-2">
-          <button
-            type="button"
-            onClick={exportAnkiCsv}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 py-2 text-xs font-bold dark:border-slate-700"
-          >
-            <Download className="h-3.5 w-3.5" /> Anki CSV
-          </button>
           <button
             type="button"
             onClick={onExportBackup}
