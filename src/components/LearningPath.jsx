@@ -62,7 +62,7 @@ export default function LearningPath({
               {tierMeta.title}
             </div>
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              {tierDoneCount.done}/{tierDoneCount.total} lessons · {tierMeta.subtitle}
+              {tierDoneCount.done} of {tierDoneCount.total} lessons completed
             </div>
           </div>
           <ChevronDown
@@ -136,7 +136,7 @@ export default function LearningPath({
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="text-[11px] font-extrabold uppercase tracking-wider text-white/85">
-                    Unit {unit.number} · {completedInUnit}/{unit.lessons.length} done
+                    Unit {unit.number} ({completedInUnit}/{unit.lessons.length})
                   </div>
                   <h2 className="truncate text-lg font-black tracking-tight">{unit.title}</h2>
                 </div>
@@ -259,26 +259,50 @@ export default function LearningPath({
                       </div>
                     </div>
 
-                    {/* Duolingo Floating Start Popover */}
+                    {/* Floating Lesson Start Card */}
                     {isSelected && (
                       <div className="my-2 w-full max-w-sm rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900">
                         <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                              {lesson.label} · {lesson.wordCount} words
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                {lesson.label}
+                              </span>
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                {lesson.wordCount} words
+                              </span>
                             </div>
-                            <div className="mt-0.5 text-sm font-black text-slate-900 dark:text-white">
-                              {lesson.title}
-                            </div>
-                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+
+                            <p className="mt-1.5 line-clamp-2 text-[13px] font-bold leading-relaxed text-slate-800 dark:text-slate-100">
                               {lesson.snippetBn}
                             </p>
+
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                              {lesson.title
+                                .split('·')
+                                .map((w) => w.trim())
+                                .filter(Boolean)
+                                .slice(0, 3)
+                                .map((word) => (
+                                  <span
+                                    key={word}
+                                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                  >
+                                    {word}
+                                  </span>
+                                ))}
+                              {lesson.wordCount > 3 && (
+                                <span className="text-[10px] font-bold text-slate-400">
+                                  +{lesson.wordCount - 3} more
+                                </span>
+                              )}
+                            </div>
                           </div>
 
                           <button
                             type="button"
                             onClick={() => onOpenReadFlow(lesson.id)}
-                            title="Open in ReadFlow"
+                            title="Read story"
                             className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
                           >
                             <BookOpen className="h-4 w-4" />
@@ -290,36 +314,30 @@ export default function LearningPath({
                             Finish the previous lesson (or use Jump / Free Explore in Profile) to unlock.
                           </div>
                         ) : (
-                          <div className="mt-3 space-y-2">
+                          <div className="mt-3.5">
                             <button
                               type="button"
                               onClick={() => onStartUnifiedLesson(lesson, prog.isComplete && !prog.isLegendary ? 'legendary' : 'unified')}
-                              className={`flex w-full items-center justify-center gap-2 rounded-xl border-b-4 py-3 text-sm font-black text-white shadow-xs active:translate-y-[2px] ${
+                              className={`flex w-full items-center justify-center gap-2 rounded-xl border-b-4 py-3 text-sm font-black shadow-xs active:translate-y-[2px] ${
                                 prog.isComplete && !prog.isLegendary
                                   ? 'border-amber-600 bg-amber-400 text-amber-950'
-                                  : 'border-emerald-700 bg-emerald-500 hover:bg-emerald-600'
+                                  : 'border-emerald-700 bg-emerald-500 text-white hover:bg-emerald-600'
                               }`}
                             >
                               {prog.isComplete && !prog.isLegendary ? (
                                 <>
                                   <Crown className="h-4 w-4" />
-                                  <span>LEGENDARY CHALLENGE (+50 XP)</span>
+                                  <span>Legendary Challenge (+50 XP)</span>
                                 </>
                               ) : (
                                 <>
                                   <Play className="h-4 w-4 fill-current" />
                                   <span>
-                                    {prog.isComplete
-                                      ? 'PRACTICE AGAIN (+25 XP)'
-                                      : `START LESSON · PREP → STORY → QUIZ`}
+                                    {prog.isComplete ? 'Practice Again (+25 XP)' : 'Start Lesson'}
                                   </span>
                                 </>
                               )}
                             </button>
-
-                            <div className="text-center text-[11px] font-semibold text-slate-400">
-                              Includes Word Prep (শব্দ-প্রস্তুতি) · ReadFlow Story · Active Drills
-                            </div>
                           </div>
                         )}
                       </div>

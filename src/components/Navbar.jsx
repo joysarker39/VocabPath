@@ -2,7 +2,7 @@ import { Map, BookOpen, Dumbbell, User, Flame, Zap, Heart } from 'lucide-react';
 
 const TABS = [
   { id: 'path', label: 'Path', bn: 'পাঠ', icon: Map },
-  { id: 'readflow', label: 'ReadFlow', bn: 'গল্প', icon: BookOpen },
+  { id: 'readflow', label: 'Stories', bn: 'গল্প', icon: BookOpen },
   { id: 'practice', label: 'Practice', bn: 'অনুশীলন', icon: Dumbbell },
   { id: 'profile', label: 'Profile', bn: 'প্রোফাইল', icon: User },
 ];

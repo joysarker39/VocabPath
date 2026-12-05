@@ -97,11 +97,11 @@ export default function ReadFlowTab({
       <div className="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white shadow-sm">
         <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white/85">
           <BookOpen className="h-4 w-4" />
-          <span>ReadFlow · গল্পে গল্পে পড়া</span>
+          <span>গল্পে গল্পে পড়া</span>
         </div>
-        <h1 className="mt-1 text-lg font-black">Read Bilingual Stories Anytime</h1>
+        <h1 className="mt-1 text-lg font-black">Stories</h1>
         <p className="mt-0.5 text-xs text-white/90">
-          Tap any story to read with inline Bangla meanings &amp; instant pronunciation.
+          Tap any story to read with inline Bangla meanings and pronunciation.
         </p>
       </div>
 
@@ -176,7 +176,7 @@ export default function ReadFlowTab({
                   </span>
                 </div>
                 <div className="mt-0.5 truncate text-sm font-black text-slate-900 dark:text-white">
-                  {lesson.title}
+                  {lesson.title.split('·').map((w) => w.trim()).filter(Boolean).join(', ')}
                 </div>
                 <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
                   {lesson.snippetBn}

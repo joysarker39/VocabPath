@@ -103,7 +103,7 @@ export default function InteractiveStoryBody({
             <button
               type="button"
               onClick={() => setInlineGlosses(!inlineGlosses)}
-              title="Show Bangla meaning inline next to English words (Pathdhara ReadFlow)"
+              title="Show Bangla meaning inline next to English words"
               className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
                 inlineGlosses
                   ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'

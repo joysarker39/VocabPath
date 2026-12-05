@@ -262,7 +262,10 @@ function parseStories(body, lessonId) {
 function extractStorySnippet(stories) {
   const raw = (stories[0]?.text || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   const firstSent = raw.split(/[।.!?]/)[0]?.trim() || raw;
-  return firstSent.length > 68 ? `${firstSent.slice(0, 65).trim()}…` : firstSent;
+  if (firstSent.length <= 82) return firstSent;
+  const cut = firstSent.slice(0, 82);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}…`;
 }
 
 function main() {

@@ -159,7 +159,7 @@ export default function App() {
       sessionKey: `unified-${lesson.id}-${Date.now()}`,
       kind: mode === 'legendary' ? 'legendary' : 'unified',
       lesson,
-      title: `${lesson.label} · ${lesson.title}`,
+      title: lesson.label,
       xpReward: mode === 'legendary' ? LEGENDARY_STAGE.xp : 25,
     });
   };
@@ -188,7 +188,7 @@ export default function App() {
     setActiveSession({
       sessionKey: `refill-${Date.now()}`,
       kind: 'refill',
-      title: 'Practice to Restore Heart ❤️',
+      title: 'Practice to Restore a Heart',
       xpReward: 15,
     });
   };

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:36:03.442Z",
+  "generatedAt": "2026-12-05T16:41:31.869Z",
   "lessons": [
     {
       "id": 295,
@@ -133,7 +133,7 @@
     {
       "id": 239,
       "title": "Bound · Purported · Surfaced",
-      "snippetBn": "রাশিয়া Bound আজারবাইজানের প্লেন বিধ্বস্ত হয়ে ৪০ জনের মতো নিহত হ…",
+      "snippetBn": "রাশিয়া Bound আজারবাইজানের প্লেন বিধ্বস্ত হয়ে ৪০ জনের মতো নিহত হয়েছেন",
       "theme": "Nature & Climate",
       "avgZipf": 3.771,
       "easeScore": 3.731,
@@ -289,7 +289,7 @@
     {
       "id": 84,
       "title": "Contemplate · Subsequently · Circumstances",
-      "snippetBn": "ইরানের ইসরাইলে হামলার পর আমেরিকা এবং ইসরাইল contemplate করছেন Sub…",
+      "snippetBn": "ইরানের ইসরাইলে হামলার পর আমেরিকা এবং ইসরাইল contemplate করছেন Subsequently তারা…",
       "theme": "Everyday Stories",
       "avgZipf": 3.663,
       "easeScore": 3.663,
@@ -400,7 +400,7 @@
     {
       "id": 267,
       "title": "Perimeter · Keen · Sustain",
-      "snippetBn": "বাংলাদেশ এবং ভারতের মধ্যে প্রায় ৪,০৯৬ কিলোমিটার Perimeter য়ের দ…",
+      "snippetBn": "বাংলাদেশ এবং ভারতের মধ্যে প্রায় ৪,০৯৬ কিলোমিটার Perimeter য়ের দীর্ঘ সীমান্ত…",
       "theme": "Politics & Economy",
       "avgZipf": 3.688,
       "easeScore": 3.648,
@@ -556,7 +556,7 @@
     {
       "id": 250,
       "title": "Progressive · Liberal · Cacophony",
-      "snippetBn": "ইউরোপকে আমরা Progressive অঞ্চল হিসেবেই চিনে থাকি তবে বর্তমানে এই…",
+      "snippetBn": "ইউরোপকে আমরা Progressive অঞ্চল হিসেবেই চিনে থাকি তবে বর্তমানে এই Liberal অঞ্চলে…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.645,
       "easeScore": 3.645,
@@ -676,7 +676,7 @@
     {
       "id": 305,
       "title": "Acclaimed · Novelist · Precursor",
-      "snippetBn": "শরৎচন্দ্র চট্টোপাধ্যায় ছিলেন একজন Acclaimed Novelist এবং বাংলা স…",
+      "snippetBn": "শরৎচন্দ্র চট্টোপাধ্যায় ছিলেন একজন Acclaimed Novelist এবং বাংলা সাহিত্যের অন্যতম…",
       "theme": "Culture & Sports",
       "avgZipf": 3.635,
       "easeScore": 3.635,
@@ -787,7 +787,7 @@
     {
       "id": 370,
       "title": "Miniature · Inaugural · Prototype",
-      "snippetBn": "চীনের কিছু বিজ্ঞানী মঙ্গলগ্রহে অভিযানের জন্য Miniature হেলিকপ্টার…",
+      "snippetBn": "চীনের কিছু বিজ্ঞানী মঙ্গলগ্রহে অভিযানের জন্য Miniature হেলিকপ্টার তৈরি করেছে",
       "theme": "Science & Tech",
       "avgZipf": 3.633,
       "easeScore": 3.633,
@@ -889,7 +889,7 @@
     {
       "id": 362,
       "title": "Unravel · Look into · Plausible",
-      "snippetBn": "ইংল্যান্ডে অক্সফোর্ডশায়ারের পুলিশ একটি খুনের রহস্যের Unravel করা…",
+      "snippetBn": "ইংল্যান্ডে অক্সফোর্ডশায়ারের পুলিশ একটি খুনের রহস্যের Unravel করার জন্য তদন্তে…",
       "theme": "Law & Justice",
       "avgZipf": 3.624,
       "easeScore": 3.624,
@@ -1000,7 +1000,7 @@
     {
       "id": 312,
       "title": "Sighting · Crescent · Emerge",
-      "snippetBn": "ইসলামিক ক্যালেন্ডারের ৯ম মাস হচ্ছে “রমজান মাস” আকাশে চাঁদ Sightin…",
+      "snippetBn": "ইসলামিক ক্যালেন্ডারের ৯ম মাস হচ্ছে “রমজান মাস” আকাশে চাঁদ Sighting এর মাধ্যমে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.609,
       "easeScore": 3.609,
@@ -1231,7 +1231,7 @@
     {
       "id": 244,
       "title": "Raconteur · Saga · Cannibal",
-      "snippetBn": "Raconteur দের মুখে আমরা বিভিন্ন Saga তে নরখাদকের কথা শুনেছি, যারা…",
+      "snippetBn": "Raconteur দের মুখে আমরা বিভিন্ন Saga তে নরখাদকের কথা শুনেছি, যারা মানুষের মাংস…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.575,
       "easeScore": 3.575,
@@ -1618,7 +1618,7 @@
     {
       "id": 325,
       "title": "Entrance · Barrage · Navigability",
-      "snippetBn": "তিস্তা নদীর বাংলাদেশে Entrance পথে ভারতের তৈরী Barrage এর কারণে ন…",
+      "snippetBn": "তিস্তা নদীর বাংলাদেশে Entrance পথে ভারতের তৈরী Barrage এর কারণে নদীর Navigability…",
       "theme": "Politics & Economy",
       "avgZipf": 3.553,
       "easeScore": 3.553,
@@ -2032,7 +2032,7 @@
     {
       "id": 117,
       "title": "Arable · Roughly · Vast",
-      "snippetBn": "বাংলাদেশে ৮১১০০০০ হেক্টর arable জমি আছে যা বাংলাদেশের মোট জমির ro…",
+      "snippetBn": "বাংলাদেশে ৮১১০০০০ হেক্টর arable জমি আছে যা বাংলাদেশের মোট জমির roughly ৬২% প্রতি…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.543,
       "easeScore": 3.543,
@@ -2143,7 +2143,7 @@
     {
       "id": 218,
       "title": "Debris · Scattered · Framework",
-      "snippetBn": "মহাকাশ অভিযানের জন্য যে রকেট উৎক্ষেপণ করা হয় তার নিচের অংশ উৎক্ষ…",
+      "snippetBn": "মহাকাশ অভিযানের জন্য যে রকেট উৎক্ষেপণ করা হয় তার নিচের অংশ উৎক্ষেপণের কিছুক্ষন…",
       "theme": "Science & Tech",
       "avgZipf": 3.539,
       "easeScore": 3.539,
@@ -2605,7 +2605,7 @@
     {
       "id": 262,
       "title": "Suburb · Ferocious · Mansion",
-      "snippetBn": "আমেরিকার লস তঅ্যাঞ্জেলস ও তার Suburb এরিয়াতে Ferocious আগুনে প্র…",
+      "snippetBn": "আমেরিকার লস তঅ্যাঞ্জেলস ও তার Suburb এরিয়াতে Ferocious আগুনে প্রায় ১০০০০…",
       "theme": "Nature & Climate",
       "avgZipf": 3.494,
       "easeScore": 3.494,
@@ -2725,7 +2725,7 @@
     {
       "id": 272,
       "title": "Assailant · Intruder · Tortuous",
-      "snippetBn": "বলিউড অভিনেতা সাইফ আলী খানের উপর একজন Assailant রাতের অন্ধকারে হা…",
+      "snippetBn": "বলিউড অভিনেতা সাইফ আলী খানের উপর একজন Assailant রাতের অন্ধকারে হামলা করেন",
       "theme": "Law & Justice",
       "avgZipf": 3.482,
       "easeScore": 3.482,
@@ -2854,7 +2854,7 @@
     {
       "id": 228,
       "title": "Militant · Trouble · Fanatic",
-      "snippetBn": "কয়েকজন Militant আমেরিকার একটি স্কুলে ঢুকে পরে, কোনো Trouble ছাড়…",
+      "snippetBn": "কয়েকজন Militant আমেরিকার একটি স্কুলে ঢুকে পরে, কোনো Trouble ছাড়াই তারা…",
       "theme": "Law & Justice",
       "avgZipf": 3.477,
       "easeScore": 3.477,
@@ -2974,7 +2974,7 @@
     {
       "id": 261,
       "title": "Jest · Haul · Development",
-      "snippetBn": "প্রায়ই Jest করে বলা হয় বাংলাদেশের একমাত্র সোনার খনি হচ্ছে “হযরত…",
+      "snippetBn": "প্রায়ই Jest করে বলা হয় বাংলাদেশের একমাত্র সোনার খনি হচ্ছে “হযরত শাহজালাল…",
       "theme": "Law & Justice",
       "avgZipf": 3.475,
       "easeScore": 3.475,
@@ -3085,7 +3085,7 @@
     {
       "id": 292,
       "title": "Bureaucrat · Barrier · Rampage",
-      "snippetBn": "একটি সুষ্ঠ নির্বাচন উপহার দেয়ার জন্য নির্বাচন কমিশন ও Bureaucrat…",
+      "snippetBn": "একটি সুষ্ঠ নির্বাচন উপহার দেয়ার জন্য নির্বাচন কমিশন ও Bureaucrat দের নানাবিধ…",
       "theme": "Politics & Economy",
       "avgZipf": 3.475,
       "easeScore": 3.475,
@@ -3214,7 +3214,7 @@
     {
       "id": 13,
       "title": "Eminent · Involuntary · Misconduct",
-      "snippetBn": "দেশের বর্তমান পরিস্থিতিতে ৩ জন eminent পুলিশ অফিসারকে involuntary…",
+      "snippetBn": "দেশের বর্তমান পরিস্থিতিতে ৩ জন eminent পুলিশ অফিসারকে involuntary অবসরে পাঠানো…",
       "theme": "Law & Justice",
       "avgZipf": 3.467,
       "easeScore": 3.467,
@@ -3334,7 +3334,7 @@
     {
       "id": 278,
       "title": "Outgoing · Convict · Pardon",
-      "snippetBn": "যুক্তরাষ্ট্রের outgoing প্রেসিডেন্ট জো বাইডেন তার বিদায় বেলায় ২…",
+      "snippetBn": "যুক্তরাষ্ট্রের outgoing প্রেসিডেন্ট জো বাইডেন তার বিদায় বেলায় ২৫০০ convict…",
       "theme": "Law & Justice",
       "avgZipf": 3.461,
       "easeScore": 3.461,
@@ -3454,7 +3454,7 @@
     {
       "id": 156,
       "title": "Readiness · Collaborate · Concerted",
-      "snippetBn": "ফিলিস্তিনি প্রেসিডেন্ট মাহমুদ আব্বাস জানিয়েছেন ডোনাল্ড ট্রাম্প আ…",
+      "snippetBn": "ফিলিস্তিনি প্রেসিডেন্ট মাহমুদ আব্বাস জানিয়েছেন ডোনাল্ড ট্রাম্প আমেরিকার ৪৭ তম…",
       "theme": "Politics & Economy",
       "avgZipf": 3.455,
       "easeScore": 3.455,
@@ -3565,7 +3565,7 @@
     {
       "id": 382,
       "title": "Affix · Adhesive · Occasion",
-      "snippetBn": "ডাকটিকিট হলো একটি ছোট কাগজ যা চিঠিপত্র বা পার্সেলের উপর Affix করা…",
+      "snippetBn": "ডাকটিকিট হলো একটি ছোট কাগজ যা চিঠিপত্র বা পার্সেলের উপর Affix করা হয়",
       "theme": "Nature & Climate",
       "avgZipf": 3.448,
       "easeScore": 3.448,
@@ -3814,7 +3814,7 @@
     {
       "id": 5,
       "title": "Impediment · Basin · Velocity",
-      "snippetBn": "বাংলাদেশের উন্নতির পথে বন্যা একটি impediment আমাদের দেশে স্বাভাবি…",
+      "snippetBn": "বাংলাদেশের উন্নতির পথে বন্যা একটি impediment আমাদের দেশে স্বাভাবিক সময়ে নদীর…",
       "theme": "Nature & Climate",
       "avgZipf": 3.413,
       "easeScore": 3.413,
@@ -3961,7 +3961,7 @@
     {
       "id": 127,
       "title": "Multilingual · Peripheral · Patriarchy",
-      "snippetBn": "বাংলাদেশে Multilingual মানুষের বসবাস, বেশিরভাগ মানুষ বাংলা ভাষায়…",
+      "snippetBn": "বাংলাদেশে Multilingual মানুষের বসবাস, বেশিরভাগ মানুষ বাংলা ভাষায় কথা বললেও…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.412,
       "easeScore": 3.412,
@@ -4192,7 +4192,7 @@
     {
       "id": 258,
       "title": "Veer · Collide · Concave",
-      "snippetBn": "সিরাজগঞ্জে গত শনিবার একটি মালবাহী গাড়ি হঠাৎ Veered হয়ে একটি সিএ…",
+      "snippetBn": "সিরাজগঞ্জে গত শনিবার একটি মালবাহী গাড়ি হঠাৎ Veered হয়ে একটি সিএনজির সাথে…",
       "theme": "Law & Justice",
       "avgZipf": 3.384,
       "easeScore": 3.384,
@@ -4321,7 +4321,7 @@
     {
       "id": 178,
       "title": "Stereotype · Animated · Exigent",
-      "snippetBn": "দৈনন্দিন জীবনে ব্যবসা, চাকরি কিংবা পড়াশোনার ক্ষেত্রে অনেককেই প্র…",
+      "snippetBn": "দৈনন্দিন জীবনে ব্যবসা, চাকরি কিংবা পড়াশোনার ক্ষেত্রে অনেককেই প্রেজেন্টেশন দিতে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.377,
       "easeScore": 3.377,
@@ -4432,7 +4432,7 @@
     {
       "id": 344,
       "title": "Nocturnal · Creature · Echolocation",
-      "snippetBn": "বাদুড় একটি Nocturnal Creature বাদুড় রাতের আঁধারে Echolocation এ…",
+      "snippetBn": "বাদুড় একটি Nocturnal Creature বাদুড় রাতের আঁধারে Echolocation এর মাধ্যমে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.376,
       "easeScore": 3.376,
@@ -4552,7 +4552,7 @@
     {
       "id": 169,
       "title": "Glacier · Stem from · Meander",
-      "snippetBn": "হিমালয়ের গঙ্গোত্রী Glacier থেকে Stemmed From হয়ে গঙ্গা নদী যখন…",
+      "snippetBn": "হিমালয়ের গঙ্গোত্রী Glacier থেকে Stemmed From হয়ে গঙ্গা নদী যখন ভারতের…",
       "theme": "Nature & Climate",
       "avgZipf": 3.374,
       "easeScore": 3.374,
@@ -4663,7 +4663,7 @@
     {
       "id": 274,
       "title": "Acquittal · Disfigure · Impeach",
-      "snippetBn": "বেসরকারি টিভি চ্যানেলের অনুষ্ঠান “খোলামেলা আলোচনা” তে বিরোধী দলের…",
+      "snippetBn": "বেসরকারি টিভি চ্যানেলের অনুষ্ঠান “খোলামেলা আলোচনা” তে বিরোধী দলের সাবেক এমপি…",
       "theme": "Politics & Economy",
       "avgZipf": 3.373,
       "easeScore": 3.373,
@@ -4774,7 +4774,7 @@
     {
       "id": 375,
       "title": "Axiom · Nomenclature · Astronaut",
-      "snippetBn": "২৫ জুন ২০২৫ তারিখে নাসা Axiom-4 নামে একটি মহাকাশ অভিযান পরিচালনা…",
+      "snippetBn": "২৫ জুন ২০২৫ তারিখে নাসা Axiom-4 নামে একটি মহাকাশ অভিযান পরিচালনা করেন",
       "theme": "Science & Tech",
       "avgZipf": 3.368,
       "easeScore": 3.368,
@@ -4903,7 +4903,7 @@
     {
       "id": 326,
       "title": "Devastating · Fatality · Skyscraper",
-      "snippetBn": "Devastating ভূমিকম্পে মিয়ানমার এবং থাইল্যান্ড সম্পূর্ণভাবে স্থবি…",
+      "snippetBn": "Devastating ভূমিকম্পে মিয়ানমার এবং থাইল্যান্ড সম্পূর্ণভাবে স্থবির হয়ে পড়েছিল",
       "theme": "Society & Daily Life",
       "avgZipf": 3.367,
       "easeScore": 3.367,
@@ -5032,7 +5032,7 @@
     {
       "id": 321,
       "title": "Pioneer · Envision · Endeavor",
-      "snippetBn": "বিল গেইটস টেকনোলজি জগতের একজন Pioneer ছাত্রজীবন থেকেই তার Envisio…",
+      "snippetBn": "বিল গেইটস টেকনোলজি জগতের একজন Pioneer ছাত্রজীবন থেকেই তার Envision ছিল পৃথিবীতে…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.362,
       "easeScore": 3.362,
@@ -5299,7 +5299,7 @@
     {
       "id": 374,
       "title": "Stranded · Around the clock · Sentinel",
-      "snippetBn": "যুক্তরাজ্যের F-35B নামের একটি Stranded যুদ্ধবিমান নিয়ে বেশ কিছু…",
+      "snippetBn": "যুক্তরাজ্যের F-35B নামের একটি Stranded যুদ্ধবিমান নিয়ে বেশ কিছু দিন ধরে আলোচনা…",
       "theme": "Politics & Economy",
       "avgZipf": 3.355,
       "easeScore": 3.355,
@@ -5419,7 +5419,7 @@
     {
       "id": 384,
       "title": "Catalyst · Immutable · Aspire",
-      "snippetBn": "মেট্রোরেল ঢাকাবাসীর জন্য চলাচলের Catalyst মাধ্যম হিসেবে প্রমাণিত…",
+      "snippetBn": "মেট্রোরেল ঢাকাবাসীর জন্য চলাচলের Catalyst মাধ্যম হিসেবে প্রমাণিত হয়েছে",
       "theme": "Society & Daily Life",
       "avgZipf": 3.35,
       "easeScore": 3.35,
@@ -5521,7 +5521,7 @@
     {
       "id": 153,
       "title": "Brazen · Reinforce · Unflinching",
-      "snippetBn": "উত্তর কোরিয়ার সর্বোচ্চ নেতা “কিম জং উন” তার Brazen ভাবের জন্য সা…",
+      "snippetBn": "উত্তর কোরিয়ার সর্বোচ্চ নেতা “কিম জং উন” তার Brazen ভাবের জন্য সারা বিশ্বে পরিচিত",
       "theme": "History & Geopolitics",
       "avgZipf": 3.348,
       "easeScore": 3.348,
@@ -5743,7 +5743,7 @@
     {
       "id": 358,
       "title": "Incessant · Root and branch · Cripple",
-      "snippetBn": "ভারতের মুম্বাইতে ২৬ মে ২০২৫ তারিখে যে পরিমাণ বৃষ্টি হয়েছে তা গত…",
+      "snippetBn": "ভারতের মুম্বাইতে ২৬ মে ২০২৫ তারিখে যে পরিমাণ বৃষ্টি হয়েছে তা গত ১০০ বছরের রেকর্ড…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.345,
       "easeScore": 3.345,
@@ -5854,7 +5854,7 @@
     {
       "id": 2,
       "title": "Uprising · Step Down · Interim",
-      "snippetBn": "Uprising এর মাধ্যমে শেখ হাসিনা সরকার Step Down করার পর Interim এক…",
+      "snippetBn": "Uprising এর মাধ্যমে শেখ হাসিনা সরকার Step Down করার পর Interim একটি সরকার গঠন করা…",
       "theme": "Nature & Climate",
       "avgZipf": 3.583,
       "easeScore": 3.343,
@@ -6061,7 +6061,7 @@
     {
       "id": 386,
       "title": "Premises · Neat and clean · Slipshod",
-      "snippetBn": "হাসপাতালের Premises সবসময় Neat and clean থাকা উচিত কিন্তু আমাদের…",
+      "snippetBn": "হাসপাতালের Premises সবসময় Neat and clean থাকা উচিত কিন্তু আমাদের দেশের অনেক…",
       "theme": "Health & Medicine",
       "avgZipf": 3.342,
       "easeScore": 3.342,
@@ -6208,7 +6208,7 @@
     {
       "id": 213,
       "title": "Rebel · Topple · Turbid",
-      "snippetBn": "সিরিয়ার Rebel গোষ্ঠীর কাছে সেদেশের চলমান সরকার বাশার আল আসাদের T…",
+      "snippetBn": "সিরিয়ার Rebel গোষ্ঠীর কাছে সেদেশের চলমান সরকার বাশার আল আসাদের Topple হয়েছে",
       "theme": "Politics & Economy",
       "avgZipf": 3.34,
       "easeScore": 3.34,
@@ -6328,7 +6328,7 @@
     {
       "id": 269,
       "title": "Utmost · Safeguard · Subversive",
-      "snippetBn": "বিশ্বের প্রভাবশালী দেশগুলো তাদের দেশের নিরাপত্তাকে Utmost গুরত্ব…",
+      "snippetBn": "বিশ্বের প্রভাবশালী দেশগুলো তাদের দেশের নিরাপত্তাকে Utmost গুরত্ব দেয়",
       "theme": "Nature & Climate",
       "avgZipf": 3.338,
       "easeScore": 3.338,
@@ -6550,7 +6550,7 @@
     {
       "id": 241,
       "title": "Depreciate · Tumble · Anonymous",
-      "snippetBn": "গত ২ বছর থেকে ডলারের মুল্যের বিপরীতে টাকার মুল্য নিয়মিত Deprecia…",
+      "snippetBn": "গত ২ বছর থেকে ডলারের মুল্যের বিপরীতে টাকার মুল্য নিয়মিত Depreciate হচ্ছে, নতুন…",
       "theme": "Politics & Economy",
       "avgZipf": 3.324,
       "easeScore": 3.324,
@@ -6688,7 +6688,7 @@
     {
       "id": 168,
       "title": "Eon · Multifaceted · Agrarian",
-      "snippetBn": "বর্তমান Eon এ প্রযুক্তি খাতে ড্রোন একটি বৈপ্লবিক উদ্ভাবন হিসেবে ব…",
+      "snippetBn": "বর্তমান Eon এ প্রযুক্তি খাতে ড্রোন একটি বৈপ্লবিক উদ্ভাবন হিসেবে বিবেচিত",
       "theme": "Science & Tech",
       "avgZipf": 3.309,
       "easeScore": 3.309,
@@ -6799,7 +6799,7 @@
     {
       "id": 317,
       "title": "Delegate · Veteran · Commemorate",
-      "snippetBn": "যুক্তরাষ্ট্রের দুইজন Delegates ভিয়েতনাম ভিজিটের সময় সেদেশের Vet…",
+      "snippetBn": "যুক্তরাষ্ট্রের দুইজন Delegates ভিয়েতনাম ভিজিটের সময় সেদেশের Veteran ব্যক্তিদের…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.309,
       "easeScore": 3.309,
@@ -7177,7 +7177,7 @@
     {
       "id": 216,
       "title": "Herald · Frosty · Waft",
-      "snippetBn": "আমাদের দেশে ডিসেম্বর মাস, শীতের Herald দেয় তখন Frosty Waft চারদি…",
+      "snippetBn": "আমাদের দেশে ডিসেম্বর মাস, শীতের Herald দেয় তখন Frosty Waft চারদিকে ছড়িয়ে পড়ে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.291,
       "easeScore": 3.291,
@@ -7399,7 +7399,7 @@
     {
       "id": 349,
       "title": "Turmoil · Torpor · Depletion",
-      "snippetBn": "বৈশ্বিক Turmoil এর কারণে বাংলাদেশের অর্থনীতিতে অনেকদিন Torpor অবস…",
+      "snippetBn": "বৈশ্বিক Turmoil এর কারণে বাংলাদেশের অর্থনীতিতে অনেকদিন Torpor অবস্থা বিরাজ করছিলো",
       "theme": "Politics & Economy",
       "avgZipf": 3.288,
       "easeScore": 3.288,
@@ -7906,7 +7906,7 @@
     {
       "id": 247,
       "title": "Diffuse · Counterfeit · Differentiate",
-      "snippetBn": "বর্তমান যুগ তথ্য সন্ত্রাসের যুগ, সামাজিক মাধ্যমে যেকোনো তথ্য আগুন…",
+      "snippetBn": "বর্তমান যুগ তথ্য সন্ত্রাসের যুগ, সামাজিক মাধ্যমে যেকোনো তথ্য আগুনের মত Diffuse হয়",
       "theme": "Society & Daily Life",
       "avgZipf": 3.28,
       "easeScore": 3.28,
@@ -8017,7 +8017,7 @@
     {
       "id": 303,
       "title": "Mural · Crowbar · Annexed",
-      "snippetBn": "২০২৪ সালের ৫ আগস্টের পরে সারা বাংলাদেশে ৫০০ এর বেশি ভাস্কর্য Mura…",
+      "snippetBn": "২০২৪ সালের ৫ আগস্টের পরে সারা বাংলাদেশে ৫০০ এর বেশি ভাস্কর্য Mural হাতুড়ি,…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.28,
       "easeScore": 3.28,
@@ -8119,7 +8119,7 @@
     {
       "id": 249,
       "title": "Province · Native · Gall",
-      "snippetBn": "মিয়ানমারের আরাকান Province য়ে কয়েকবছর আগে সেনাবাহিনী ও Native…",
+      "snippetBn": "মিয়ানমারের আরাকান Province য়ে কয়েকবছর আগে সেনাবাহিনী ও Native জনগণের মধ্যে…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.279,
       "easeScore": 3.279,
@@ -8377,7 +8377,7 @@
     {
       "id": 200,
       "title": "Custom · Etiquette · Submissive",
-      "snippetBn": "মানুষের আচার আচরণ, Custom নীতি কেমন হবে তা নির্ভর করতে তার পরিবার…",
+      "snippetBn": "মানুষের আচার আচরণ, Custom নীতি কেমন হবে তা নির্ভর করতে তার পরিবার ও তার চারপাশের…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.275,
       "easeScore": 3.275,
@@ -8488,7 +8488,7 @@
     {
       "id": 243,
       "title": "One boil in time is ten boils in time · Regret · Time and tide wait for none",
-      "snippetBn": "কথায় বলে One boil in time is ten boils in time সময়ের কাজ সময়ে…",
+      "snippetBn": "কথায় বলে One boil in time is ten boils in time সময়ের কাজ সময়ে না করলে তার জন্য…",
       "theme": "Nature & Climate",
       "avgZipf": 3.275,
       "easeScore": 3.275,
@@ -8599,7 +8599,7 @@
     {
       "id": 293,
       "title": "Absurd · Imminent · Scoff",
-      "snippetBn": "একজন রাজনীতিবিদ অভিযোগ করে বলেছেন বর্তমান সরকার Absurd অনেক কারণ…",
+      "snippetBn": "একজন রাজনীতিবিদ অভিযোগ করে বলেছেন বর্তমান সরকার Absurd অনেক কারণ দেখিয়ে Imminent…",
       "theme": "Politics & Economy",
       "avgZipf": 3.271,
       "easeScore": 3.271,
@@ -8710,7 +8710,7 @@
     {
       "id": 327,
       "title": "Barbarity · Clout · Mercilessly",
-      "snippetBn": "ইসরাইল প্যালেস্টাইনে যা করছে তা হচ্ছে Barbarity তারা তাদের Clout…",
+      "snippetBn": "ইসরাইল প্যালেস্টাইনে যা করছে তা হচ্ছে Barbarity তারা তাদের Clout ব্যবহার করে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.268,
       "easeScore": 3.268,
@@ -9079,7 +9079,7 @@
     {
       "id": 226,
       "title": "Mercenary · Predominance · Cumbersome",
-      "snippetBn": "অভিযোগ উঠেছে ইউক্রেন রাশিয়া যুদ্ধে, রাশিয়া, উত্তর কোরিয়া থেকে…",
+      "snippetBn": "অভিযোগ উঠেছে ইউক্রেন রাশিয়া যুদ্ধে, রাশিয়া, উত্তর কোরিয়া থেকে Mercenary এনে…",
       "theme": "Politics & Economy",
       "avgZipf": 3.256,
       "easeScore": 3.256,
@@ -9328,7 +9328,7 @@
     {
       "id": 300,
       "title": "Dense · Sibling · Inadvertently",
-      "snippetBn": "যশোরে, Dense কুয়াশাতে দুইজন Siblings ব্রিজ পার হওয়ার সময় Inadv…",
+      "snippetBn": "যশোরে, Dense কুয়াশাতে দুইজন Siblings ব্রিজ পার হওয়ার সময় Inadvertently ব্রিজ…",
       "theme": "Nature & Climate",
       "avgZipf": 3.256,
       "easeScore": 3.256,
@@ -9550,7 +9550,7 @@
     {
       "id": 240,
       "title": "Fortify · Dynasty · Surveillance",
-      "snippetBn": "চীনের নিরাপত্তাকে Fortify করার জন্য চীন তাদের মহাপ্রাচীরের নির্মা…",
+      "snippetBn": "চীনের নিরাপত্তাকে Fortify করার জন্য চীন তাদের মহাপ্রাচীরের নির্মাণ খ্রিস্টপূর্ব…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.253,
       "easeScore": 3.253,
@@ -9661,7 +9661,7 @@
     {
       "id": 217,
       "title": "Facile · Embark · Inception",
-      "snippetBn": "কন্টেন্ট ক্রিয়েটরদের জন্য ফেইসবুক, ইউটিউবের মত সামাজিক মাধ্যমগুল…",
+      "snippetBn": "কন্টেন্ট ক্রিয়েটরদের জন্য ফেইসবুক, ইউটিউবের মত সামাজিক মাধ্যমগুলো হতে পারে অর্থ…",
       "theme": "Everyday Stories",
       "avgZipf": 3.25,
       "easeScore": 3.25,
@@ -9772,7 +9772,7 @@
     {
       "id": 166,
       "title": "Proficient · Indispensable · Tactless",
-      "snippetBn": "যেকোনো প্রতিষ্ঠানকে সাফল্যের চুড়ান্ত শিখরে দেয়ার জন্য সেই প্রতি…",
+      "snippetBn": "যেকোনো প্রতিষ্ঠানকে সাফল্যের চুড়ান্ত শিখরে দেয়ার জন্য সেই প্রতিষ্ঠানে একজন…",
       "theme": "Nature & Climate",
       "avgZipf": 3.247,
       "easeScore": 3.247,
@@ -10021,7 +10021,7 @@
     {
       "id": 49,
       "title": "Unprecedented · Dwindle · Equilibrium",
-      "snippetBn": "Unprecedented ভাবে গাছ-পালা এবং বনাঞ্চল যেভাবে Dwindle হচ্ছে তা প…",
+      "snippetBn": "Unprecedented ভাবে গাছ-পালা এবং বনাঞ্চল যেভাবে Dwindle হচ্ছে তা পরিবেশের…",
       "theme": "Nature & Climate",
       "avgZipf": 3.234,
       "easeScore": 3.234,
@@ -10141,7 +10141,7 @@
     {
       "id": 222,
       "title": "Chassis · Evocative · Incongruous",
-      "snippetBn": "২০২৪ সালে এসে প্লাস্টিকের Chassis যুক্ত ব্যাটারিচালিত তারবিহীন রে…",
+      "snippetBn": "২০২৪ সালে এসে প্লাস্টিকের Chassis যুক্ত ব্যাটারিচালিত তারবিহীন রেডিও মানুষের মনে…",
       "theme": "Science & Tech",
       "avgZipf": 3.234,
       "easeScore": 3.234,
@@ -10372,7 +10372,7 @@
     {
       "id": 352,
       "title": "Mediocre · Take on · Contingent",
-      "snippetBn": "ইতালি ও আর্জেন্টিনার পূর্ববর্তী ম্যাচে ইতালি Mediocre মাপের খেলা…",
+      "snippetBn": "ইতালি ও আর্জেন্টিনার পূর্ববর্তী ম্যাচে ইতালি Mediocre মাপের খেলা উপহার দিয়েছিলো…",
       "theme": "Culture & Sports",
       "avgZipf": 3.231,
       "easeScore": 3.231,
@@ -11491,7 +11491,7 @@
     {
       "id": 253,
       "title": "Abandoned · Uninhabitable · Derelict",
-      "snippetBn": "এক জরিপে দেখা গিয়েছে ঢাকা শহরে প্রায় ৬০০০ Abandoned বাড়ি আছে য…",
+      "snippetBn": "এক জরিপে দেখা গিয়েছে ঢাকা শহরে প্রায় ৬০০০ Abandoned বাড়ি আছে যেগুলোর মধ্যে…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.215,
       "easeScore": 3.215,
@@ -11611,7 +11611,7 @@
     {
       "id": 183,
       "title": "Zeal · Await · Onset",
-      "snippetBn": "আইপিএল নিয়ে ক্রিকেটপ্রেমীদের মধ্যে আলাদা এক Zeal কাজ করে, সারাবছ…",
+      "snippetBn": "আইপিএল নিয়ে ক্রিকেটপ্রেমীদের মধ্যে আলাদা এক Zeal কাজ করে, সারাবছর ক্রিকেট…",
       "theme": "Politics & Economy",
       "avgZipf": 3.209,
       "easeScore": 3.209,
@@ -11722,7 +11722,7 @@
     {
       "id": 330,
       "title": "Slum · Disorderly · Litter",
-      "snippetBn": "ঢাকাতে বেশ কিছু Slum আছে, এইসব বস্তিগুলোর পাশে মানুষ Disorderly L…",
+      "snippetBn": "ঢাকাতে বেশ কিছু Slum আছে, এইসব বস্তিগুলোর পাশে মানুষ Disorderly Litter ফেলে রাখে",
       "theme": "Nature & Climate",
       "avgZipf": 3.209,
       "easeScore": 3.209,
@@ -11851,7 +11851,7 @@
     {
       "id": 229,
       "title": "Mortgage · Tenure · Reimburse",
-      "snippetBn": "শাজাহান সাহেব একটি বেসরকারি ব্যাংক থেকে ২০১৮ সালে জমি Mortgage রে…",
+      "snippetBn": "শাজাহান সাহেব একটি বেসরকারি ব্যাংক থেকে ২০১৮ সালে জমি Mortgage রেখে ৫ কোটি টাকা…",
       "theme": "Politics & Economy",
       "avgZipf": 3.206,
       "easeScore": 3.206,
@@ -12211,7 +12211,7 @@
     {
       "id": 347,
       "title": "Volatility · At Stake · Evacuate",
-      "snippetBn": "ভারত ও পাকিস্তানের মধ্যে সবসময়ই Volatility পূর্ণ পরিস্থিতি লক্ষ্…",
+      "snippetBn": "ভারত ও পাকিস্তানের মধ্যে সবসময়ই Volatility পূর্ণ পরিস্থিতি লক্ষ্য করা যায়",
       "theme": "History & Geopolitics",
       "avgZipf": 3.313,
       "easeScore": 3.193,
@@ -12385,7 +12385,7 @@
     {
       "id": 9,
       "title": "Laden · Collide · Fulminate",
-      "snippetBn": "লোহার রড laden করা একটি ট্রাক খন রাস্তা দিয়ে যাচ্ছিলো তখন অন্য এ…",
+      "snippetBn": "লোহার রড laden করা একটি ট্রাক খন রাস্তা দিয়ে যাচ্ছিলো তখন অন্য একটি ট্রাক সাথে…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.189,
       "easeScore": 3.189,
@@ -12670,7 +12670,7 @@
     {
       "id": 367,
       "title": "Belligerent · Admonish · Potent",
-      "snippetBn": "ইরানের সর্বোচ্চ নেতা ইসরাইলকে একটি Belligerent দেশ হিসেবে উল্লেখ…",
+      "snippetBn": "ইরানের সর্বোচ্চ নেতা ইসরাইলকে একটি Belligerent দেশ হিসেবে উল্লেখ করে ইসরাইলকে…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.189,
       "easeScore": 3.189,
@@ -12817,7 +12817,7 @@
     {
       "id": 165,
       "title": "Integral · Claustrophobia · Crucial",
-      "snippetBn": "শহরীয় অঞ্চলে চলাচলের জন্য আমাদের জীবনে রিকশা একটি Integral অংশ হ…",
+      "snippetBn": "শহরীয় অঞ্চলে চলাচলের জন্য আমাদের জীবনে রিকশা একটি Integral অংশ হয়ে গিয়েছে",
       "theme": "Society & Daily Life",
       "avgZipf": 3.187,
       "easeScore": 3.187,
@@ -12928,7 +12928,7 @@
     {
       "id": 14,
       "title": "Matriculate · Odyssey · Protagonist",
-      "snippetBn": "বলিউডের 3 idiots মুভি দেখিয়েছিলো matriculate জীবন সহজ নয় বরং এক…",
+      "snippetBn": "বলিউডের 3 idiots মুভি দেখিয়েছিলো matriculate জীবন সহজ নয় বরং একটি odyssey",
       "theme": "Culture & Sports",
       "avgZipf": 3.181,
       "easeScore": 3.181,
@@ -13057,7 +13057,7 @@
     {
       "id": 205,
       "title": "Latent · Hallowed · Harmonious",
-      "snippetBn": "Latent অনেক স্বপ্ন নিয়ে একজন ছেলে এবং একজন মেয়ে বিয়ের মতো একটি…",
+      "snippetBn": "Latent অনেক স্বপ্ন নিয়ে একজন ছেলে এবং একজন মেয়ে বিয়ের মতো একটি Hallowed…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.181,
       "easeScore": 3.181,
@@ -13168,7 +13168,7 @@
     {
       "id": 329,
       "title": "Reciprocal · Tariff · Safeguard",
-      "snippetBn": "ডোনাল্ড ট্রাম্প সম্প্রতি বেশিরভাগ দেশের বিরুদ্ধে Reciprocal Tarif…",
+      "snippetBn": "ডোনাল্ড ট্রাম্প সম্প্রতি বেশিরভাগ দেশের বিরুদ্ধে Reciprocal Tariff আরোপ করেন",
       "theme": "Politics & Economy",
       "avgZipf": 3.179,
       "easeScore": 3.179,
@@ -13723,7 +13723,7 @@
     {
       "id": 285,
       "title": "Insolvent · Quote · Savant",
-      "snippetBn": "“বই কিনে কেউ কোনদিন Insolvent হয় না”, Quote টি আমাদের সবার কাছে…",
+      "snippetBn": "“বই কিনে কেউ কোনদিন Insolvent হয় না”, Quote টি আমাদের সবার কাছে পরিচিত",
       "theme": "Nature & Climate",
       "avgZipf": 3.16,
       "easeScore": 3.16,
@@ -13834,7 +13834,7 @@
     {
       "id": 310,
       "title": "Lunar · Eclipse · Medieval",
-      "snippetBn": "Lunar Eclipse কিংবা সূর্যগ্রহণ সম্পর্কে Medieval সময়ে মানুষের মধ…",
+      "snippetBn": "Lunar Eclipse কিংবা সূর্যগ্রহণ সম্পর্কে Medieval সময়ে মানুষের মধ্যে…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.16,
       "easeScore": 3.16,
@@ -13945,7 +13945,7 @@
     {
       "id": 223,
       "title": "Celebrated · Grandiose · Animated",
-      "snippetBn": "“আমেরিকান গট ট্যালেন্ট” একটি Celebrated টিভি শো, এই শোতে প্রতিযোগ…",
+      "snippetBn": "“আমেরিকান গট ট্যালেন্ট” একটি Celebrated টিভি শো, এই শোতে প্রতিযোগীদেরকে Grandiose…",
       "theme": "Nature & Climate",
       "avgZipf": 3.158,
       "easeScore": 3.158,
@@ -14065,7 +14065,7 @@
     {
       "id": 177,
       "title": "Allege · Duplicity · Copious",
-      "snippetBn": "বেক্সিমকো লিমিটেড কোম্পানির বিরুদ্ধে Allege করা হয় তারা Duplicit…",
+      "snippetBn": "বেক্সিমকো লিমিটেড কোম্পানির বিরুদ্ধে Allege করা হয় তারা Duplicity করে…",
       "theme": "Politics & Economy",
       "avgZipf": 3.156,
       "easeScore": 3.156,
@@ -14296,7 +14296,7 @@
     {
       "id": 193,
       "title": "Stereotype · Empirical · Requirement",
-      "snippetBn": "জীবনে অন্যদের চেয়ে নিজেকে একটু এগিয়ে রাখতে চাইলে Stereotype পড়…",
+      "snippetBn": "জীবনে অন্যদের চেয়ে নিজেকে একটু এগিয়ে রাখতে চাইলে Stereotype পড়াশোনার পাশাপাশি…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.148,
       "easeScore": 3.148,
@@ -14416,7 +14416,7 @@
     {
       "id": 111,
       "title": "Assault · Crumble · Inhumane",
-      "snippetBn": "ইসরাইল লেবাননের হসপিটালে assault করে কয়েকটি হাসপাতাল Crumble করে…",
+      "snippetBn": "ইসরাইল লেবাননের হসপিটালে assault করে কয়েকটি হাসপাতাল Crumble করে দিয়েছে",
       "theme": "Health & Medicine",
       "avgZipf": 3.144,
       "easeScore": 3.144,
@@ -14527,7 +14527,7 @@
     {
       "id": 196,
       "title": "Ephemeral · Drone · Apiary",
-      "snippetBn": "মৌমাছিকে ৩ ভাবে ভাগ করা হয় কর্মী মৌমাছি, রানী মৌমাছি এবং পুরুষ ম…",
+      "snippetBn": "মৌমাছিকে ৩ ভাবে ভাগ করা হয় কর্মী মৌমাছি, রানী মৌমাছি এবং পুরুষ মৌমাছি",
       "theme": "Nature & Climate",
       "avgZipf": 3.142,
       "easeScore": 3.142,
@@ -14758,7 +14758,7 @@
     {
       "id": 197,
       "title": "Prehistoric · Chronological · Havoc",
-      "snippetBn": "আলেপ্পো সিরিয়ার Prehistoric শহর, এই শহরের প্রায় ৪০০০ বছরের Chro…",
+      "snippetBn": "আলেপ্পো সিরিয়ার Prehistoric শহর, এই শহরের প্রায় ৪০০০ বছরের Chronological…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.139,
       "easeScore": 3.139,
@@ -14971,7 +14971,7 @@
     {
       "id": 99,
       "title": "Tycoon · Stature · Personable",
-      "snippetBn": "রতন টাটা ছিলেন একজন Tycoon আকর্ষণীয় stature সম্পন্ন এই personabl…",
+      "snippetBn": "রতন টাটা ছিলেন একজন Tycoon আকর্ষণীয় stature সম্পন্ন এই personable ব্যক্তিটির…",
       "theme": "Politics & Economy",
       "avgZipf": 3.135,
       "easeScore": 3.135,
@@ -15091,7 +15091,7 @@
     {
       "id": 167,
       "title": "Suburb · Rheumatologist · Recondite",
-      "snippetBn": "চায়নার উহানের Suburb এর একজন Rheumatologist সম্প্রতি Recondite এ…",
+      "snippetBn": "চায়নার উহানের Suburb এর একজন Rheumatologist সম্প্রতি Recondite এক সমস্যার সমাধান…",
       "theme": "Health & Medicine",
       "avgZipf": 3.133,
       "easeScore": 3.133,
@@ -15220,7 +15220,7 @@
     {
       "id": 337,
       "title": "Obligated · Evasion · Sombre",
-      "snippetBn": "বাংলাদেশের আইন অনুযায়ী দেশের সকল নাগরিক ট্যাক্স প্রদানে Obligate…",
+      "snippetBn": "বাংলাদেশের আইন অনুযায়ী দেশের সকল নাগরিক ট্যাক্স প্রদানে Obligated বিশেষ করে…",
       "theme": "Politics & Economy",
       "avgZipf": 3.133,
       "easeScore": 3.133,
@@ -15331,7 +15331,7 @@
     {
       "id": 255,
       "title": "Philanthropy · Bestow · Posthumously",
-      "snippetBn": "Philanthropy খেলাধুলা সহ বিভিন্ন ক্ষেত্রে অবদানের জন্য এই সম্মানন…",
+      "snippetBn": "Philanthropy খেলাধুলা সহ বিভিন্ন ক্ষেত্রে অবদানের জন্য এই সম্মাননা Bestow করা হয়",
       "theme": "Politics & Economy",
       "avgZipf": 3.132,
       "easeScore": 3.132,
@@ -15553,7 +15553,7 @@
     {
       "id": 48,
       "title": "Volatile · Serpentine · Variegated",
-      "snippetBn": "বাংলাদেশের আবহাওয়া অনেক Volatile বর্ষার আগমনে যখন গ্রামের Serpen…",
+      "snippetBn": "বাংলাদেশের আবহাওয়া অনেক Volatile বর্ষার আগমনে যখন গ্রামের Serpentine পথ গুলো…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.125,
       "easeScore": 3.125,
@@ -15673,7 +15673,7 @@
     {
       "id": 112,
       "title": "Indispensable · Mischance · Acute",
-      "snippetBn": "আমাদের বেঁচে থাকার জন্য খাদ্য হচ্ছে একটি indispensable উপাদান, তব…",
+      "snippetBn": "আমাদের বেঁচে থাকার জন্য খাদ্য হচ্ছে একটি indispensable উপাদান, তবে Mischance এর…",
       "theme": "Politics & Economy",
       "avgZipf": 3.124,
       "easeScore": 3.124,
@@ -15793,7 +15793,7 @@
     {
       "id": 182,
       "title": "Interdict · Substitute · Scarcity",
-      "snippetBn": "পলিথিন সম্পূর্ণ Interdict করা হলে বিক্রেতা এবং ক্রেতা উভয়েরই কিছ…",
+      "snippetBn": "পলিথিন সম্পূর্ণ Interdict করা হলে বিক্রেতা এবং ক্রেতা উভয়েরই কিছু সমস্যা হতে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.124,
       "easeScore": 3.124,
@@ -15913,7 +15913,7 @@
     {
       "id": 65,
       "title": "Vertex · Tryst · Eviction",
-      "snippetBn": "একদিন বিকেলে, শহরের Vertex একটি Tryst এ সভা চলছিল, সেখানে কয়েকজন…",
+      "snippetBn": "একদিন বিকেলে, শহরের Vertex একটি Tryst এ সভা চলছিল, সেখানে কয়েকজন বক্তা ফুটপাথের…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.123,
       "easeScore": 3.123,
@@ -16024,7 +16024,7 @@
     {
       "id": 277,
       "title": "Expatriate · Truculence · Pogrom",
-      "snippetBn": "মিয়ানমারের আর্মি রোহিঙ্গাদের Expatriate করতে চেয়েছিলো এবং সেই উ…",
+      "snippetBn": "মিয়ানমারের আর্মি রোহিঙ্গাদের Expatriate করতে চেয়েছিলো এবং সেই উদ্দেশ্যে তারা…",
       "theme": "Nature & Climate",
       "avgZipf": 3.12,
       "easeScore": 3.12,
@@ -16135,7 +16135,7 @@
     {
       "id": 52,
       "title": "Conspicuous · Canny · Camaraderie",
-      "snippetBn": "আন্তর্জাতিক ক্ষেত্রে বর্তমান সময়ে একটি বিষয় Conspicuous আমেরিকা…",
+      "snippetBn": "আন্তর্জাতিক ক্ষেত্রে বর্তমান সময়ে একটি বিষয় Conspicuous আমেরিকা মধ্যপ্রাচ্যে…",
       "theme": "Politics & Economy",
       "avgZipf": 3.118,
       "easeScore": 3.118,
@@ -16393,7 +16393,7 @@
     {
       "id": 336,
       "title": "Affinity · Hermetic · Grumpy",
-      "snippetBn": "যাদের পাহাড়ে ভ্রমণের প্রতি Affinity আছে তাদের কাছে বান্দরবনের সা…",
+      "snippetBn": "যাদের পাহাড়ে ভ্রমণের প্রতি Affinity আছে তাদের কাছে বান্দরবনের সাজেক ভ্যালি হতে…",
       "theme": "Nature & Climate",
       "avgZipf": 3.117,
       "easeScore": 3.117,
@@ -16522,7 +16522,7 @@
     {
       "id": 125,
       "title": "Traverse · Mishap · Trajectory",
-      "snippetBn": "আমেরিকা ও কিউবার কাছাকাছি, একটি জায়গায় “বারমুডা ট্রায়াঙ্গেল\" ন…",
+      "snippetBn": "আমেরিকা ও কিউবার কাছাকাছি, একটি জায়গায় “বারমুডা ট্রায়াঙ্গেল\" নামে একটি…",
       "theme": "Science & Tech",
       "avgZipf": 3.115,
       "easeScore": 3.115,
@@ -16642,7 +16642,7 @@
     {
       "id": 309,
       "title": "Dismembered · Incriminate · Incidence",
-      "snippetBn": "সাভারের একটি এপার্টমেন্ট থেকে একজন নারীর Dismembered দেহ উদ্ধার ক…",
+      "snippetBn": "সাভারের একটি এপার্টমেন্ট থেকে একজন নারীর Dismembered দেহ উদ্ধার করা হয়েছে",
       "theme": "Law & Justice",
       "avgZipf": 3.105,
       "easeScore": 3.105,
@@ -16753,7 +16753,7 @@
     {
       "id": 134,
       "title": "Spurious · Guileless · Fabrication",
-      "snippetBn": "বর্তমান সময়ে “তথ্য সন্ত্রাস” ভয়াবহ রূপ ধারণ করেছে চারদিকে শুধু…",
+      "snippetBn": "বর্তমান সময়ে “তথ্য সন্ত্রাস” ভয়াবহ রূপ ধারণ করেছে চারদিকে শুধু Spurious তথ্যের…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.104,
       "easeScore": 3.104,
@@ -16882,7 +16882,7 @@
     {
       "id": 98,
       "title": "Saboteur · Mar · Abuser",
-      "snippetBn": "মাদকাসক্তি একটি নীরব Saboteur এটি ব্যক্তি ও সমাজের অপূরণীয় Mar ক…",
+      "snippetBn": "মাদকাসক্তি একটি নীরব Saboteur এটি ব্যক্তি ও সমাজের অপূরণীয় Mar করে চলেছে",
       "theme": "Society & Daily Life",
       "avgZipf": 3.1,
       "easeScore": 3.1,
@@ -17020,7 +17020,7 @@
     {
       "id": 148,
       "title": "Clientele · Inquisitive · Medley",
-      "snippetBn": "রাবেয়া কলেজের প্রথম বর্ষের ছাত্রী, কলেজ থেকে ফেরার পথে রাবেয়া দ…",
+      "snippetBn": "রাবেয়া কলেজের প্রথম বর্ষের ছাত্রী, কলেজ থেকে ফেরার পথে রাবেয়া দেখতে পেলেন একটি…",
       "theme": "Politics & Economy",
       "avgZipf": 3.1,
       "easeScore": 3.1,
@@ -17131,7 +17131,7 @@
     {
       "id": 282,
       "title": "Ecological · Indiscriminately · Endanger",
-      "snippetBn": "Ecological দিক থেকে ঢাকা শহরের অস্তিত্বের জন্য বুড়িগঙ্গার গুরুত্…",
+      "snippetBn": "Ecological দিক থেকে ঢাকা শহরের অস্তিত্বের জন্য বুড়িগঙ্গার গুরুত্ব অনস্বীকার্য",
       "theme": "Nature & Climate",
       "avgZipf": 3.096,
       "easeScore": 3.096,
@@ -17398,7 +17398,7 @@
     {
       "id": 105,
       "title": "Contraband · Consignment · Confiscate",
-      "snippetBn": "ঢাকার মোহাম্মদপুর থেকে ৫ কেজি contraband মাদকদ্রব্যের Consignment…",
+      "snippetBn": "ঢাকার মোহাম্মদপুর থেকে ৫ কেজি contraband মাদকদ্রব্যের Consignment ও ২টি অবৈধ…",
       "theme": "Law & Justice",
       "avgZipf": 3.093,
       "easeScore": 3.093,
@@ -17509,7 +17509,7 @@
     {
       "id": 355,
       "title": "Panacea · Soothe · Bate",
-      "snippetBn": "সংগীতকে বলা হয় Panacea সংগীত মনকে Soothe করে, আবার দুঃখ Bate করত…",
+      "snippetBn": "সংগীতকে বলা হয় Panacea সংগীত মনকে Soothe করে, আবার দুঃখ Bate করতে সাহায্য করে",
       "theme": "Society & Daily Life",
       "avgZipf": 3.089,
       "easeScore": 3.089,
@@ -17620,7 +17620,7 @@
     {
       "id": 191,
       "title": "Possess · Monastic · Sage",
-      "snippetBn": "তিব্বত একসময় স্বতন্ত্র দেশ ছিল, ১৯৫০ সালে চীন তিব্বতকে Possess ক…",
+      "snippetBn": "তিব্বত একসময় স্বতন্ত্র দেশ ছিল, ১৯৫০ সালে চীন তিব্বতকে Possess করে নেন",
       "theme": "Society & Daily Life",
       "avgZipf": 3.086,
       "easeScore": 3.086,
@@ -17740,7 +17740,7 @@
     {
       "id": 232,
       "title": "Annihilate · Adultery · Congruent",
-      "snippetBn": "মিশর ও সিরিয়ার প্রথম সুলতান এবং আইয়ুবীয় রাজবংশের প্রতিষ্ঠাতা স…",
+      "snippetBn": "মিশর ও সিরিয়ার প্রথম সুলতান এবং আইয়ুবীয় রাজবংশের প্রতিষ্ঠাতা সালাহুদ্দিন…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.086,
       "easeScore": 3.086,
@@ -17989,7 +17989,7 @@
     {
       "id": 89,
       "title": "Descendant · Consort · Reconcile",
-      "snippetBn": "মিশরের রানা ক্লিওপেট্রা ছিলেন টলেমি সোটার এর descendant এছাড়া তি…",
+      "snippetBn": "মিশরের রানা ক্লিওপেট্রা ছিলেন টলেমি সোটার এর descendant এছাড়া তিনি ছিলেন…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.082,
       "easeScore": 3.082,
@@ -18349,7 +18349,7 @@
     {
       "id": 194,
       "title": "Yore · Anthropologist · Tomb",
-      "snippetBn": "Yore য়ে পৃথিবীর মানুষ, তাদের চালচলন, দৈহিক গড়ন ইত্যাদি কেমন ছিল…",
+      "snippetBn": "Yore য়ে পৃথিবীর মানুষ, তাদের চালচলন, দৈহিক গড়ন ইত্যাদি কেমন ছিল তা জানার জন্য…",
       "theme": "Science & Tech",
       "avgZipf": 3.08,
       "easeScore": 3.08,
@@ -18460,7 +18460,7 @@
     {
       "id": 333,
       "title": "Familiar · Virtuoso · Punctilious",
-      "snippetBn": "শিল্পাচার্য জয়নুল আবেদীন বাংলাদেশের সকলের কাছেই Familiar তিনি অন…",
+      "snippetBn": "শিল্পাচার্য জয়নুল আবেদীন বাংলাদেশের সকলের কাছেই Familiar তিনি অনেক বড়মাপের একজন…",
       "theme": "Politics & Economy",
       "avgZipf": 3.08,
       "easeScore": 3.08,
@@ -18571,7 +18571,7 @@
     {
       "id": 212,
       "title": "Hydrophobia · Transmissible · Rabies",
-      "snippetBn": "কুকুরের কামড় থেকে Hydrophobia রোগ হতে পারে, এই Transmissible রোগ…",
+      "snippetBn": "কুকুরের কামড় থেকে Hydrophobia রোগ হতে পারে, এই Transmissible রোগটির আরো একটি…",
       "theme": "Health & Medicine",
       "avgZipf": 3.078,
       "easeScore": 3.078,
@@ -18682,7 +18682,7 @@
     {
       "id": 39,
       "title": "Citadel · Dynasty · Relic",
-      "snippetBn": "বগুড়া জেলায় অবস্থিত মহাস্থানগড় ছিল বাংলার ইতিহাসের অন্যতম একটি…",
+      "snippetBn": "বগুড়া জেলায় অবস্থিত মহাস্থানগড় ছিল বাংলার ইতিহাসের অন্যতম একটি শক্তিশালী…",
       "theme": "History & Geopolitics",
       "avgZipf": 3.076,
       "easeScore": 3.076,
@@ -18820,7 +18820,7 @@
     {
       "id": 377,
       "title": "Matrimony · Intimacy · Inject",
-      "snippetBn": "Matrimony এর অনুষ্ঠানে ফটোগ্রাফি এখন স্বাভাবিক বিষয়, তবে ফটোগ্রা…",
+      "snippetBn": "Matrimony এর অনুষ্ঠানে ফটোগ্রাফি এখন স্বাভাবিক বিষয়, তবে ফটোগ্রাফির নামে অনেক…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.075,
       "easeScore": 3.075,
@@ -19345,7 +19345,7 @@
     {
       "id": 126,
       "title": "Throes · Quaint · Feud",
-      "snippetBn": "রোমিও অ্যান্ড জুলিয়েট হচ্ছে প্রখ্যাত সাহিত্যিক উইলিয়াম শেকসপিয়…",
+      "snippetBn": "রোমিও অ্যান্ড জুলিয়েট হচ্ছে প্রখ্যাত সাহিত্যিক উইলিয়াম শেকসপিয়র রচিত একটি…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.069,
       "easeScore": 3.069,
@@ -19594,7 +19594,7 @@
     {
       "id": 95,
       "title": "Topography · Splice · Comely",
-      "snippetBn": "পৃথিবীর Topography তে পানামা খালের অবস্থান উত্তর এবং দক্ষিণ আমেরি…",
+      "snippetBn": "পৃথিবীর Topography তে পানামা খালের অবস্থান উত্তর এবং দক্ষিণ আমেরিকার মধ্যবর্তী…",
       "theme": "Politics & Economy",
       "avgZipf": 3.063,
       "easeScore": 3.063,
@@ -19723,7 +19723,7 @@
     {
       "id": 314,
       "title": "Jurisprudence · Address · Specious",
-      "snippetBn": "কাদের সাহেবকে তার এলাকার মানুষ বেশ সম্মান করেন কারণ তিনি অনেক জ্ঞ…",
+      "snippetBn": "কাদের সাহেবকে তার এলাকার মানুষ বেশ সম্মান করেন কারণ তিনি অনেক জ্ঞানী মানুষ",
       "theme": "Society & Daily Life",
       "avgZipf": 3.061,
       "easeScore": 3.061,
@@ -19834,7 +19834,7 @@
     {
       "id": 252,
       "title": "Jolly · Wistful · Unprepossessing",
-      "snippetBn": "পেশাগত দক্ষতা অর্জনের জন্য অনেক ভার্সিটিতে পাবলিক স্পিকিং এর কোর্…",
+      "snippetBn": "পেশাগত দক্ষতা অর্জনের জন্য অনেক ভার্সিটিতে পাবলিক স্পিকিং এর কোর্স করানো হয়",
       "theme": "Everyday Stories",
       "avgZipf": 3.059,
       "easeScore": 3.059,
@@ -20065,7 +20065,7 @@
     {
       "id": 302,
       "title": "Treacherous · Defeated · Ostensibly",
-      "snippetBn": "Treacherous মীরজাফরের কারণেই পলাশীর যুদ্ধে নবাব সিরাজউদ্দৌলা Defe…",
+      "snippetBn": "Treacherous মীরজাফরের কারণেই পলাশীর যুদ্ধে নবাব সিরাজউদ্দৌলা Defeated হয়েছিলেন",
       "theme": "History & Geopolitics",
       "avgZipf": 3.053,
       "easeScore": 3.053,
@@ -20314,7 +20314,7 @@
     {
       "id": 298,
       "title": "Shiver · Intense · Delirium",
-      "snippetBn": "১০ বছরের ছেলে জাহিদ, তার Shiver দিয়ে জ্বর এসেছে, Intense জ্বরে ত…",
+      "snippetBn": "১০ বছরের ছেলে জাহিদ, তার Shiver দিয়ে জ্বর এসেছে, Intense জ্বরে তার মুখ দিয়ে…",
       "theme": "Everyday Stories",
       "avgZipf": 3.051,
       "easeScore": 3.051,
@@ -20416,7 +20416,7 @@
     {
       "id": 388,
       "title": "Dossier · Levy · Catalyst",
-      "snippetBn": "প্রেসিডেন্ট ট্রাম্প সংবাদ সম্মেলনে হাতে একটি Dossier নিয়ে এসে কো…",
+      "snippetBn": "প্রেসিডেন্ট ট্রাম্প সংবাদ সম্মেলনে হাতে একটি Dossier নিয়ে এসে কোন দেশের উপর কত…",
       "theme": "Politics & Economy",
       "avgZipf": 3.05,
       "easeScore": 3.05,
@@ -20536,7 +20536,7 @@
     {
       "id": 149,
       "title": "Idyllic · Jurisprudence · Affluent",
-      "snippetBn": "১৫ অগাস্ট ১৭৬৯ সালে Idyllic এক গ্রামে নেপোলিয়ান বোনাপার্ট জন্মগ্…",
+      "snippetBn": "১৫ অগাস্ট ১৭৬৯ সালে Idyllic এক গ্রামে নেপোলিয়ান বোনাপার্ট জন্মগ্রহণ করেন",
       "theme": "Nature & Climate",
       "avgZipf": 3.048,
       "easeScore": 3.048,
@@ -20674,7 +20674,7 @@
     {
       "id": 77,
       "title": "Dawdle · Parry · Resolve",
-      "snippetBn": "Dawdle না করে টাকার অবমূল্যায়ন Parry করার জন্য দ্রুত ব্যবস্থা নি…",
+      "snippetBn": "Dawdle না করে টাকার অবমূল্যায়ন Parry করার জন্য দ্রুত ব্যবস্থা নিতে হবে",
       "theme": "Politics & Economy",
       "avgZipf": 3.046,
       "easeScore": 3.046,
@@ -20785,7 +20785,7 @@
     {
       "id": 137,
       "title": "Comeuppance · Provision · Criterion",
-      "snippetBn": "আমাদের দেশে অপরাধীদের Comeuppance দেয়ার জন্য মৃত্যুদণ্ড সহ বিভিন…",
+      "snippetBn": "আমাদের দেশে অপরাধীদের Comeuppance দেয়ার জন্য মৃত্যুদণ্ড সহ বিভিন্ন provision…",
       "theme": "Law & Justice",
       "avgZipf": 3.045,
       "easeScore": 3.045,
@@ -20905,7 +20905,7 @@
     {
       "id": 118,
       "title": "Arctic · Predator · Frigid",
-      "snippetBn": "পৃথিবীর arctic অঞ্চলে এক ভয়ানক Predator এর বসবাস, যাকে আমরা মেরু…",
+      "snippetBn": "পৃথিবীর arctic অঞ্চলে এক ভয়ানক Predator এর বসবাস, যাকে আমরা মেরু ভালুক বা “পোলার…",
       "theme": "Nature & Climate",
       "avgZipf": 3.044,
       "easeScore": 3.044,
@@ -21016,7 +21016,7 @@
     {
       "id": 238,
       "title": "Conspicuous · Extradition · Knotty",
-      "snippetBn": "২০১৩ সালের আগে বাংলাদেশ ও ভারতের মধ্যে বন্দি বিনিময়ের জন্য Consp…",
+      "snippetBn": "২০১৩ সালের আগে বাংলাদেশ ও ভারতের মধ্যে বন্দি বিনিময়ের জন্য Conspicuous কোনো…",
       "theme": "Law & Justice",
       "avgZipf": 3.043,
       "easeScore": 3.043,
@@ -21136,7 +21136,7 @@
     {
       "id": 20,
       "title": "Bustling · Frenetic · Expeditious",
-      "snippetBn": "বর্তমান bustling সময়ে চলার পথে আমরা পড়াশুনা ও কাজের পেছনে frene…",
+      "snippetBn": "বর্তমান bustling সময়ে চলার পথে আমরা পড়াশুনা ও কাজের পেছনে frenetic হয়ে যাই",
       "theme": "Nature & Climate",
       "avgZipf": 3.038,
       "easeScore": 3.038,
@@ -21265,7 +21265,7 @@
     {
       "id": 115,
       "title": "Superstition · Malady · Explicate",
-      "snippetBn": "যদিও Superstition একটি সামাজিক malady তবে এই শব্দটিকে কে সঠিকভাবে…",
+      "snippetBn": "যদিও Superstition একটি সামাজিক malady তবে এই শব্দটিকে কে সঠিকভাবে Explicate করা…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.038,
       "easeScore": 3.038,
@@ -21403,7 +21403,7 @@
     {
       "id": 152,
       "title": "Pied · Cistern · Liquidate",
-      "snippetBn": "রুহিতপুরের বাসিন্দা নুরুল ইসলাম ধাতুর তৈরী Pied বালতি, ছুরি এবং ত…",
+      "snippetBn": "রুহিতপুরের বাসিন্দা নুরুল ইসলাম ধাতুর তৈরী Pied বালতি, ছুরি এবং তলোয়ার তৈরী করে…",
       "theme": "Everyday Stories",
       "avgZipf": 3.038,
       "easeScore": 3.038,
@@ -21754,7 +21754,7 @@
     {
       "id": 71,
       "title": "Contempt · Duress · Chastise",
-      "snippetBn": "এমন একটা সময় ছিল যখন শ্বেতাঙ্গরা কালোদের Contempt করতো এমনকি Dur…",
+      "snippetBn": "এমন একটা সময় ছিল যখন শ্বেতাঙ্গরা কালোদের Contempt করতো এমনকি Duress করে দাস…",
       "theme": "Nature & Climate",
       "avgZipf": 3.032,
       "easeScore": 3.032,
@@ -21892,7 +21892,7 @@
     {
       "id": 304,
       "title": "Momentary · Dissolute · Exert",
-      "snippetBn": "Momentary এই জীবনে কিছু Dissolute মানুষ অর্থ উপার্জনের জন্য দুর্ন…",
+      "snippetBn": "Momentary এই জীবনে কিছু Dissolute মানুষ অর্থ উপার্জনের জন্য দুর্নীতির আশ্রয় নেন…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.025,
       "easeScore": 3.025,
@@ -22372,7 +22372,7 @@
     {
       "id": 136,
       "title": "Magnate · Jaunty · Inclination",
-      "snippetBn": "ডোনাল্ড ট্রাম্প একজন Magnate প্রচুর অর্থসম্পত্তির মালিক হিসেবে তি…",
+      "snippetBn": "ডোনাল্ড ট্রাম্প একজন Magnate প্রচুর অর্থসম্পত্তির মালিক হিসেবে তিনি অনেক Jaunty…",
       "theme": "Politics & Economy",
       "avgZipf": 3.017,
       "easeScore": 3.017,
@@ -22603,7 +22603,7 @@
     {
       "id": 51,
       "title": "Indictment · Indiscriminate · Embezzlement",
-      "snippetBn": "Indictment পাওয়া গিয়েছে সুনামগঞ্জের রূপপুর গ্রামের গ্রামপ্রধান…",
+      "snippetBn": "Indictment পাওয়া গিয়েছে সুনামগঞ্জের রূপপুর গ্রামের গ্রামপ্রধান Indiscriminate…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.015,
       "easeScore": 3.015,
@@ -22723,7 +22723,7 @@
     {
       "id": 146,
       "title": "Valedictory · Plaudit · Reciprocal",
-      "snippetBn": "ইন্দোনেশিয়ার Valedictory রাষ্ট্রদূত বাংলাদেশের প্রধান উপদেষ্টা ড…",
+      "snippetBn": "ইন্দোনেশিয়ার Valedictory রাষ্ট্রদূত বাংলাদেশের প্রধান উপদেষ্টা ডঃ মুহাম্মদ…",
       "theme": "Politics & Economy",
       "avgZipf": 3.011,
       "easeScore": 3.011,
@@ -23176,7 +23176,7 @@
     {
       "id": 301,
       "title": "Oppression · Luxurious · Yearning",
-      "snippetBn": "বিশ্বের বিভিন্ন দেশ থেকে Oppression এর শিকার হয়ে কিংবা Luxurious…",
+      "snippetBn": "বিশ্বের বিভিন্ন দেশ থেকে Oppression এর শিকার হয়ে কিংবা Luxurious জীবনের Yearning…",
       "theme": "Nature & Climate",
       "avgZipf": 3.004,
       "easeScore": 3.004,
@@ -23407,7 +23407,7 @@
     {
       "id": 180,
       "title": "Succinct · Captivating · Outmoded",
-      "snippetBn": "ক্রিকেটের Succinct ভার্সন টি২০ ক্রিকেট খেলাকে আরো Captivating করে…",
+      "snippetBn": "ক্রিকেটের Succinct ভার্সন টি২০ ক্রিকেট খেলাকে আরো Captivating করে তুলেছে",
       "theme": "Culture & Sports",
       "avgZipf": 3.003,
       "easeScore": 3.003,
@@ -23518,7 +23518,7 @@
     {
       "id": 328,
       "title": "Rhapsodize · Lampoon · Maudlin",
-      "snippetBn": "আমাদের সমাজে সুন্দর চেহারার মানুষদেরকে নিয়ে সবাই Rhapsodize করে…",
+      "snippetBn": "আমাদের সমাজে সুন্দর চেহারার মানুষদেরকে নিয়ে সবাই Rhapsodize করে আর দেখতে অসুন্দর…",
       "theme": "Society & Daily Life",
       "avgZipf": 3.043,
       "easeScore": 3.003,
@@ -23776,7 +23776,7 @@
     {
       "id": 114,
       "title": "Persevere · Irrepressible · Sluggard",
-      "snippetBn": "জীবনে সফলতার জন্য Persevere জরুরি, পাশাপাশি দরকার Irrepressible প…",
+      "snippetBn": "জীবনে সফলতার জন্য Persevere জরুরি, পাশাপাশি দরকার Irrepressible পরিশ্রমী হওয়া",
       "theme": "Nature & Climate",
       "avgZipf": 3,
       "easeScore": 3,
@@ -23887,7 +23887,7 @@
     {
       "id": 209,
       "title": "Terminus · Antiquated · Conflagration",
-      "snippetBn": "শেরপুরের রেললাইনের Terminus থেকে একটু দূরে ৫০০ বছরের Antiquated এ…",
+      "snippetBn": "শেরপুরের রেললাইনের Terminus থেকে একটু দূরে ৫০০ বছরের Antiquated একটি ভবন ছিল সেই…",
       "theme": "Nature & Climate",
       "avgZipf": 2.998,
       "easeScore": 2.998,
@@ -24127,7 +24127,7 @@
     {
       "id": 195,
       "title": "Infamous · Accomplice · Harbor",
-      "snippetBn": "Infamous সন্ত্রাসী রাসেল ও তার Accomplice সুমনকে চট্টগ্রাম Harbor…",
+      "snippetBn": "Infamous সন্ত্রাসী রাসেল ও তার Accomplice সুমনকে চট্টগ্রাম Harbor থেকে আজ সকাল ১০…",
       "theme": "Law & Justice",
       "avgZipf": 2.996,
       "easeScore": 2.996,
@@ -24256,7 +24256,7 @@
     {
       "id": 100,
       "title": "Alchemy · Physiology · Preceding",
-      "snippetBn": "Alchemy শান্তি, পদার্থ, Physiology বা চিকিৎসা, সাহিত্য সহ ৫ টি ক্…",
+      "snippetBn": "Alchemy শান্তি, পদার্থ, Physiology বা চিকিৎসা, সাহিত্য সহ ৫ টি ক্ষেত্রে Preceding…",
       "theme": "Politics & Economy",
       "avgZipf": 2.991,
       "easeScore": 2.991,
@@ -24376,7 +24376,7 @@
     {
       "id": 107,
       "title": "Contention · Overtly · Repudiate",
-      "snippetBn": "একটি খুনের ঘটনাকে কেন্দ্র করে কানাডা এবং ইন্ডিয়ার মধ্যে Contenti…",
+      "snippetBn": "একটি খুনের ঘটনাকে কেন্দ্র করে কানাডা এবং ইন্ডিয়ার মধ্যে Contention বৃদ্ধি পেয়েছে",
       "theme": "Nature & Climate",
       "avgZipf": 2.991,
       "easeScore": 2.991,
@@ -24727,7 +24727,7 @@
     {
       "id": 387,
       "title": "Water Hyacinth · Skulk · Pastoral",
-      "snippetBn": "হলদে বক নামের একটি পাখি আছে, যারা মুলত Water Hyacinth এর মধ্যে বস…",
+      "snippetBn": "হলদে বক নামের একটি পাখি আছে, যারা মুলত Water Hyacinth এর মধ্যে বসবাস করে",
       "theme": "Nature & Climate",
       "avgZipf": 2.989,
       "easeScore": 2.989,
@@ -24829,7 +24829,7 @@
     {
       "id": 219,
       "title": "Hermitage · Astute · Grove",
-      "snippetBn": "অনেক দিন আগে জাপানের ছোট একটি গ্রামে একটি Hermitage য়ে একজন Astu…",
+      "snippetBn": "অনেক দিন আগে জাপানের ছোট একটি গ্রামে একটি Hermitage য়ে একজন Astute লোক বসবাস করতো",
       "theme": "Society & Daily Life",
       "avgZipf": 2.983,
       "easeScore": 2.983,
@@ -24940,7 +24940,7 @@
     {
       "id": 7,
       "title": "Indigenously · Deft · Seacoast",
-      "snippetBn": "সম্প্রতি একটি দেশ তাদের Indigenously তৈরি একটি মিসাইল এর সফল পরীক…",
+      "snippetBn": "সম্প্রতি একটি দেশ তাদের Indigenously তৈরি একটি মিসাইল এর সফল পরীক্ষা করেছেন",
       "theme": "History & Geopolitics",
       "avgZipf": 2.98,
       "easeScore": 2.98,
@@ -25282,7 +25282,7 @@
     {
       "id": 150,
       "title": "Pristine · Saga · Prolific",
-      "snippetBn": "হাজারো বছরের Pristine ভূমি হিমালয়ের কথা আমরা বিভিন্ন গল্প ও Saga…",
+      "snippetBn": "হাজারো বছরের Pristine ভূমি হিমালয়ের কথা আমরা বিভিন্ন গল্প ও Saga তে শুনেছি",
       "theme": "Society & Daily Life",
       "avgZipf": 2.978,
       "easeScore": 2.978,
@@ -25504,7 +25504,7 @@
     {
       "id": 106,
       "title": "Novice · Edification · Fervor",
-      "snippetBn": "এই বছর এইচএসসি এর Novice ছাত্র ছাত্রীদের অটো পাস করিয়ে দেয়া হয়…",
+      "snippetBn": "এই বছর এইচএসসি এর Novice ছাত্র ছাত্রীদের অটো পাস করিয়ে দেয়া হয়েছে যা…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.972,
       "easeScore": 2.972,
@@ -25624,7 +25624,7 @@
     {
       "id": 67,
       "title": "Decrepit · Eccentric · Flamboyant",
-      "snippetBn": "সিনবাদ, আরবের এক মহাকাব্যিক নাবিক, একদিন একটি Decrepit দ্বীপে এসে…",
+      "snippetBn": "সিনবাদ, আরবের এক মহাকাব্যিক নাবিক, একদিন একটি Decrepit দ্বীপে এসে পৌছালো",
       "theme": "Everyday Stories",
       "avgZipf": 2.971,
       "easeScore": 2.971,
@@ -25900,7 +25900,7 @@
     {
       "id": 189,
       "title": "Numismatist · Archaic · Dappled",
-      "snippetBn": "Numismatist আসিফ সাহেব, বিভিন্ন দেশে ভ্রমণের সময় তিনি সেদেশের মু…",
+      "snippetBn": "Numismatist আসিফ সাহেব, বিভিন্ন দেশে ভ্রমণের সময় তিনি সেদেশের মুদ্রা সংগ্রহ করেন",
       "theme": "Society & Daily Life",
       "avgZipf": 2.967,
       "easeScore": 2.967,
@@ -26131,7 +26131,7 @@
     {
       "id": 25,
       "title": "Momentous · Prowess · Skinflint",
-      "snippetBn": "চ্যাম্পিয়ন ট্রফির আগে বাংলাদেশ এবং পাকিস্তানের মধ্যে একটি moment…",
+      "snippetBn": "চ্যাম্পিয়ন ট্রফির আগে বাংলাদেশ এবং পাকিস্তানের মধ্যে একটি momentous টেস্ট সিরিজে…",
       "theme": "Culture & Sports",
       "avgZipf": 2.964,
       "easeScore": 2.964,
@@ -26260,7 +26260,7 @@
     {
       "id": 294,
       "title": "Dissimulate · Pallid · Myopic",
-      "snippetBn": "অনেকদিন আগে এক রাজা ছিলেন, তিনি কঠিন রোগে আক্রান্ত ছিলেন তিনি চেয…",
+      "snippetBn": "অনেকদিন আগে এক রাজা ছিলেন, তিনি কঠিন রোগে আক্রান্ত ছিলেন তিনি চেয়েছিলেন তার…",
       "theme": "Health & Medicine",
       "avgZipf": 2.964,
       "easeScore": 2.964,
@@ -26380,7 +26380,7 @@
     {
       "id": 94,
       "title": "Hankering · Expansionist · Holocaust",
-      "snippetBn": "হিটলারের hankering ছিল তিনি তার দেশের পরিধি বৃদ্ধি করে বিশ্ব শাসন…",
+      "snippetBn": "হিটলারের hankering ছিল তিনি তার দেশের পরিধি বৃদ্ধি করে বিশ্ব শাসন করবেন",
       "theme": "History & Geopolitics",
       "avgZipf": 2.963,
       "easeScore": 2.963,
@@ -26500,7 +26500,7 @@
     {
       "id": 322,
       "title": "Acrid · Generosity · Invoke",
-      "snippetBn": "১৪ মার্চ ২০২৫ তারিখে জাতিসংঘের মহাসচিব বাংলাদেশর রোহিঙ্গা ক্যাম্প…",
+      "snippetBn": "১৪ মার্চ ২০২৫ তারিখে জাতিসংঘের মহাসচিব বাংলাদেশর রোহিঙ্গা ক্যাম্প ঘুরে গিয়েছেন",
       "theme": "Politics & Economy",
       "avgZipf": 2.962,
       "easeScore": 2.962,
@@ -26611,7 +26611,7 @@
     {
       "id": 175,
       "title": "Besiege · Gridlock · Cripple",
-      "snippetBn": "কলেজকে বিশ্ববিদ্যালয়ে রূপান্তরের জন্য তিতুমীর কলেজের শিক্ষার্থীর…",
+      "snippetBn": "কলেজকে বিশ্ববিদ্যালয়ে রূপান্তরের জন্য তিতুমীর কলেজের শিক্ষার্থীরা আজ ঢাকাকে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.96,
       "easeScore": 2.96,
@@ -26833,7 +26833,7 @@
     {
       "id": 290,
       "title": "Constituency · Apprehensive · Boorish",
-      "snippetBn": "“নুরহাট” Constituency য়ে তে আজিজুর রহমান নামের একজন প্রার্থী নির…",
+      "snippetBn": "“নুরহাট” Constituency য়ে তে আজিজুর রহমান নামের একজন প্রার্থী নির্বাচনে…",
       "theme": "Politics & Economy",
       "avgZipf": 2.959,
       "easeScore": 2.959,
@@ -26953,7 +26953,7 @@
     {
       "id": 307,
       "title": "Yard · Chaff · Winnow",
-      "snippetBn": "জাহানারা বেগম তার বাড়ির Yard য়ে বসে ভুট্টার Chaff ছাড়িয়ে সেগু…",
+      "snippetBn": "জাহানারা বেগম তার বাড়ির Yard য়ে বসে ভুট্টার Chaff ছাড়িয়ে সেগুলোকে Winnowing…",
       "theme": "Politics & Economy",
       "avgZipf": 2.959,
       "easeScore": 2.959,
@@ -27055,7 +27055,7 @@
     {
       "id": 78,
       "title": "Ingenious · Stubborn · Gesticulation",
-      "snippetBn": "অত্যন্ত Ingenious ক্রিকেটার সাকিব আল হাসান স্বভাবগত দিক দিয়ে একট…",
+      "snippetBn": "অত্যন্ত Ingenious ক্রিকেটার সাকিব আল হাসান স্বভাবগত দিক দিয়ে একটু stubborn কখনো…",
       "theme": "Culture & Sports",
       "avgZipf": 2.957,
       "easeScore": 2.957,
@@ -27166,7 +27166,7 @@
     {
       "id": 356,
       "title": "Nomadic · Insulate · Culinary",
-      "snippetBn": "রাশিয়ার সাইবেরিয়াতে যে Nomadic গুষ্টি বসবাস করে তারা আধুনিক বিশ…",
+      "snippetBn": "রাশিয়ার সাইবেরিয়াতে যে Nomadic গুষ্টি বসবাস করে তারা আধুনিক বিশ্ব থেকে নিজেদের…",
       "theme": "Nature & Climate",
       "avgZipf": 2.957,
       "easeScore": 2.957,
@@ -27304,7 +27304,7 @@
     {
       "id": 145,
       "title": "Aberrant · Neophyte · Attainment",
-      "snippetBn": "২৪ অক্টোবর ২০২৪ সালে বাংলাদেশের বেকারত্বের হার Aberrant ভাবে বৃদ্…",
+      "snippetBn": "২৪ অক্টোবর ২০২৪ সালে বাংলাদেশের বেকারত্বের হার Aberrant ভাবে বৃদ্ধির রিপোর্ট…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.954,
       "easeScore": 2.954,
@@ -27544,7 +27544,7 @@
     {
       "id": 157,
       "title": "Outskirts · Gaze · Disrupt",
-      "snippetBn": "ঢাকা ও তার Outskirts এর অঞ্চলে রাইড শেয়ারিং সার্ভিস ব্যাপকভাবে ব…",
+      "snippetBn": "ঢাকা ও তার Outskirts এর অঞ্চলে রাইড শেয়ারিং সার্ভিস ব্যাপকভাবে বৃদ্ধি পেয়েছে",
       "theme": "Society & Daily Life",
       "avgZipf": 2.953,
       "easeScore": 2.953,
@@ -27775,7 +27775,7 @@
     {
       "id": 87,
       "title": "Ceaseless · Bolt · Gusty",
-      "snippetBn": "গত ২৪ ঘন্টা ধরে Ceaseless ভাবে বৃষ্টি হচ্ছে এর সাথে Bolt সহ Gusty…",
+      "snippetBn": "গত ২৪ ঘন্টা ধরে Ceaseless ভাবে বৃষ্টি হচ্ছে এর সাথে Bolt সহ Gusty বাতাস বয়ে…",
       "theme": "Nature & Climate",
       "avgZipf": 2.95,
       "easeScore": 2.95,
@@ -27886,7 +27886,7 @@
     {
       "id": 163,
       "title": "Arrears · Reimburse · Intricacy",
-      "snippetBn": "ভারত থেকে আনা বিদ্যুতের জন্য আদানি গুষ্টির Arrears টাকা Reimburse…",
+      "snippetBn": "ভারত থেকে আনা বিদ্যুতের জন্য আদানি গুষ্টির Arrears টাকা Reimburse নিয়ে Intricacy…",
       "theme": "Science & Tech",
       "avgZipf": 2.949,
       "easeScore": 2.949,
@@ -28117,7 +28117,7 @@
     {
       "id": 190,
       "title": "Uninhibited · Raconteur · Anecdote",
-      "snippetBn": "তন্ময় ও রাজু তারা তাদের দাদিকে অনেক ভালোবাসে, তাদের যত দাবি আছে…",
+      "snippetBn": "তন্ময় ও রাজু তারা তাদের দাদিকে অনেক ভালোবাসে, তাদের যত দাবি আছে সব তারা…",
       "theme": "Everyday Stories",
       "avgZipf": 2.941,
       "easeScore": 2.941,
@@ -28348,7 +28348,7 @@
     {
       "id": 158,
       "title": "Extraneous · Perfidious · Sleight",
-      "snippetBn": "Extraneous ব্রিটিশরা এই উপমহাদেশে প্রথম এসেছিলো ব্যবসা বাণিজ্যের…",
+      "snippetBn": "Extraneous ব্রিটিশরা এই উপমহাদেশে প্রথম এসেছিলো ব্যবসা বাণিজ্যের জন্য, পরবর্তীতে…",
       "theme": "Politics & Economy",
       "avgZipf": 2.935,
       "easeScore": 2.935,
@@ -28588,7 +28588,7 @@
     {
       "id": 128,
       "title": "Pacifist · Concurrent · Anarchist",
-      "snippetBn": "মিয়ানমারের রাজনৈতিক ব্যক্তিরা দাবি করেন তারা একটি Pacifist দেশ য…",
+      "snippetBn": "মিয়ানমারের রাজনৈতিক ব্যক্তিরা দাবি করেন তারা একটি Pacifist দেশ যা তাদের…",
       "theme": "Politics & Economy",
       "avgZipf": 2.93,
       "easeScore": 2.93,
@@ -28819,7 +28819,7 @@
     {
       "id": 323,
       "title": "Immaculate · Ceasefire · Intransigence",
-      "snippetBn": "একসময়ের Immaculate শহর গাজা ইসরাইলি হামলায় ধ্বংসস্তূপে পরিণত হয…",
+      "snippetBn": "একসময়ের Immaculate শহর গাজা ইসরাইলি হামলায় ধ্বংসস্তূপে পরিণত হয়েছে",
       "theme": "Society & Daily Life",
       "avgZipf": 2.93,
       "easeScore": 2.93,
@@ -28930,7 +28930,7 @@
     {
       "id": 172,
       "title": "Abeyance · Reinstate · Provender",
-      "snippetBn": "বাংলাদেশ এবং পাকিস্তানের মধ্যে সমুদ্রপথে বাণিজ্য বহুবছর ধরেই Abey…",
+      "snippetBn": "বাংলাদেশ এবং পাকিস্তানের মধ্যে সমুদ্রপথে বাণিজ্য বহুবছর ধরেই Abeyance অবস্থায় ছিল",
       "theme": "Politics & Economy",
       "avgZipf": 2.923,
       "easeScore": 2.923,
@@ -29161,7 +29161,7 @@
     {
       "id": 256,
       "title": "Adolescent · Deterrent · Repugnant",
-      "snippetBn": "রবিনের এখন Adolescent বয়স, তার বাবা মা তাকে টিকটক ব্যবহার করতে D…",
+      "snippetBn": "রবিনের এখন Adolescent বয়স, তার বাবা মা তাকে টিকটক ব্যবহার করতে Deterrent করেন",
       "theme": "Health & Medicine",
       "avgZipf": 2.92,
       "easeScore": 2.92,
@@ -29383,7 +29383,7 @@
     {
       "id": 248,
       "title": "Congruity · Convivial · Effusive",
-      "snippetBn": "সারা বিশ্বের সাথে Congruity রেখে বাংলাদেশেও Convivial পরিবেশে ৩১…",
+      "snippetBn": "সারা বিশ্বের সাথে Congruity রেখে বাংলাদেশেও Convivial পরিবেশে ৩১ শে ডিসেম্বর পালন…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.955,
       "easeScore": 2.915,
@@ -29539,7 +29539,7 @@
     {
       "id": 97,
       "title": "Ambitious · Connubial · Felicitous",
-      "snippetBn": "Ambitious তরুণ তরুণীরা অনেক প্রত্যাশা নিয়ে connubial সম্পর্কে আব…",
+      "snippetBn": "Ambitious তরুণ তরুণীরা অনেক প্রত্যাশা নিয়ে connubial সম্পর্কে আবদ্ধ হয়",
       "theme": "Nature & Climate",
       "avgZipf": 2.911,
       "easeScore": 2.911,
@@ -29677,7 +29677,7 @@
     {
       "id": 234,
       "title": "Promulgate · Discontent · Effigy",
-      "snippetBn": "সম্প্রতি একটি দেশে সেদেশের জ্বালানিমন্ত্রী Promulgate করেন, সেদেশ…",
+      "snippetBn": "সম্প্রতি একটি দেশে সেদেশের জ্বালানিমন্ত্রী Promulgate করেন, সেদেশে জ্বালানি তেলের…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.908,
       "easeScore": 2.908,
@@ -29788,7 +29788,7 @@
     {
       "id": 10,
       "title": "Anathema · Umpteen · Annihilation",
-      "snippetBn": "দ্বিতীয় বিশ্বযুদ্ধের Anathema এখনো পৃথিবীর বহু দেশ বয়ে বেড়াচ্ছ…",
+      "snippetBn": "দ্বিতীয় বিশ্বযুদ্ধের Anathema এখনো পৃথিবীর বহু দেশ বয়ে বেড়াচ্ছে Umpteen…",
       "theme": "History & Geopolitics",
       "avgZipf": 2.906,
       "easeScore": 2.906,
@@ -29935,7 +29935,7 @@
     {
       "id": 331,
       "title": "Husk · Whiff · Ripen",
-      "snippetBn": "বৈশাখ মাসে আমাদের দেশের গ্রামের বাতাসে ধানের Husk এর Whiff সর্বত্…",
+      "snippetBn": "বৈশাখ মাসে আমাদের দেশের গ্রামের বাতাসে ধানের Husk এর Whiff সর্বত্র পাওয়া যায়",
       "theme": "Nature & Climate",
       "avgZipf": 2.906,
       "easeScore": 2.906,
@@ -30046,7 +30046,7 @@
     {
       "id": 44,
       "title": "Bandit · Ransom · Gainsay",
-      "snippetBn": "আরব সাগর এবং ভারত মহাসাগরে সোমালিয়ান Bandit রা জাহাজ আটক করে Ran…",
+      "snippetBn": "আরব সাগর এবং ভারত মহাসাগরে সোমালিয়ান Bandit রা জাহাজ আটক করে Ransom দাবি করে",
       "theme": "Law & Justice",
       "avgZipf": 2.904,
       "easeScore": 2.904,
@@ -30166,7 +30166,7 @@
     {
       "id": 206,
       "title": "Lunatic · Bohemian · Ashen",
-      "snippetBn": "একজন Lunatic ব্যক্তি Bohemian হয়ে বাজারে ঘুরে বেড়াচ্ছিল তার মাথ…",
+      "snippetBn": "একজন Lunatic ব্যক্তি Bohemian হয়ে বাজারে ঘুরে বেড়াচ্ছিল তার মাথায় ছিল Ashen…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.901,
       "easeScore": 2.901,
@@ -30277,7 +30277,7 @@
     {
       "id": 138,
       "title": "Diurnal · Affliction · Chortle",
-      "snippetBn": "Diurnal জীবনে আমরা মানসিক বিভিন্ন অনুভূতির মধ্য দিয়ে যাই, কখনো A…",
+      "snippetBn": "Diurnal জীবনে আমরা মানসিক বিভিন্ন অনুভূতির মধ্য দিয়ে যাই, কখনো Affliction পেয়ে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.9,
       "easeScore": 2.9,
@@ -30388,7 +30388,7 @@
     {
       "id": 3,
       "title": "Wrangle · Unfurl · Banter",
-      "snippetBn": "যুক্তরাষ্ট্রের আসন্ন নির্বাচন নিয়ে ডেমোক্রেটিক এবং রিপাবলিকানদের…",
+      "snippetBn": "যুক্তরাষ্ট্রের আসন্ন নির্বাচন নিয়ে ডেমোক্রেটিক এবং রিপাবলিকানদের মধ্যে wrangle…",
       "theme": "Politics & Economy",
       "avgZipf": 3.138,
       "easeScore": 2.898,
@@ -30862,7 +30862,7 @@
     {
       "id": 154,
       "title": "Daunt · Frantic · Remonstrance",
-      "snippetBn": "সন্ত্রাসীরা সম্প্রতি বলিউড অভিনেতা সালমান খানকে Daunt দেখিয়ে তার…",
+      "snippetBn": "সন্ত্রাসীরা সম্প্রতি বলিউড অভিনেতা সালমান খানকে Daunt দেখিয়ে তার কাছ থেকে ৫ কোটি…",
       "theme": "Law & Justice",
       "avgZipf": 2.896,
       "easeScore": 2.896,
@@ -30982,7 +30982,7 @@
     {
       "id": 225,
       "title": "Dauntless · Vampire · Upshot",
-      "snippetBn": "১৬ ডিসেম্বর ১৯৭১ সালে পূর্ব পাকিস্তানের Dauntless মানুষ Vampire প…",
+      "snippetBn": "১৬ ডিসেম্বর ১৯৭১ সালে পূর্ব পাকিস্তানের Dauntless মানুষ Vampire পশ্চিম পাকিস্তানী…",
       "theme": "History & Geopolitics",
       "avgZipf": 2.894,
       "easeScore": 2.894,
@@ -31129,7 +31129,7 @@
     {
       "id": 270,
       "title": "Disenfranchise · Enfranchise · Impartial",
-      "snippetBn": "বিগত কয়েকবছর বাংলাদেশের মানুষ Disenfranchise ছিল, অনেকেই নিজের প…",
+      "snippetBn": "বিগত কয়েকবছর বাংলাদেশের মানুষ Disenfranchise ছিল, অনেকেই নিজের পছন্দমতো নেতাকে…",
       "theme": "Politics & Economy",
       "avgZipf": 2.894,
       "easeScore": 2.894,
@@ -31498,7 +31498,7 @@
     {
       "id": 286,
       "title": "Cemetery · Revelry · Impasse",
-      "snippetBn": "ঢাকার একটি Cemetery এর পাশে কয়েকজন কলেজ পড়ুয়া তরুণ মাদক সেবন ও…",
+      "snippetBn": "ঢাকার একটি Cemetery এর পাশে কয়েকজন কলেজ পড়ুয়া তরুণ মাদক সেবন ও মদ্যপান করে…",
       "theme": "Law & Justice",
       "avgZipf": 2.887,
       "easeScore": 2.887,
@@ -31618,7 +31618,7 @@
     {
       "id": 204,
       "title": "Antediluvian · Behemoth · Meteorite",
-      "snippetBn": "Antediluvian সময়ে ডাইনোসর সহ অনেক Behemoth প্রাণীর অস্তিত্ব এই প…",
+      "snippetBn": "Antediluvian সময়ে ডাইনোসর সহ অনেক Behemoth প্রাণীর অস্তিত্ব এই পৃথিবীতে ছিল,…",
       "theme": "Nature & Climate",
       "avgZipf": 2.884,
       "easeScore": 2.884,
@@ -31729,7 +31729,7 @@
     {
       "id": 75,
       "title": "Barbarian · Certitude · Incursion",
-      "snippetBn": "ইসরাইলের Barbarian হামলায় হিজবুল্লাহ নেতা হাসান নাসরুল্লাহর মৃত্…",
+      "snippetBn": "ইসরাইলের Barbarian হামলায় হিজবুল্লাহ নেতা হাসান নাসরুল্লাহর মৃত্যু হয়েছে বলে…",
       "theme": "Law & Justice",
       "avgZipf": 2.882,
       "easeScore": 2.882,
@@ -31858,7 +31858,7 @@
     {
       "id": 124,
       "title": "Retiring · Opulence · Demeanor",
-      "snippetBn": "সিয়াম রাজধানীর একটি বেসরকারি বিশ্ববিদ্যালয়ের তৃতীয় বর্ষের ছাত্…",
+      "snippetBn": "সিয়াম রাজধানীর একটি বেসরকারি বিশ্ববিদ্যালয়ের তৃতীয় বর্ষের ছাত্র, ব্যক্তি জীবনে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.882,
       "easeScore": 2.882,
@@ -32089,7 +32089,7 @@
     {
       "id": 365,
       "title": "Molestation · Aloft · Scoundrel",
-      "snippetBn": "Molestation এর বিরুদ্ধে কিছু মেয়ে তাদের Aloft য়ে পোস্টার প্রদর্…",
+      "snippetBn": "Molestation এর বিরুদ্ধে কিছু মেয়ে তাদের Aloft য়ে পোস্টার প্রদর্শন করে প্রতিবাদ…",
       "theme": "Law & Justice",
       "avgZipf": 2.879,
       "easeScore": 2.879,
@@ -32209,7 +32209,7 @@
     {
       "id": 371,
       "title": "Canine · Breeding · Extenuate",
-      "snippetBn": "ঢাকা সহ দেশের অনেক স্থানে Canine সম্পর্কিত বিভিন্ন সমস্যা লক্ষ্য…",
+      "snippetBn": "ঢাকা সহ দেশের অনেক স্থানে Canine সম্পর্কিত বিভিন্ন সমস্যা লক্ষ্য করা যায়",
       "theme": "Nature & Climate",
       "avgZipf": 2.878,
       "easeScore": 2.878,
@@ -32347,7 +32347,7 @@
     {
       "id": 155,
       "title": "Recumbent · Dermatologist · Pediatrician",
-      "snippetBn": "জমির আলী ৮৩ বছর বয়সে একা বাড়িতে বিছানায় Recumbent রয়েছেন, ২ স…",
+      "snippetBn": "জমির আলী ৮৩ বছর বয়সে একা বাড়িতে বিছানায় Recumbent রয়েছেন, ২ সপ্তাহ ধরে অসুস্থ…",
       "theme": "Health & Medicine",
       "avgZipf": 2.877,
       "easeScore": 2.877,
@@ -32458,7 +32458,7 @@
     {
       "id": 141,
       "title": "Inferno · Slumber · Smolder",
-      "snippetBn": "কিশোরগঞ্জের হোসেনপুরে একটি inferno এর ঘটনা ঘটেছে, এতে ১০ টি দোকান…",
+      "snippetBn": "কিশোরগঞ্জের হোসেনপুরে একটি inferno এর ঘটনা ঘটেছে, এতে ১০ টি দোকান পুড়ে ঘায়",
       "theme": "Society & Daily Life",
       "avgZipf": 2.876,
       "easeScore": 2.876,
@@ -32569,7 +32569,7 @@
     {
       "id": 284,
       "title": "Imperishable · Discretion · Paradigm",
-      "snippetBn": "মানুষের জীবন Imperishable নয় তাই ছোট্র এই জীবনে নিজের Discretion…",
+      "snippetBn": "মানুষের জীবন Imperishable নয় তাই ছোট্র এই জীবনে নিজের Discretion কাজে লাগিয়ে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.876,
       "easeScore": 2.876,
@@ -32827,7 +32827,7 @@
     {
       "id": 306,
       "title": "Incisive · Enmity · Acidulous",
-      "snippetBn": "দেশের বর্তমান পরিস্থিতিতে বাংলাদেশ আর্মি প্রধান Incisive ভাষা ব্য…",
+      "snippetBn": "দেশের বর্তমান পরিস্থিতিতে বাংলাদেশ আর্মি প্রধান Incisive ভাষা ব্যবহার করে দেশের…",
       "theme": "Politics & Economy",
       "avgZipf": 2.868,
       "easeScore": 2.868,
@@ -32947,7 +32947,7 @@
     {
       "id": 246,
       "title": "Hoary · Wrinkle · Colander",
-      "snippetBn": "রহিমা বেগম, বয়সের কারণে চুল Hoary হয়ে গিয়েছে, চেহারায় Wrinkle…",
+      "snippetBn": "রহিমা বেগম, বয়সের কারণে চুল Hoary হয়ে গিয়েছে, চেহারায় Wrinkle পড়েছে",
       "theme": "Society & Daily Life",
       "avgZipf": 2.866,
       "easeScore": 2.866,
@@ -33058,7 +33058,7 @@
     {
       "id": 142,
       "title": "Stalemate · Downcast · Resentment",
-      "snippetBn": "রাজধানীর কাকরাইল ও তার আশেপাশের এলাকাতে নিয়মিতই বিভিন্ন দাবি নিয…",
+      "snippetBn": "রাজধানীর কাকরাইল ও তার আশেপাশের এলাকাতে নিয়মিতই বিভিন্ন দাবি নিয়ে সভা-সমাবেশের…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.859,
       "easeScore": 2.859,
@@ -33169,7 +33169,7 @@
     {
       "id": 351,
       "title": "Gourmand · Impel · Leisure",
-      "snippetBn": "বাফেট বা বুফের খাবারদাবার সবসময়ই Gourmand ব্যক্তিদের Impel করে,…",
+      "snippetBn": "বাফেট বা বুফের খাবারদাবার সবসময়ই Gourmand ব্যক্তিদের Impel করে, যেকারণে Leisure…",
       "theme": "Nature & Climate",
       "avgZipf": 2.857,
       "easeScore": 2.857,
@@ -33307,7 +33307,7 @@
     {
       "id": 102,
       "title": "Congenital · Discrete · Tutelage",
-      "snippetBn": "প্রতিটি মানব শিশুর Congenital কিছু বৈশিষ্ট থাকে, যা তাকে অন্য প্র…",
+      "snippetBn": "প্রতিটি মানব শিশুর Congenital কিছু বৈশিষ্ট থাকে, যা তাকে অন্য প্রাণী থেকে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.853,
       "easeScore": 2.853,
@@ -33418,7 +33418,7 @@
     {
       "id": 164,
       "title": "Farewell · Primp · Disheveled",
-      "snippetBn": "রেহানার কলেজ জীবনের আজ শেষ দিন, কলেজ কর্তৃপক্ষ এই দিনে প্রতিবছর F…",
+      "snippetBn": "রেহানার কলেজ জীবনের আজ শেষ দিন, কলেজ কর্তৃপক্ষ এই দিনে প্রতিবছর Farewell অনুষ্ঠান…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.849,
       "easeScore": 2.849,
@@ -33538,7 +33538,7 @@
     {
       "id": 72,
       "title": "Beeline · Dowdy · Brittle",
-      "snippetBn": "খাদ্য ও শারীরিক পরিশ্রমের সাথে সুস্বাস্থ্যের Beeline সম্পর্ক বিদ্…",
+      "snippetBn": "খাদ্য ও শারীরিক পরিশ্রমের সাথে সুস্বাস্থ্যের Beeline সম্পর্ক বিদ্যমান",
       "theme": "Health & Medicine",
       "avgZipf": 2.847,
       "easeScore": 2.847,
@@ -33658,7 +33658,7 @@
     {
       "id": 161,
       "title": "Alimentary · Indispensable · Hardy",
-      "snippetBn": "বলা হয় মাছে ভাতে বাঙালি, এই ভাত আমাদের দেশের অনেক বড় একটা জনগোষ…",
+      "snippetBn": "বলা হয় মাছে ভাতে বাঙালি, এই ভাত আমাদের দেশের অনেক বড় একটা জনগোষ্ঠীর Alimentary…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.841,
       "easeScore": 2.841,
@@ -33769,7 +33769,7 @@
     {
       "id": 41,
       "title": "Gregarious · Aquatic · Altruistic",
-      "snippetBn": "ডলফিন একটি gregarious প্রাণী, একই সাথে aquatic প্রাণীটিকে altruis…",
+      "snippetBn": "ডলফিন একটি gregarious প্রাণী, একই সাথে aquatic প্রাণীটিকে altruistic হিসাবেও…",
       "theme": "Nature & Climate",
       "avgZipf": 2.835,
       "easeScore": 2.835,
@@ -34120,7 +34120,7 @@
     {
       "id": 170,
       "title": "Hoodwink · Outlandish · Wizardry",
-      "snippetBn": "সিনিয়র নার্স ফাইজা আহমেদের কাছ থেকে Hoodwink করে প্রায় ১০ লক্ষ…",
+      "snippetBn": "সিনিয়র নার্স ফাইজা আহমেদের কাছ থেকে Hoodwink করে প্রায় ১০ লক্ষ টাকা হাতিয়ে…",
       "theme": "Nature & Climate",
       "avgZipf": 2.829,
       "easeScore": 2.829,
@@ -34369,7 +34369,7 @@
     {
       "id": 176,
       "title": "Insurgent · Intrude · Ascertain",
-      "snippetBn": "মিয়ানমারের Insurgent আরাকান আর্মি বাংলাদেশের জলসীমায় Intrude কর…",
+      "snippetBn": "মিয়ানমারের Insurgent আরাকান আর্মি বাংলাদেশের জলসীমায় Intrude করে ১১ জন জেলেকে…",
       "theme": "Law & Justice",
       "avgZipf": 2.821,
       "easeScore": 2.821,
@@ -34489,7 +34489,7 @@
     {
       "id": 53,
       "title": "Promulgate · Potentate · Obdurate",
-      "snippetBn": "সাংবাদিক মহসিন উল হাকিম সুন্দরবনের মানুষের জীবন নিয়ে ভিডিও তৈরি…",
+      "snippetBn": "সাংবাদিক মহসিন উল হাকিম সুন্দরবনের মানুষের জীবন নিয়ে ভিডিও তৈরি করেন",
       "theme": "Nature & Climate",
       "avgZipf": 2.816,
       "easeScore": 2.816,
@@ -34711,7 +34711,7 @@
     {
       "id": 275,
       "title": "Truce · Assuage · Exigency",
-      "snippetBn": "ইসরাইল ও গাজার যুদ্ধ মধ্যপ্রাচ্য ও সারা পৃথিবীর জন্য মাথাব্যথার ক…",
+      "snippetBn": "ইসরাইল ও গাজার যুদ্ধ মধ্যপ্রাচ্য ও সারা পৃথিবীর জন্য মাথাব্যথার কারণ ছিল",
       "theme": "History & Geopolitics",
       "avgZipf": 2.816,
       "easeScore": 2.816,
@@ -34933,7 +34933,7 @@
     {
       "id": 160,
       "title": "Elegy · Mutinous · Ordain",
-      "snippetBn": "১০ নভেম্বর দিনটি বাঙালি গণতন্ত্রকামী মানুষের জন্য Elegy আবৃত্তি ক…",
+      "snippetBn": "১০ নভেম্বর দিনটি বাঙালি গণতন্ত্রকামী মানুষের জন্য Elegy আবৃত্তি করার দিন কারণ এই…",
       "theme": "Law & Justice",
       "avgZipf": 2.809,
       "easeScore": 2.809,
@@ -35044,7 +35044,7 @@
     {
       "id": 57,
       "title": "Impoverished · Friable · Improbable",
-      "snippetBn": "Impoverished এবং উন্নয়নশীল দেশের জন্য জনসংখ্যা বৃদ্ধি একটি প্রধা…",
+      "snippetBn": "Impoverished এবং উন্নয়নশীল দেশের জন্য জনসংখ্যা বৃদ্ধি একটি প্রধান সমস্যা",
       "theme": "Politics & Economy",
       "avgZipf": 2.807,
       "easeScore": 2.807,
@@ -35266,7 +35266,7 @@
     {
       "id": 281,
       "title": "Unruly · Vulgarity · Introvert",
-      "snippetBn": "সন্তান Unruly হয়ে যাবে, Vulgarity শিখবে এই ভয়ে অনেক পরিবার সন্ত…",
+      "snippetBn": "সন্তান Unruly হয়ে যাবে, Vulgarity শিখবে এই ভয়ে অনেক পরিবার সন্তানকে বন্ধু…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.802,
       "easeScore": 2.802,
@@ -35377,7 +35377,7 @@
     {
       "id": 108,
       "title": "Parched · Specimen · Antecedent",
-      "snippetBn": "মঙ্গল গ্রহ একটি Parched গ্রহ, নাসার বিজ্ঞানীরা রোবোটিক বিভিন্ন অভ…",
+      "snippetBn": "মঙ্গল গ্রহ একটি Parched গ্রহ, নাসার বিজ্ঞানীরা রোবোটিক বিভিন্ন অভিযান পরিচালনা…",
       "theme": "Nature & Climate",
       "avgZipf": 2.8,
       "easeScore": 2.8,
@@ -35497,7 +35497,7 @@
     {
       "id": 130,
       "title": "Degenerate · Depredation · Harrowing",
-      "snippetBn": "দেশে বর্তমানে আইনশৃঙ্খলা পরিস্থিতির Degenerate হওয়ার কারণে অপরাধ…",
+      "snippetBn": "দেশে বর্তমানে আইনশৃঙ্খলা পরিস্থিতির Degenerate হওয়ার কারণে অপরাধ প্রবণতা বেড়েছে",
       "theme": "Law & Justice",
       "avgZipf": 2.8,
       "easeScore": 2.8,
@@ -35608,7 +35608,7 @@
     {
       "id": 335,
       "title": "Millennium · Archaeologist · Alluvium",
-      "snippetBn": "ধারণা করা হতো ইন্দাস ভ্যালি সিভিলাইজেশন খ্রিস্টপূর্ব ৩ Millennium…",
+      "snippetBn": "ধারণা করা হতো ইন্দাস ভ্যালি সিভিলাইজেশন খ্রিস্টপূর্ব ৩ Millennium আগে বা ৩৩০০ বছর…",
       "theme": "History & Geopolitics",
       "avgZipf": 2.997,
       "easeScore": 2.797,
@@ -35800,7 +35800,7 @@
     {
       "id": 62,
       "title": "Maverick · Repast · Cringe",
-      "snippetBn": "আমাদের দেশের একজন বড় ব্যবসায়ী একসময় Maverick হয়ে ঘুরে বেড়াতো…",
+      "snippetBn": "আমাদের দেশের একজন বড় ব্যবসায়ী একসময় Maverick হয়ে ঘুরে বেড়াতো, এখন সে অনেক…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.795,
       "easeScore": 2.795,
@@ -36022,7 +36022,7 @@
     {
       "id": 360,
       "title": "Quizzical · Prowl · Beleaguer",
-      "snippetBn": "মেঘনা নদীর কাছাকাছি একটি বাজারে কয়েকজন সন্দেহভাজন ব্যক্তি Quizzi…",
+      "snippetBn": "মেঘনা নদীর কাছাকাছি একটি বাজারে কয়েকজন সন্দেহভাজন ব্যক্তি Quizzical দৃষ্টি নিয়ে…",
       "theme": "Law & Justice",
       "avgZipf": 2.789,
       "easeScore": 2.789,
@@ -36631,7 +36631,7 @@
     {
       "id": 26,
       "title": "Languish · Unscrupulous · Nefarious",
-      "snippetBn": "বাংলাদেশের languish অর্থনীতিকে প্রাণবন্ত করার জন্য বর্তমান গভর্নর…",
+      "snippetBn": "বাংলাদেশের languish অর্থনীতিকে প্রাণবন্ত করার জন্য বর্তমান গভর্নর কিছু পরিকল্পনা…",
       "theme": "Politics & Economy",
       "avgZipf": 2.783,
       "easeScore": 2.783,
@@ -36760,7 +36760,7 @@
     {
       "id": 121,
       "title": "Torrential · Natty · Sinuous",
-      "snippetBn": "Torrential বৃষ্টির কারণে দক্ষিণ সুদানে ভয়াবহ বন্যায় হাজার হাজার…",
+      "snippetBn": "Torrential বৃষ্টির কারণে দক্ষিণ সুদানে ভয়াবহ বন্যায় হাজার হাজার Natty গ্রাম…",
       "theme": "Nature & Climate",
       "avgZipf": 2.782,
       "easeScore": 2.782,
@@ -36982,7 +36982,7 @@
     {
       "id": 220,
       "title": "Compliant · Complacency · Malcontent",
-      "snippetBn": "আতিকুর রহমানের ২ ছেলে ও ২ মেয়ে, তার মেয়েরা বেশ Compliant স্বভাব…",
+      "snippetBn": "আতিকুর রহমানের ২ ছেলে ও ২ মেয়ে, তার মেয়েরা বেশ Compliant স্বভাবের, তাই তাদেরকে…",
       "theme": "Politics & Economy",
       "avgZipf": 2.778,
       "easeScore": 2.778,
@@ -37093,7 +37093,7 @@
     {
       "id": 245,
       "title": "Alluring · Restrained · Gustatory",
-      "snippetBn": "রাস্তার পাশের Alluring খাবার দেখে খাদ্য প্রেমী মানুষেরা নিজেকে Re…",
+      "snippetBn": "রাস্তার পাশের Alluring খাবার দেখে খাদ্য প্রেমী মানুষেরা নিজেকে Restrained রাখতে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.777,
       "easeScore": 2.777,
@@ -37204,7 +37204,7 @@
     {
       "id": 230,
       "title": "Dais · Collate · Foreshadow",
-      "snippetBn": "জলবায়ু পরিবর্তনের প্রভাব শীর্ষক এক সম্মেলনে একজন জলবায়ু গবেষক ফ…",
+      "snippetBn": "জলবায়ু পরিবর্তনের প্রভাব শীর্ষক এক সম্মেলনে একজন জলবায়ু গবেষক ফখরুল আহমেদ…",
       "theme": "Nature & Climate",
       "avgZipf": 2.774,
       "easeScore": 2.774,
@@ -37333,7 +37333,7 @@
     {
       "id": 70,
       "title": "Baleful · Digression · Frenetic",
-      "snippetBn": "প্রযুক্তির আগ্রাসনের ফলে ছেলে-মেয়েদের মধ্যে টিকটক এবং রিলের প্রত…",
+      "snippetBn": "প্রযুক্তির আগ্রাসনের ফলে ছেলে-মেয়েদের মধ্যে টিকটক এবং রিলের প্রতি একধরনের…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.773,
       "easeScore": 2.773,
@@ -37795,7 +37795,7 @@
     {
       "id": 174,
       "title": "Indelible · Cursive · Quirk",
-      "snippetBn": "বাংলা সাহিত্যে হুমায়ুন আহমেদের অবদান Indelible তিনি তার জীবদ্দশা…",
+      "snippetBn": "বাংলা সাহিত্যে হুমায়ুন আহমেদের অবদান Indelible তিনি তার জীবদ্দশায় অসংখ্য গল্প,…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.754,
       "easeScore": 2.754,
@@ -38035,7 +38035,7 @@
     {
       "id": 66,
       "title": "Expertise · Gauche · Calumny",
-      "snippetBn": "তাজুল ইসলাম পদার্থ বিজ্ঞানের একজন কলেজ শিক্ষক, এই বিষয়ে তার Expe…",
+      "snippetBn": "তাজুল ইসলাম পদার্থ বিজ্ঞানের একজন কলেজ শিক্ষক, এই বিষয়ে তার Expertise ছিল দারুন,…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.753,
       "easeScore": 2.753,
@@ -38146,7 +38146,7 @@
     {
       "id": 208,
       "title": "Rostrum · Diagnosis · Respiration",
-      "snippetBn": "মেডিকেল কলেজ নতুন পাশ করা মেডিকেল স্টুডেন্টদের নিয়ে আলোচনার আয়জ…",
+      "snippetBn": "মেডিকেল কলেজ নতুন পাশ করা মেডিকেল স্টুডেন্টদের নিয়ে আলোচনার আয়জন করেন",
       "theme": "Health & Medicine",
       "avgZipf": 2.752,
       "easeScore": 2.752,
@@ -38257,7 +38257,7 @@
     {
       "id": 28,
       "title": "Minacious · Appall · Makeshift",
-      "snippetBn": "যেভাবে পণ্যের দাম বৃদ্ধি পাচ্ছে তা minacious সরকার বলছেন এই দাম ন…",
+      "snippetBn": "যেভাবে পণ্যের দাম বৃদ্ধি পাচ্ছে তা minacious সরকার বলছেন এই দাম নিয়ে সাধারণ…",
       "theme": "Politics & Economy",
       "avgZipf": 2.749,
       "easeScore": 2.749,
@@ -38368,7 +38368,7 @@
     {
       "id": 88,
       "title": "Miscreant · Abduct · Frenzied",
-      "snippetBn": "Miscreant রা ৯ বছরের একটি বাচ্চাকে Abduct করার খবরে স্থানীয় জনতা…",
+      "snippetBn": "Miscreant রা ৯ বছরের একটি বাচ্চাকে Abduct করার খবরে স্থানীয় জনতা Frenzied হয়ে…",
       "theme": "Law & Justice",
       "avgZipf": 2.746,
       "easeScore": 2.746,
@@ -38941,7 +38941,7 @@
     {
       "id": 119,
       "title": "Impending · Vie · Presentiment",
-      "snippetBn": "Impending মার্কিন নির্বাচনে ডোনাল্ড ট্রাম্প ও কমলা হ্যারিস মধ্যে…",
+      "snippetBn": "Impending মার্কিন নির্বাচনে ডোনাল্ড ট্রাম্প ও কমলা হ্যারিস মধ্যে Vie হচ্ছে",
       "theme": "Politics & Economy",
       "avgZipf": 2.722,
       "easeScore": 2.722,
@@ -39190,7 +39190,7 @@
     {
       "id": 339,
       "title": "Disgorge · Corrode · Vent",
-      "snippetBn": "ময়লা পানি নিদিষ্ট স্থানে Disgorge করার জন্য ঢাকার রাস্তায় ড্রেই…",
+      "snippetBn": "ময়লা পানি নিদিষ্ট স্থানে Disgorge করার জন্য ঢাকার রাস্তায় ড্রেইনেজ ব্যবস্থা আছে",
       "theme": "Society & Daily Life",
       "avgZipf": 2.721,
       "easeScore": 2.721,
@@ -39301,7 +39301,7 @@
     {
       "id": 63,
       "title": "Ghastly · Consonance · Sinewy",
-      "snippetBn": "১৭৫৭ সালে সংঘটিত পলাশীর যুদ্ধ ছিল আমাদের উপমহাদেশের ইতিহাসে এক Gh…",
+      "snippetBn": "১৭৫৭ সালে সংঘটিত পলাশীর যুদ্ধ ছিল আমাদের উপমহাদেশের ইতিহাসে এক Ghastly অধ্যায়",
       "theme": "History & Geopolitics",
       "avgZipf": 2.711,
       "easeScore": 2.711,
@@ -39412,7 +39412,7 @@
     {
       "id": 54,
       "title": "Sumptuous · Plutocracy · Sybaritic",
-      "snippetBn": "ঢাকাতে কিছু বিলাসবহুল হোটেল আছে যেগুলো sumptuous, সমাজের Plutocra…",
+      "snippetBn": "ঢাকাতে কিছু বিলাসবহুল হোটেল আছে যেগুলো sumptuous, সমাজের Plutocracy শ্রেণীর…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.706,
       "easeScore": 2.706,
@@ -39523,7 +39523,7 @@
     {
       "id": 215,
       "title": "Affront · Contentious · Barb",
-      "snippetBn": "আমাদের সমাজে এমন কিছু মানুষ আছেন যারা সবসময় অন্যকে Affront করতে…",
+      "snippetBn": "আমাদের সমাজে এমন কিছু মানুষ আছেন যারা সবসময় অন্যকে Affront করতে ভালোবসেন",
       "theme": "Society & Daily Life",
       "avgZipf": 2.705,
       "easeScore": 2.705,
@@ -39634,7 +39634,7 @@
     {
       "id": 288,
       "title": "Pilgrimage · Peak · Statesman",
-      "snippetBn": "১৫ অক্টোবর ১৯৩১ সালে তামিলনাড়ুর Pilgrimage য়ের একটি সেন্টারে ডঃ…",
+      "snippetBn": "১৫ অক্টোবর ১৯৩১ সালে তামিলনাড়ুর Pilgrimage য়ের একটি সেন্টারে ডঃ এ পি জে আব্দুল…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.701,
       "easeScore": 2.701,
@@ -40253,7 +40253,7 @@
     {
       "id": 235,
       "title": "Allude · Transparent · Ignoble",
-      "snippetBn": "বাংলাদেশের দুর্নীতির বর্তমান অবস্থা Allude করে দেশ এখনো নৈতিকভাবে…",
+      "snippetBn": "বাংলাদেশের দুর্নীতির বর্তমান অবস্থা Allude করে দেশ এখনো নৈতিকভাবে কতটা পিছিয়ে আছে",
       "theme": "Law & Justice",
       "avgZipf": 2.692,
       "easeScore": 2.692,
@@ -40364,7 +40364,7 @@
     {
       "id": 129,
       "title": "Archipelago · Denizen · Vernacular",
-      "snippetBn": "অনেকগুলো Archipelago নিয়ে মালদ্বীপ গঠিত, এ দেশের Denizen দের Ver…",
+      "snippetBn": "অনেকগুলো Archipelago নিয়ে মালদ্বীপ গঠিত, এ দেশের Denizen দের Vernacular হচ্ছে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.688,
       "easeScore": 2.688,
@@ -40475,7 +40475,7 @@
     {
       "id": 132,
       "title": "Quadruped · Cosmopolitan · Wily",
-      "snippetBn": "কুকুর একটি Quadruped প্রাণী, এই প্রাণীর প্রতি মানুষের ভালোবাসা Co…",
+      "snippetBn": "কুকুর একটি Quadruped প্রাণী, এই প্রাণীর প্রতি মানুষের ভালোবাসা Cosmopolitan…",
       "theme": "Nature & Climate",
       "avgZipf": 2.688,
       "easeScore": 2.688,
@@ -40595,7 +40595,7 @@
     {
       "id": 116,
       "title": "Artisan · Aesthetic · Dumbfound",
-      "snippetBn": "বাংলাদেশের গর্ব শিল্পাচার্য জয়নুল আবেদীন চিত্রশিল্পী হিসেবে Arti…",
+      "snippetBn": "বাংলাদেশের গর্ব শিল্পাচার্য জয়নুল আবেদীন চিত্রশিল্পী হিসেবে Artisan ছিলেন",
       "theme": "Politics & Economy",
       "avgZipf": 2.686,
       "easeScore": 2.686,
@@ -40706,7 +40706,7 @@
     {
       "id": 6,
       "title": "Mammoth · Prodigiously · Creature",
-      "snippetBn": "হাতি একটি Mammoth প্রাণী, Prodigiously এটি স্থলে বসবাসকারী প্রাণী…",
+      "snippetBn": "হাতি একটি Mammoth প্রাণী, Prodigiously এটি স্থলে বসবাসকারী প্রাণীর মধ্যে অন্যতম…",
       "theme": "Nature & Climate",
       "avgZipf": 2.683,
       "easeScore": 2.683,
@@ -40937,7 +40937,7 @@
     {
       "id": 181,
       "title": "Transcendent · Limpid · Cascade",
-      "snippetBn": "আপনি দি অদুর ভবিষ্যতে ভ্রমণের কোনো পরিকল্পনা করে থাকেন তবে বান্দর…",
+      "snippetBn": "আপনি দি অদুর ভবিষ্যতে ভ্রমণের কোনো পরিকল্পনা করে থাকেন তবে বান্দরবন হতে পারে…",
       "theme": "Nature & Climate",
       "avgZipf": 2.673,
       "easeScore": 2.673,
@@ -41048,7 +41048,7 @@
     {
       "id": 91,
       "title": "Misanthrope · Voracious · Chauvinist",
-      "snippetBn": "Misanthrope রা পৃথিবীতে তৃতীয় বিশ্বযুদ্ধ বাধাতে চায়, ক্ষমতার জন…",
+      "snippetBn": "Misanthrope রা পৃথিবীতে তৃতীয় বিশ্বযুদ্ধ বাধাতে চায়, ক্ষমতার জন্য Voracious এসব…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.669,
       "easeScore": 2.669,
@@ -41519,7 +41519,7 @@
     {
       "id": 260,
       "title": "Steep · Tempestuous · Elliptical",
-      "snippetBn": "শাহিন তিন দিনের ছুটিতে বাড়ি যাচ্ছে, দুপুরের গাড়িতে উঠলে গাড়ি ত…",
+      "snippetBn": "শাহিন তিন দিনের ছুটিতে বাড়ি যাচ্ছে, দুপুরের গাড়িতে উঠলে গাড়ি তার শহরে এসে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.66,
       "easeScore": 2.66,
@@ -41630,7 +41630,7 @@
     {
       "id": 73,
       "title": "Larceny · Kleptomaniac · Inane",
-      "snippetBn": "দেশে যখন দুর্নীতি, Larceny বেড়ে যায় তখন সামাজিক অবক্ষয় ঘটে এবং…",
+      "snippetBn": "দেশে যখন দুর্নীতি, Larceny বেড়ে যায় তখন সামাজিক অবক্ষয় ঘটে এবং অর্থনীতি…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.649,
       "easeScore": 2.649,
@@ -41741,7 +41741,7 @@
     {
       "id": 133,
       "title": "Aphorism · Maxim · Haughtiness",
-      "snippetBn": "আমরা বিভিন্ন সময় বিভিন্ন Aphorism শুনতে পায়, এমন একটি Maxim হচ্…",
+      "snippetBn": "আমরা বিভিন্ন সময় বিভিন্ন Aphorism শুনতে পায়, এমন একটি Maxim হচ্ছে Haughtiness…",
       "theme": "Health & Medicine",
       "avgZipf": 2.646,
       "easeScore": 2.646,
@@ -42176,7 +42176,7 @@
     {
       "id": 259,
       "title": "Narcissist · Cantankerous · Arrogance",
-      "snippetBn": "অনেক ক্রিকেট ভক্ত শচীন টেন্ডুলকারের সাথে বিরাট কোহলির তুলনা করলেও…",
+      "snippetBn": "অনেক ক্রিকেট ভক্ত শচীন টেন্ডুলকারের সাথে বিরাট কোহলির তুলনা করলেও বাস্তবে দুজনের…",
       "theme": "Culture & Sports",
       "avgZipf": 2.631,
       "easeScore": 2.631,
@@ -42287,7 +42287,7 @@
     {
       "id": 313,
       "title": "Enamored · Lecherous · Lustful",
-      "snippetBn": "কোনো নারীর প্রতি Enamored হওয়া এক জিনিস আর সেই নারীর প্রতি Leche…",
+      "snippetBn": "কোনো নারীর প্রতি Enamored হওয়া এক জিনিস আর সেই নারীর প্রতি Lecherous দৃষ্টিতে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.628,
       "easeScore": 2.628,
@@ -42398,7 +42398,7 @@
     {
       "id": 291,
       "title": "Menagerie · Forlorn · Asylum",
-      "snippetBn": "অস্ট্রেলিয়ার “পার্থ” শহরে “জনাথন\" নামের এক ব্যক্তি একটি Menageri…",
+      "snippetBn": "অস্ট্রেলিয়ার “পার্থ” শহরে “জনাথন\" নামের এক ব্যক্তি একটি Menagerie তৈরী করেছেন",
       "theme": "Society & Daily Life",
       "avgZipf": 2.624,
       "easeScore": 2.624,
@@ -42509,7 +42509,7 @@
     {
       "id": 113,
       "title": "Irresolute · Heinous · Bane",
-      "snippetBn": "রাজধানী ঢাকা সহ দেশের বিভিন্ন স্থানে Irresolute ছেলেমেয়েদের মধ্য…",
+      "snippetBn": "রাজধানী ঢাকা সহ দেশের বিভিন্ন স্থানে Irresolute ছেলেমেয়েদের মধ্যে অপরাধ প্রবণতা…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.614,
       "easeScore": 2.614,
@@ -42731,7 +42731,7 @@
     {
       "id": 85,
       "title": "Anguish · Veteran · Contiguous",
-      "snippetBn": "Anguish অনুভব করলে ভারতের দক্ষিণী ছবির veteran অভিনেতা রজনীকান্তক…",
+      "snippetBn": "Anguish অনুভব করলে ভারতের দক্ষিণী ছবির veteran অভিনেতা রজনীকান্তকে চেন্নাই…",
       "theme": "Health & Medicine",
       "avgZipf": 2.609,
       "easeScore": 2.609,
@@ -42842,7 +42842,7 @@
     {
       "id": 373,
       "title": "Inflated · Demean · Prevaricate",
-      "snippetBn": "অনেক অর্থনীতিবিদ মনে করেন বাংলাদেশ সরকার জিডিপির প্রবৃদ্ধি নিয়ে…",
+      "snippetBn": "অনেক অর্থনীতিবিদ মনে করেন বাংলাদেশ সরকার জিডিপির প্রবৃদ্ধি নিয়ে Inflated তথ্য…",
       "theme": "Politics & Economy",
       "avgZipf": 2.605,
       "easeScore": 2.605,
@@ -42980,7 +42980,7 @@
     {
       "id": 380,
       "title": "Portly · Trifle · Protuberance",
-      "snippetBn": "গ্রিসে মাটি খুঁড়তে গিয়ে Portly আকৃতির মহিলার একটি মূর্তি পাওয়া…",
+      "snippetBn": "গ্রিসে মাটি খুঁড়তে গিয়ে Portly আকৃতির মহিলার একটি মূর্তি পাওয়া গিয়েছে",
       "theme": "Science & Tech",
       "avgZipf": 2.605,
       "easeScore": 2.605,
@@ -43100,7 +43100,7 @@
     {
       "id": 143,
       "title": "Loquacious · Crabbed · Parsimony",
-      "snippetBn": "মাহিন সাহেবের বয়স এখন ৬৫ বছর, তিনি Loquacious ও Crabbed স্বভাবের…",
+      "snippetBn": "মাহিন সাহেবের বয়স এখন ৬৫ বছর, তিনি Loquacious ও Crabbed স্বভাবের মানুষ, সেই সাথে…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.603,
       "easeScore": 2.603,
@@ -43220,7 +43220,7 @@
     {
       "id": 359,
       "title": "Preface · Imperceptible · Obfuscate",
-      "snippetBn": "একটি বই লেখা থেকে শুরু করে বইটি প্রকাশ করা পর্যন্ত অনেকগুলো ধাপ র…",
+      "snippetBn": "একটি বই লেখা থেকে শুরু করে বইটি প্রকাশ করা পর্যন্ত অনেকগুলো ধাপ রয়েছে",
       "theme": "Culture & Sports",
       "avgZipf": 2.601,
       "easeScore": 2.601,
@@ -43562,7 +43562,7 @@
     {
       "id": 332,
       "title": "Philology · Zeal · Etymology",
-      "snippetBn": "ছাত্র ছাত্রীদের মধ্যে Philology নিয়ে পড়াশোনার Zeal কম থাকলেও পে…",
+      "snippetBn": "ছাত্র ছাত্রীদের মধ্যে Philology নিয়ে পড়াশোনার Zeal কম থাকলেও পেশাগত জীবনে এর…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.583,
       "easeScore": 2.583,
@@ -43922,7 +43922,7 @@
     {
       "id": 103,
       "title": "Maiden · Gibe · Commensurate",
-      "snippetBn": "নাজমার বয়স এখন ৩২ বছর এখনো তিনি maiden এই কারণে তার বান্ধবীরা মা…",
+      "snippetBn": "নাজমার বয়স এখন ৩২ বছর এখনো তিনি maiden এই কারণে তার বান্ধবীরা মাঝে মাঝে Gibe করে",
       "theme": "Culture & Sports",
       "avgZipf": 2.575,
       "easeScore": 2.575,
@@ -44162,7 +44162,7 @@
     {
       "id": 21,
       "title": "Annals · Indomitable · Oeuvre",
-      "snippetBn": "বাংলাদেশের annals এ জাতীয় কবি কাজী নজরুল ইসলাম ছিল একজন indomita…",
+      "snippetBn": "বাংলাদেশের annals এ জাতীয় কবি কাজী নজরুল ইসলাম ছিল একজন indomitable লেখক",
       "theme": "Culture & Sports",
       "avgZipf": 2.565,
       "easeScore": 2.565,
@@ -44402,7 +44402,7 @@
     {
       "id": 211,
       "title": "Distinct · Devout · Theist",
-      "snippetBn": "কয়েকটি গবেষণা অনুযায়ী, পৃথিবীতে প্রায় ১০০০০ এর মতো Distinct ধর…",
+      "snippetBn": "কয়েকটি গবেষণা অনুযায়ী, পৃথিবীতে প্রায় ১০০০০ এর মতো Distinct ধর্ম রয়েছে",
       "theme": "Science & Tech",
       "avgZipf": 2.558,
       "easeScore": 2.558,
@@ -44633,7 +44633,7 @@
     {
       "id": 144,
       "title": "Importunate · Pique · Effervescence",
-      "snippetBn": "Importunate ফাহিম নতুন বাইকের জন্য বায়না ধরেছে, ফাহিমের বাবা মা…",
+      "snippetBn": "Importunate ফাহিম নতুন বাইকের জন্য বায়না ধরেছে, ফাহিমের বাবা মা শেষ পর্যন্ত…",
       "theme": "Health & Medicine",
       "avgZipf": 2.541,
       "easeScore": 2.541,
@@ -44744,7 +44744,7 @@
     {
       "id": 131,
       "title": "Supernatural · Zealot · Incorporeal",
-      "snippetBn": "আধুনিক মানসিকতা সম্পন্ন মানুষেরা এখন আর ভূত প্রেতের মতো supernatu…",
+      "snippetBn": "আধুনিক মানসিকতা সম্পন্ন মানুষেরা এখন আর ভূত প্রেতের মতো supernatural বিষয়ে খুব…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.539,
       "easeScore": 2.539,
@@ -44846,7 +44846,7 @@
     {
       "id": 185,
       "title": "Microcosm · Itinerant · Scintillate",
-      "snippetBn": "কক্সবাজার আমাদের দেশের বিনোদনের এক Microcosm এখানে প্রতি বছর লক্ষ…",
+      "snippetBn": "কক্সবাজার আমাদের দেশের বিনোদনের এক Microcosm এখানে প্রতি বছর লক্ষ লক্ষ Itinerant…",
       "theme": "Society & Daily Life",
       "avgZipf": 2.536,
       "easeScore": 2.536,
@@ -44957,7 +44957,7 @@
     {
       "id": 192,
       "title": "Flippant · Oblivious · Insubordination",
-      "snippetBn": "রায়হানকে তার স্কুলের বন্ধুবান্ধবরা এবং শিক্ষকরা Flippant হিসেবে…",
+      "snippetBn": "রায়হানকে তার স্কুলের বন্ধুবান্ধবরা এবং শিক্ষকরা Flippant হিসেবে চিনেন",
       "theme": "Society & Daily Life",
       "avgZipf": 2.533,
       "easeScore": 2.533,
@@ -45188,7 +45188,7 @@
     {
       "id": 8,
       "title": "Noteworthy · Abrogate · Sagacious",
-      "snippetBn": "আব্রাহাম লিঙ্কন আমেরিকার একজন Noteworthy (উল্লেখযোগ্য) রাষ্ট্রপতি…",
+      "snippetBn": "আব্রাহাম লিঙ্কন আমেরিকার একজন Noteworthy (উল্লেখযোগ্য) রাষ্ট্রপতি ছিলেন",
       "theme": "Culture & Sports",
       "avgZipf": 2.529,
       "easeScore": 2.529,
@@ -45299,7 +45299,7 @@
     {
       "id": 135,
       "title": "Valiant · Dutiful · Vignette",
-      "snippetBn": "বাংলাদেশকে আলাদা রাষ্ট্র হিসেবে গঠনের জন্য যে কয়জন valiant ব্যক্…",
+      "snippetBn": "বাংলাদেশকে আলাদা রাষ্ট্র হিসেবে গঠনের জন্য যে কয়জন valiant ব্যক্তি অগ্রগামী…",
       "theme": "History & Geopolitics",
       "avgZipf": 2.529,
       "easeScore": 2.529,
@@ -45539,7 +45539,7 @@
     {
       "id": 357,
       "title": "Optician · Minuscule · Windfall",
-      "snippetBn": "রাজীব একজন Optician য়ের দোকানে কাজ করেন, তার একটা শখ হচ্ছে লটারি…",
+      "snippetBn": "রাজীব একজন Optician য়ের দোকানে কাজ করেন, তার একটা শখ হচ্ছে লটারি কেনা",
       "theme": "Everyday Stories",
       "avgZipf": 2.442,
       "easeScore": 2.442,
@@ -45650,7 +45650,7 @@
     {
       "id": 120,
       "title": "Lassitude · Testy · Monotony",
-      "snippetBn": "আসিফ সাহেব একটি মাল্টিন্যাশনাল কোম্পানিতে চাকরি করেন, প্রতিদিন এক…",
+      "snippetBn": "আসিফ সাহেব একটি মাল্টিন্যাশনাল কোম্পানিতে চাকরি করেন, প্রতিদিন একই ধরণের কাজ করতে…",
       "theme": "Nature & Climate",
       "avgZipf": 2.424,
       "easeScore": 2.424,
@@ -45908,7 +45908,7 @@
     {
       "id": 173,
       "title": "Multiform · Pungent · Succulent",
-      "snippetBn": "আমাদের দেশের আবহাওয়ার Multiform এই দেশে মোট ৬ টি ঋতু আছে, বিভিন্…",
+      "snippetBn": "আমাদের দেশের আবহাওয়ার Multiform এই দেশে মোট ৬ টি ঋতু আছে, বিভিন্ন ঋতুতে বিভিন্ন…",
       "theme": "Nature & Climate",
       "avgZipf": 2.378,
       "easeScore": 2.378,
@@ -46019,7 +46019,7 @@
     {
       "id": 266,
       "title": "Bootlegging · Forgery · Arraign",
-      "snippetBn": "Bootlegging ও Forgery এর জন্য দেলোয়ারের বিরুদ্ধে Arraign করা হয়…",
+      "snippetBn": "Bootlegging ও Forgery এর জন্য দেলোয়ারের বিরুদ্ধে Arraign করা হয় এবং পুলিশ তাকে…",
       "theme": "Law & Justice",
       "avgZipf": 2.377,
       "easeScore": 2.377,
@@ -46130,7 +46130,7 @@
     {
       "id": 202,
       "title": "Attachment · Continence · Luminous",
-      "snippetBn": "কর্মজীবনে সফলতা অর্জনের জন্য কাজের প্রতি Attachment থাকতে হবে, এক…",
+      "snippetBn": "কর্মজীবনে সফলতা অর্জনের জন্য কাজের প্রতি Attachment থাকতে হবে, একই সাথে প্রয়োজন…",
       "theme": "Nature & Climate",
       "avgZipf": 2.281,
       "easeScore": 2.281,

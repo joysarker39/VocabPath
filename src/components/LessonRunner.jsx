@@ -423,7 +423,7 @@ export default function LessonRunner({
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>শব্দ-প্রস্তুতি · Word Prep ({prepIdx + 1}/{targetWords.length})</span>
+                <span>শব্দ পরিচিতি ({prepIdx + 1}/{targetWords.length})</span>
               </div>
               <p className="mt-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 গল্প পড়ার আগে শব্দগুলো একবার দেখে ও শুনে নিন:
@@ -459,7 +459,7 @@ export default function LessonRunner({
                 onClick={() => setPhase('story')}
                 className="text-xs font-bold text-slate-400 underline hover:text-slate-600"
               >
-                Skip directly to story
+                Skip to story
               </button>
             </div>
           </div>
@@ -470,7 +470,7 @@ export default function LessonRunner({
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>গল্প পাঠ · ReadFlow Story</span>
+                <span>গল্প পাঠ</span>
               </div>
               <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 শব্দে ট্যাপ করলে উচ্চারণ শুনতে পাবেন।
