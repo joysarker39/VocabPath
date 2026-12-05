@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:22:49.458Z",
+  "generatedAt": "2026-12-05T16:36:03.442Z",
   "lessons": [
     {
       "id": 295,
@@ -178,7 +178,7 @@
               "storyIndex": 1,
               "word": "Seemingly",
               "pronunciationBn": "সিমিংলি",
-              "meaningBn": "আপাতদৃষ্টিতে, পু ৩",
+              "meaningBn": "আপাতদৃষ্টিতে, দৃশ্যত",
               "lessonLabel": "Lesson 2"
             },
             {
@@ -205,7 +205,7 @@
               "storyIndex": 1,
               "word": "Plummet",
               "pronunciationBn": "প্লামেট",
-              "meaningBn": "সোজা নীচে পরা ৬০",
+              "meaningBn": "সোজা নীচে পড়া",
               "lessonLabel": "Lesson 2"
             },
             {
@@ -765,7 +765,7 @@
               "lessonId": 305,
               "storyIndex": 1,
               "word": "Venerable",
-              "pronunciationBn": "৬ন্নারেবল",
+              "pronunciationBn": "ভেনারেবল",
               "meaningBn": "শ্রদ্বোয়",
               "lessonLabel": "Lesson 6"
             },
@@ -1931,7 +1931,7 @@
       "stories": [
         {
           "index": 1,
-          "text": "সামাজিক যোগাযোগ মাধ্যম “এক্স” এর **Erstwhile** নাম ছিল টুইটার। ব্যবসায়ীক জগতের **Magnate** ইলন মাস্ক সামাজিক যোগাযোগ মাধ্যম টুইটার কেনার পর এর নাম রাখেন “এক্স”। ২০২২ সালের এপ্রিল মাসে মি. মাস্ক **Unsolicited** হয়ে টুইটার **Acquisition** করার প্রস্তাব দেন। প্রথমে মনে হচ্ছিলো মি. মাস্ক কাজটি মজার ছলে করছেন কারণ এককভাবে এতবড় প্রতিষ্ঠান কেনা অনেকটা **Pipe-dream** করার মতো। কিন্তু মাস্ক যখন বিলিয়ন ডলারের অফার দেন এবং টুইটারের মালিক পক্ষ **Unanimously** তা গ্রহণ করেন তখন বিষয়টি সত্য বলে প্রতীয়মান হয়। চুক্তি চলাকালীন সময়ে মি. মাস্ক অভিযোগ করেন টুইটারে অনেক ফেইক একাউন্ট আছে, এই অভিযোগ তুলে তিনি তার প্রস্তাব **Renege** নেয়ার হুমকি দেন। শেষে বিষয়টি দুই পক্ষ মীমাংসা করেন এবং অক্টোবর ২০২২ শে মি মাস্ক চূড়ান্তভাবে টুইটার **Takeover** করেন। একই সময় তিনি শেয়ারমার্কেটে প্রায় ১২ বিলিয়ন ডলারের ক্ষতি **Incurred** করেন। যাইহোক, মি মাস্ক টুইটারের মালিকানা নেয়ার পর এর নাম পরিবর্তন করেন এবং অনেক কর্মীকে **Lay off** করেন। এ মুহূর্তে মাস্ক তার নিজের মতো করে “এক্স” পরিচালনা করছেন।",
+          "text": "সামাজিক যোগাযোগ মাধ্যম “এক্স” এর **Erstwhile** নাম ছিল টুইটার। ব্যবসায়ীক জগতের **Magnate** ইলন মাস্ক সামাজিক যোগাযোগ মাধ্যম টুইটার কেনার পর এর নাম রাখেন “এক্স”। ২০২২ সালের এপ্রিল মাসে মি. মাস্ক **Unsolicited** হয়ে টুইটার **Acquisition** করার প্রস্তাব দেন। প্রথমে মনে হচ্ছিলো মি. মাস্ক কাজটি মজার ছলে করছেন কারণ এককভাবে এতবড় প্রতিষ্ঠান কেনা অনেকটা **Pipe-dream** করার মতো। কিন্তু মাস্ক যখন বিলিয়ন ডলারের অফার দেন এবং টুইটারের মালিক পক্ষ **Unanimously** তা গ্রহণ করেন তখন বিষয়টি সত্য বলে প্রতীয়মান হয়। চুক্তি চলাকালীন সময়ে মি. মাস্ক অভিযোগ করেন টুইটারে অনেক ফেইক একাউন্ট আছে, এই অভিযোগ তুলে তিনি তার প্রস্তাব **Renege** নেয়ার হুমকি দেন। শেষে বিষয়টি দুই পক্ষ মীমাংসা করেন এবং অক্টোবর ২০২২ শেষে মি. মাস্ক চূড়ান্তভাবে টুইটার **Takeover** করেন। একই সময় তিনি শেয়ারমার্কেটে প্রায় ১২ বিলিয়ন ডলারের ক্ষতি **Incurred** করেন। যাইহোক, মি মাস্ক টুইটারের মালিকানা নেয়ার পর এর নাম পরিবর্তন করেন এবং অনেক কর্মীকে **Lay off** করেন। এ মুহূর্তে মাস্ক তার নিজের মতো করে “এক্স” পরিচালনা করছেন।",
           "vocab": [
             {
               "id": "L254-s1-w1",
@@ -3303,8 +3303,8 @@
               "lessonId": 13,
               "storyIndex": 1,
               "word": "Persecution",
-              "pronunciationBn": "ফারসেকউশন",
-              "meaningBn": "নিপাড়ন ৬টি ৫",
+              "pronunciationBn": "পারসিকিউশন",
+              "meaningBn": "নিপীড়ন",
               "lessonLabel": "Lesson 27"
             },
             {
@@ -3525,7 +3525,7 @@
               "lessonId": 156,
               "storyIndex": 1,
               "word": "Petty",
-              "pronunciationBn": "৫",
+              "pronunciationBn": "পেটি",
               "meaningBn": "সুদ্র, তুচ্ছ",
               "lessonLabel": "Lesson 29"
             },
@@ -3619,7 +3619,7 @@
               "storyIndex": 1,
               "word": "Aficionado",
               "pronunciationBn": "আফিশিওনাডো",
-              "meaningBn": "অনুরাগী, ৬",
+              "meaningBn": "অনুরাগী, ভক্ত",
               "lessonLabel": "Lesson 30"
             },
             {
@@ -8043,7 +8043,7 @@
               "lessonId": 303,
               "storyIndex": 1,
               "word": "Crowbar",
-              "pronunciationBn": "০ক্রোবার",
+              "pronunciationBn": "ক্রোবার",
               "meaningBn": "এক প্রকারের শাবল",
               "lessonLabel": "Lesson 66"
             },
@@ -8928,7 +8928,7 @@
               "lessonId": 45,
               "storyIndex": 1,
               "word": "Deem",
-              "pronunciationBn": "৬৭",
+              "pronunciationBn": "ডিম",
               "meaningBn": "মনে করা",
               "lessonLabel": "Lesson 73"
             },
@@ -9901,7 +9901,7 @@
               "storyIndex": 1,
               "word": "Mutiny",
               "pronunciationBn": "মিউটিনি",
-              "meaningBn": "বিদ্রোহ, আন্দোলন ৬টি উট সি",
+              "meaningBn": "বিদ্রোহ, আন্দোলন",
               "lessonLabel": "Lesson 82"
             },
             {
@@ -11811,7 +11811,7 @@
               "lessonId": 330,
               "storyIndex": 1,
               "word": "Odour",
-              "pronunciationBn": "৩ওডার",
+              "pronunciationBn": "ওডর",
               "meaningBn": "গন্ধা",
               "lessonLabel": "Lesson 96"
             },
@@ -12006,7 +12006,7 @@
               "lessonId": 92,
               "storyIndex": 1,
               "word": "Voyage",
-              "pronunciationBn": "৬য়েজ",
+              "pronunciationBn": "ভয়েজ",
               "meaningBn": "সমুদ্রযাত্রা",
               "lessonLabel": "Lesson 98"
             },
@@ -15930,8 +15930,8 @@
               "lessonId": 65,
               "storyIndex": 1,
               "word": "Vertex",
-              "pronunciationBn": "—",
-              "meaningBn": "এ০টেল -শীষ",
+              "pronunciationBn": "ভার্টেক্স",
+              "meaningBn": "শীর্ষ",
               "lessonLabel": "Lesson 131"
             },
             {
@@ -17323,7 +17323,7 @@
               "storyIndex": 1,
               "word": "Bard",
               "pronunciationBn": "বার্ড",
-              "meaningBn": "কবি ৬টি",
+              "meaningBn": "কবি",
               "lessonLabel": "Lesson 142"
             },
             {
@@ -20949,7 +20949,7 @@
               "lessonId": 118,
               "storyIndex": 1,
               "word": "Acclivity",
-              "pronunciationBn": "এ ৬০",
+              "pronunciationBn": "অ্যাক্লিভিটি",
               "meaningBn": "খাড়া ঢাল",
               "lessonLabel": "Lesson 172"
             },
@@ -22629,8 +22629,8 @@
               "lessonId": 51,
               "storyIndex": 1,
               "word": "Indiscriminate",
-              "pronunciationBn": "ইনডিক্রিমিনেইট",
-              "meaningBn": "৬টি",
+              "pronunciationBn": "ইনডিসক্রিমিনেট",
+              "meaningBn": "বাছবিচারহীন",
               "lessonLabel": "Lesson 186"
             },
             {
@@ -22989,8 +22989,8 @@
               "lessonId": 47,
               "storyIndex": 1,
               "word": "Anomalous",
-              "pronunciationBn": "এনো ম্যালাস",
-              "meaningBn": "৪ অস্বাভাবিক",
+              "pronunciationBn": "অ্যানোমালাস",
+              "meaningBn": "অস্বাভাবিক",
               "lessonLabel": "Lesson 189"
             },
             {
@@ -23469,7 +23469,7 @@
               "lessonId": 180,
               "storyIndex": 1,
               "word": "Staggering",
-              "pronunciationBn": "স্টেগারি ২",
+              "pronunciationBn": "স্ট্যাগারিং",
               "meaningBn": "আশ্চর্যজনক, বিস্ময়কর",
               "lessonLabel": "Lesson 193"
             },
@@ -26397,7 +26397,7 @@
               "lessonId": 94,
               "storyIndex": 1,
               "word": "Hankering",
-              "pronunciationBn": "হয় হ্কারি ২",
+              "pronunciationBn": "হ্যাংকারিং",
               "meaningBn": "তীব্র লালসা",
               "lessonLabel": "Lesson 218"
             },
@@ -26442,7 +26442,7 @@
               "lessonId": 94,
               "storyIndex": 1,
               "word": "Virtuoso",
-              "pronunciationBn": "ভার্চ ৩ সু",
+              "pronunciationBn": "ভার্চুওসো",
               "meaningBn": "দক্ষ",
               "lessonLabel": "Lesson 218"
             },
@@ -27282,7 +27282,7 @@
               "lessonId": 356,
               "storyIndex": 1,
               "word": "Wane",
-              "pronunciationBn": "৩য়েন",
+              "pronunciationBn": "ওয়েন",
               "meaningBn": "হ্রাস পাওয়া",
               "lessonLabel": "Lesson 225"
             },
@@ -27624,7 +27624,7 @@
               "lessonId": 157,
               "storyIndex": 1,
               "word": "Pestered",
-              "pronunciationBn": "৫ রড",
+              "pronunciationBn": "পেস্টার্ড",
               "meaningBn": "বিরিক্ত",
               "lessonLabel": "Lesson 228"
             },
@@ -29490,7 +29490,7 @@
               "lessonId": 248,
               "storyIndex": 1,
               "word": "Ramp up",
-              "pronunciationBn": "৫রেশ্প আপ",
+              "pronunciationBn": "র‍্যাম্প আপ",
               "meaningBn": "জোরদার করা",
               "lessonLabel": "Lesson 244"
             },
@@ -37266,8 +37266,8 @@
               "lessonId": 230,
               "storyIndex": 1,
               "word": "Coastal",
-              "pronunciationBn": "খৌস্টাল",
-              "meaningBn": "উপকূলবর্তী ৬৫",
+              "pronunciationBn": "কোস্টাল",
+              "meaningBn": "উপকূলবর্তী",
               "lessonLabel": "Lesson 308"
             },
             {
@@ -37404,7 +37404,7 @@
               "lessonId": 70,
               "storyIndex": 1,
               "word": "Morose",
-              "pronunciationBn": "৫মারোছ",
+              "pronunciationBn": "মরোজ",
               "meaningBn": "বিষন",
               "lessonLabel": "Lesson 309"
             },
@@ -37564,7 +37564,7 @@
     {
       "id": 334,
       "title": "Bucolic · Mausoleum · Permeate",
-      "snippetBn": "পাটগঞ্জ গ্রামের Bucolic পরিবেশে ৩ তিন ব্যাপী মেলা হচ্ছে",
+      "snippetBn": "পাটগঞ্জ গ্রামের Bucolic পরিবেশে ৩ দিন ব্যাপী মেলা হচ্ছে",
       "theme": "Society & Daily Life",
       "avgZipf": 2.762,
       "easeScore": 2.762,
@@ -37574,7 +37574,7 @@
       "stories": [
         {
           "index": 1,
-          "text": "পাটগঞ্জ গ্রামের **Bucolic** পরিবেশে ৩ তিন ব্যাপী মেলা হচ্ছে। এখানে একটি **Mausoleum** সবার মাঝে **Permeate** হয়ে পড়েছে। দলে দলে মানুষ মেলাতে এসে কেনাকাটা করছেন। ক্রেতাদের আকৃষ্ট করতে মেলার দোকানগুলো রঙিন বাতি দিয়ে **Embellish** করা হয়েছে যেখানে **Glossy** হাতের চুড়ি, কানের **Trinket** বাচ্চাদের খেলনা সহ আরো নানা রকম **Artifact** ও বিক্রী করছেন। মেলায় ঘুরতে ঘুরতে খিদে পেলে মুখরোচক খাবারের ব্যবস্থাও আছে। মেলাতে অনেক দোকানদার **Lentil** এর বড়া, আইসক্রিম ও অন্যান্য **Savory** আইটেম বিক্রি করছেন। সব মিলিয়ে অনেক আনন্দ উৎসব পরিবেশে গ্রামের মানুষ মেলা উদযাপন করছেন। ৩ তিন ব্যাপী মেলার আজকে দ্বিতীয় দিন, প্রতিদিন মেলাতে একজন তারকাকে আমন্ত্রণ জানানো হচ্ছে। আজকেও একজন নাটকের অভিনেতাকে আমন্ত্রণ জানানো হয়েছে। তিনিই মেলাতে আজকের **Cynosure** তাকে দেখার জন্য মেলার মাঠের মঞ্চের সামনে প্রচুর মানুষের **Assemblage** হয়েছে।",
+          "text": "পাটগঞ্জ গ্রামের **Bucolic** পরিবেশে ৩ দিন ব্যাপী মেলা হচ্ছে। এখানে একটি **Mausoleum** সবার মাঝে **Permeate** হয়ে পড়েছে। দলে দলে মানুষ মেলাতে এসে কেনাকাটা করছেন। ক্রেতাদের আকৃষ্ট করতে মেলার দোকানগুলো রঙিন বাতি দিয়ে **Embellish** করা হয়েছে যেখানে **Glossy** হাতের চুড়ি, কানের **Trinket** বাচ্চাদের খেলনা সহ আরো নানা রকম **Artifact** ও বিক্রী করছেন। মেলায় ঘুরতে ঘুরতে খিদে পেলে মুখরোচক খাবারের ব্যবস্থাও আছে। মেলাতে অনেক দোকানদার **Lentil** এর বড়া, আইসক্রিম ও অন্যান্য **Savory** আইটেম বিক্রি করছেন। সব মিলিয়ে অনেক আনন্দ উৎসব পরিবেশে গ্রামের মানুষ মেলা উদযাপন করছেন। ৩ দিন ব্যাপী মেলার আজকে দ্বিতীয় দিন, প্রতিদিন মেলাতে একজন তারকাকে আমন্ত্রণ জানানো হচ্ছে। আজকেও একজন নাটকের অভিনেতাকে আমন্ত্রণ জানানো হয়েছে। তিনিই মেলাতে আজকের **Cynosure** তাকে দেখার জন্য মেলার মাঠের মঞ্চের সামনে প্রচুর মানুষের **Assemblage** হয়েছে।",
           "vocab": [
             {
               "id": "L334-s1-w1",
@@ -38421,7 +38421,7 @@
               "lessonId": 88,
               "storyIndex": 1,
               "word": "Ransack",
-              "pronunciationBn": "৫রনন সেক",
+              "pronunciationBn": "র‍্যানস্যাক",
               "meaningBn": "তছনছ করা,",
               "lessonLabel": "Lesson 318"
             },
@@ -39714,7 +39714,7 @@
               "lessonId": 288,
               "storyIndex": 1,
               "word": "Orator",
-              "pronunciationBn": "৩রেডর",
+              "pronunciationBn": "ওরেটর",
               "meaningBn": "বক্তা",
               "lessonLabel": "Lesson 329"
             },
@@ -42007,8 +42007,8 @@
               "lessonId": 162,
               "storyIndex": 1,
               "word": "Fellow",
-              "pronunciationBn": "ফেলৌ",
-              "meaningBn": "৮ সহকর্মী, সঙ্গী",
+              "pronunciationBn": "ফেলো",
+              "meaningBn": "সহকর্মী, সঙ্গী",
               "lessonLabel": "Lesson 348"
             },
             {
@@ -44539,7 +44539,7 @@
               "lessonId": 201,
               "storyIndex": 1,
               "word": "Convoluted",
-              "pronunciationBn": "খন্ম৬লো ডেড",
+              "pronunciationBn": "কনভোলিউটেড",
               "meaningBn": "জটিল",
               "lessonLabel": "Lesson 370"
             },
@@ -44557,7 +44557,7 @@
               "lessonId": 201,
               "storyIndex": 1,
               "word": "Misgiving",
-              "pronunciationBn": "মিসগি ৬",
+              "pronunciationBn": "মিসগিভিং",
               "meaningBn": "সন্দেহ",
               "lessonLabel": "Lesson 370"
             },
@@ -45046,7 +45046,7 @@
               "lessonId": 192,
               "storyIndex": 1,
               "word": "Docile",
-              "pronunciationBn": "৬সল",
+              "pronunciationBn": "ডসল",
               "meaningBn": "বাধ্য",
               "lessonLabel": "Lesson 374"
             },
