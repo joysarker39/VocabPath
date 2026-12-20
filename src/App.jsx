@@ -14,6 +14,8 @@ import {
   buildUnits,
   buildWordEchoMap,
 } from './utils/progression';
+import { buildWordDictionary } from './utils/storyParser';
+import { buildPracticePool, PRACTICE_QUIZ_MODES } from './utils/practicePool';
 
 const MAX_HEARTS = 5;
 
@@ -74,6 +76,8 @@ export default function App() {
     [uniqueLessons]
   );
 
+  const wordDictionary = useMemo(() => buildWordDictionary(allWords), [allWords]);
+
   const storyMap = useMemo(() => {
     const map = new Map();
     for (const l of uniqueLessons) {
@@ -89,6 +93,15 @@ export default function App() {
     [allWords, reviewData]
   );
 
+  const displayStreak = useMemo(() => {
+    if (!lastStudyDate) return 0;
+    const yesterday = addDaysKey(-1);
+    const twoDaysAgo = addDaysKey(-2);
+    if (lastStudyDate === today || lastStudyDate === yesterday) return streak;
+    if (lastStudyDate === twoDaysAgo && streakFreezes > 0) return streak;
+    return 0;
+  }, [lastStudyDate, streak, streakFreezes, today]);
+
   const touchStreak = () => {
     const t = todayKey();
     if (lastStudyDate === t) return;
@@ -98,7 +111,7 @@ export default function App() {
       setStreak((prev) => prev + 1);
     } else if (lastStudyDate === twoDaysAgo && streakFreezes > 0) {
       setStreakFreezes((f) => Math.max(0, f - 1));
-      setStreak((prev) => Math.max(1, prev));
+      setStreak((prev) => prev + 1);
     } else {
       setStreak(1);
     }
@@ -189,7 +202,20 @@ export default function App() {
       sessionKey: `refill-${Date.now()}`,
       kind: 'refill',
       title: 'Practice to Restore a Heart',
+      words: buildPracticePool({ allWords, masteryData, reviewData, difficultIds, size: 10 }),
       xpReward: 15,
+    });
+  };
+
+  const startPracticeQuiz = (modeId, size = 10) => {
+    const mode = PRACTICE_QUIZ_MODES[modeId] || PRACTICE_QUIZ_MODES.mixed;
+    setActiveSession({
+      sessionKey: `practice-${mode.id}-${Date.now()}`,
+      kind: 'practice',
+      title: mode.title,
+      drillTypes: mode.types,
+      words: buildPracticePool({ allWords, masteryData, reviewData, difficultIds, size }),
+      xpReward: 10 + size,
     });
   };
 
@@ -198,7 +224,7 @@ export default function App() {
     awardSessionXp({
       xp: result.xp,
       bestCombo: result.bestCombo || 0,
-      countStage: result.passed,
+      countStage: result.passed && !['refill', 'practice'].includes(activeSession.kind),
     });
 
     if (result.passed) {
@@ -311,7 +337,7 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <TopHud
-        streak={streak}
+        streak={displayStreak}
         totalXp={totalXp}
         hearts={hearts}
         maxHearts={MAX_HEARTS}
@@ -355,12 +381,14 @@ export default function App() {
             inlineGlosses={inlineGlosses}
             setInlineGlosses={setInlineGlosses}
             onStartStoryLesson={startUnifiedLesson}
+            dictionary={wordDictionary}
           />
         )}
 
         {activeTab === 'practice' && (
           <PracticeTab
             allWords={allWords}
+            storyMap={storyMap}
             masteryData={masteryData}
             reviewData={reviewData}
             difficultIds={difficultIds}
@@ -368,6 +396,7 @@ export default function App() {
             maxHearts={MAX_HEARTS}
             onToggleDifficult={handleToggleDifficult}
             onStartRefillHearts={startRefillHearts}
+            onStartPracticeQuiz={startPracticeQuiz}
             onOpenStory={openStoryInReadFlow}
             onRateWord={handleRateWord}
             ttsLang={ttsLang}
@@ -382,7 +411,7 @@ export default function App() {
             dailyStats={dailyStats}
             dailyGoalXp={dailyGoalXp}
             setDailyGoalXp={setDailyGoalXp}
-            streak={streak}
+            streak={displayStreak}
             streakFreezes={streakFreezes}
             freeExplore={freeExplore}
             setFreeExplore={setFreeExplore}
@@ -435,6 +464,7 @@ export default function App() {
           onRateWord={handleRateWord}
           onCompleteSession={handleCompleteActiveSession}
           onClose={() => setActiveSession(null)}
+          dictionary={wordDictionary}
         />
       )}
     </div>

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { computeDailyQuests, getLearnerRank } from '../utils/progression';
 import { speakWord } from '../utils/speech';
+import WordPopover from './WordPopover';
 
 export default function ProfileTab({
   allWords,
@@ -28,6 +29,7 @@ export default function ProfileTab({
   onOpenStory,
 }) {
   const [wordQuery, setWordQuery] = useState('');
+  const [popover, setPopover] = useState(null); // { vocab, anchorEl }
   const fileRef = useRef(null);
 
   const rank = useMemo(() => getLearnerRank(totalXp), [totalXp]);
@@ -48,8 +50,8 @@ export default function ProfileTab({
       .filter(
         (w) =>
           w.word.toLowerCase().includes(q) ||
-          w.meaningBn.toLowerCase().includes(q) ||
-          w.pronunciationBn.toLowerCase().includes(q)
+          (w.meaningBn || '').toLowerCase().includes(q) ||
+          (w.pronunciationBn || '').toLowerCase().includes(q)
       )
       .slice(0, 25);
   }, [allWords, wordQuery]);
@@ -157,7 +159,15 @@ export default function ProfileTab({
               <div key={w.id} className="flex items-center justify-between py-2">
                 <button
                   type="button"
-                  onClick={() => onOpenStory(w.lessonId)}
+                  onClick={(e) => {
+                    const anchorEl = e.currentTarget;
+                    speakWord(w.word, ttsLang);
+                    setPopover((prev) =>
+                      prev?.vocab?.id === w.id && prev?.anchorEl === anchorEl
+                        ? null
+                        : { vocab: w, anchorEl }
+                    );
+                  }}
                   className="min-w-0 flex-1 text-left"
                 >
                   <div className="text-xs font-black text-slate-900 dark:text-white">{w.word}</div>
@@ -173,6 +183,17 @@ export default function ProfileTab({
               </div>
             ))}
           </div>
+        )}
+        {popover && (
+          <WordPopover
+            vocab={popover.vocab}
+            anchorEl={popover.anchorEl}
+            onClose={() => setPopover(null)}
+            ttsLang={ttsLang}
+            masteryLevel={masteryData[popover.vocab.id]}
+            showOpenStory
+            onOpenLesson={onOpenStory}
+          />
         )}
       </section>
 

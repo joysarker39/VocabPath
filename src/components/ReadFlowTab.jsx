@@ -22,6 +22,7 @@ export default function ReadFlowTab({
   inlineGlosses,
   setInlineGlosses,
   onStartStoryLesson,
+  dictionary = null,
 }) {
   const [query, setQuery] = useState('');
   const [tierFilter, setTierFilter] = useState('All');
@@ -87,6 +88,7 @@ export default function ReadFlowTab({
           setPaperMode={setPaperMode}
           inlineGlosses={inlineGlosses}
           setInlineGlosses={setInlineGlosses}
+          dictionary={dictionary}
         />
       </div>
     );

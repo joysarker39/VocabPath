@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
-  Volume2, Star, Check, ChevronLeft, ChevronRight, Focus,
-  BookOpen, Brain, EyeOff, Sparkles, X, Repeat,
+  ChevronLeft, ChevronRight, Focus,
+  BookOpen, Brain, EyeOff, Sparkles,
 } from 'lucide-react';
 import {
   parseStorySegments,
@@ -9,6 +9,7 @@ import {
   splitStorySentences,
 } from '../utils/storyParser';
 import { speakWord } from '../utils/speech';
+import WordPopover from './WordPopover';
 
 const FONT_SIZE_CLS = {
   sm: 'text-base leading-8',
@@ -42,28 +43,34 @@ export default function InteractiveStoryBody({
   setPaperMode,
   inlineGlosses = true,
   setInlineGlosses,
+  dictionary = null,
 }) {
+  const [mode, setMode] = useState(readingMode);
   const [revealedKeys, setRevealedKeys] = useState({});
   const [sentenceFocus, setSentenceFocus] = useState(false);
-  const [activeSentenceIdx, setActiveSentenceIdx] = useState(0);
-  const [inlinePopover, setInlinePopover] = useState(null); // { key, vocab, text }
+  const [focusPos, setFocusPos] = useState(() => ({ story: stories?.[0]?.index, idx: 0 }));
+  const [inlinePopover, setInlinePopover] = useState(null); // { key, vocab, text, anchorEl }
 
   useEffect(() => {
     setRevealedKeys({});
-    setActiveSentenceIdx(0);
+    setFocusPos({ story: stories?.[0]?.index, idx: 0 });
     setInlinePopover(null);
   }, [lesson?.id]);
 
-  const handleWordClick = (seg, key) => {
-    if (readingMode === 'cloze' && !revealedKeys[key]) {
+  const handleWordClick = (seg, key, anchorEl) => {
+    if (mode === 'cloze' && !seg.plain && !revealedKeys[key]) {
       setRevealedKeys((p) => ({ ...p, [key]: true }));
     }
     const wordToSpeak = seg.vocab?.word || seg.text;
     speakWord(wordToSpeak, ttsLang);
     if (seg.vocab) {
       onSelectVocab?.(seg.vocab);
-      setInlinePopover({ key, vocab: seg.vocab, text: seg.text });
     }
+    setInlinePopover((prev) =>
+      prev && prev.key === key && prev.anchorEl === anchorEl
+        ? null
+        : { key, vocab: seg.vocab || null, text: seg.text, anchorEl }
+    );
   };
 
   return (
@@ -81,12 +88,13 @@ export default function InteractiveStoryBody({
               key={id}
               type="button"
               onClick={() => {
+                setMode(id);
                 setReadingMode?.(id);
                 setRevealedKeys({});
                 setInlinePopover(null);
               }}
               className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                readingMode === id
+                mode === id
                   ? 'bg-white text-emerald-700 shadow-2xs dark:bg-slate-700 dark:text-emerald-200'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
               }`}
@@ -118,7 +126,7 @@ export default function InteractiveStoryBody({
             type="button"
             onClick={() => {
               setSentenceFocus((f) => !f);
-              setActiveSentenceIdx(0);
+              setFocusPos({ story: stories?.[0]?.index, idx: 0 });
             }}
             title="Highlight one sentence at a time"
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
@@ -167,98 +175,33 @@ export default function InteractiveStoryBody({
         </div>
       </div>
 
-      {/* Inline Floating Word Quick-Card (right above the story so eyes stay on text!) */}
-      {inlinePopover?.vocab && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/60">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-base font-extrabold text-slate-900 dark:text-white">
-                {inlinePopover.vocab.word}
-              </span>
-              {inlinePopover.vocab.pronunciationBn && inlinePopover.vocab.pronunciationBn !== '—' && (
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  ({inlinePopover.vocab.pronunciationBn})
-                </span>
-              )}
-              <span className="text-sm font-bold text-emerald-800 dark:text-emerald-200">
-                — {inlinePopover.vocab.meaningBn}
-              </span>
-            </div>
-            {wordEchoMap && (() => {
-              const echoes = (wordEchoMap.get(inlinePopover.vocab.word.toLowerCase()) || []).filter(
+      {/* Attached Floating Word Popover */}
+      {inlinePopover && (() => {
+        const v = inlinePopover.vocab;
+        const lookupWord = v?.word || inlinePopover.text || '';
+        const echoes =
+          wordEchoMap && lookupWord
+            ? (wordEchoMap.get(lookupWord.toLowerCase()) || []).filter(
                 (e) => e.lessonId !== lesson.id
-              );
-              if (!echoes.length) return null;
-              return (
-                <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-indigo-700 dark:text-indigo-300">
-                  <Repeat className="h-3 w-3" />
-                  <span>Also in:</span>
-                  {echoes.map((e) => (
-                    <button
-                      key={e.lessonId}
-                      type="button"
-                      onClick={() => onOpenEchoLesson?.(e.lessonId)}
-                      className="rounded bg-white/80 px-1.5 py-0.5 font-bold hover:underline dark:bg-slate-800"
-                    >
-                      {e.lessonLabel}
-                    </button>
-                  ))}
-                </div>
-              );
-            })()}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => speakWord(inlinePopover.vocab.word, ttsLang)}
-              title="Pronounce"
-              className="rounded-lg bg-emerald-600 p-1.5 text-white hover:bg-emerald-700"
-            >
-              <Volume2 className="h-3.5 w-3.5" />
-            </button>
-            {onToggleDifficult && (
-              <button
-                type="button"
-                onClick={() => onToggleDifficult(inlinePopover.vocab.id)}
-                title="Bookmark Weak ★"
-                className={`rounded-lg p-1.5 ${
-                  difficultIds.includes(inlinePopover.vocab.id)
-                    ? 'bg-amber-100 text-amber-600'
-                    : 'bg-white/70 text-slate-500 hover:text-amber-500 dark:bg-slate-800'
-                }`}
-              >
-                <Star
-                  className={`h-3.5 w-3.5 ${
-                    difficultIds.includes(inlinePopover.vocab.id) ? 'fill-current' : ''
-                  }`}
-                />
-              </button>
-            )}
-            {onQuickMastered && (
-              <button
-                type="button"
-                onClick={() => onQuickMastered(inlinePopover.vocab.id)}
-                title="Mark Mastered"
-                className={`rounded-lg p-1.5 ${
-                  masteryData[inlinePopover.vocab.id] === 'mastered'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-white/70 text-slate-500 hover:text-emerald-600 dark:bg-slate-800'
-                }`}
-              >
-                <Check className="h-3.5 w-3.5" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setInlinePopover(null)}
-              className="rounded-lg p-1 text-slate-400 hover:text-slate-600"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
+              )
+            : [];
+        return (
+          <WordPopover
+            vocab={v}
+            word={inlinePopover.text}
+            anchorEl={inlinePopover.anchorEl}
+            onClose={() => setInlinePopover(null)}
+            ttsLang={ttsLang}
+            masteryLevel={v ? masteryData[v.id] : undefined}
+            isWeak={v ? difficultIds.includes(v.id) : false}
+            onToggleWeak={v && onToggleDifficult ? () => onToggleDifficult(v.id) : undefined}
+            onMarkMastered={v && onQuickMastered ? () => onQuickMastered(v.id) : undefined}
+            echoes={echoes}
+            onOpenLesson={onOpenEchoLesson}
+            showOpenStory={false}
+          />
+        );
+      })()}
 
       {/* Stories with Breathable 2-3 Sentence Paragraph Chunking */}
       {stories.map((story) => {
@@ -281,34 +224,42 @@ export default function InteractiveStoryBody({
                 </span>
               </div>
 
-              {sentenceFocus && allSentences.length > 1 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    disabled={activeSentenceIdx <= 0}
-                    onClick={() => setActiveSentenceIdx((i) => Math.max(0, i - 1))}
-                    className="rounded-lg border border-black/10 px-2 py-1 text-xs font-bold disabled:opacity-35 dark:border-white/15"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="text-xs font-bold">
-                    Sentence {activeSentenceIdx + 1}/{allSentences.length}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={activeSentenceIdx >= allSentences.length - 1}
-                    onClick={() =>
-                      setActiveSentenceIdx((i) => Math.min(allSentences.length - 1, i + 1))
-                    }
-                    className="rounded-lg border border-black/10 px-2 py-1 text-xs font-bold disabled:opacity-35 dark:border-white/15"
-                  >
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              )}
+              {sentenceFocus && allSentences.length > 1 && (() => {
+                const currentIdx = focusPos.story === story.index ? focusPos.idx : 0;
+                return (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={currentIdx <= 0}
+                      onClick={() =>
+                        setFocusPos({ story: story.index, idx: Math.max(0, currentIdx - 1) })
+                      }
+                      className="rounded-lg border border-black/10 px-2 py-1 text-xs font-bold disabled:opacity-35 dark:border-white/15"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="text-xs font-bold">
+                      Sentence {currentIdx + 1}/{allSentences.length}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={currentIdx >= allSentences.length - 1}
+                      onClick={() =>
+                        setFocusPos({
+                          story: story.index,
+                          idx: Math.min(allSentences.length - 1, currentIdx + 1),
+                        })
+                      }
+                      className="rounded-lg border border-black/10 px-2 py-1 text-xs font-bold disabled:opacity-35 dark:border-white/15"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
 
-            {readingMode === 'cloze' && (
+            {mode === 'cloze' && (
               <div className="mb-4 flex items-center justify-between rounded-xl bg-amber-100/80 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/60 dark:text-amber-200">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -319,8 +270,10 @@ export default function InteractiveStoryBody({
                   onClick={() => {
                     const all = {};
                     allSentences.forEach((sent, si) => {
-                      parseStorySegments(sent, story.vocab).forEach((sg) => {
-                        if (sg.type === 'word') all[`${story.index}-${si}-${sg.key}`] = true;
+                      parseStorySegments(sent, story.vocab, dictionary).forEach((sg) => {
+                        if (sg.type === 'word' && !sg.plain) {
+                          all[`${story.index}-${si}-${sg.key}`] = true;
+                        }
                       });
                     });
                     setRevealedKeys((p) => ({ ...p, ...all }));
@@ -337,13 +290,17 @@ export default function InteractiveStoryBody({
                 <p key={pIdx}>
                   {sentGroup.map((sentText) => {
                     const sIdx = globalSentenceCounter++;
-                    const isFocused = !sentenceFocus || sIdx === activeSentenceIdx;
-                    const segs = parseStorySegments(sentText, story.vocab);
+                    const isFocused =
+                      !sentenceFocus ||
+                      (focusPos.story === story.index && sIdx === focusPos.idx);
+                    const segs = parseStorySegments(sentText, story.vocab, dictionary);
 
                     return (
                       <span
                         key={sIdx}
-                        onClick={() => sentenceFocus && setActiveSentenceIdx(sIdx)}
+                        onClick={() =>
+                          sentenceFocus && setFocusPos({ story: story.index, idx: sIdx })
+                        }
                         className={`mr-1.5 rounded transition-opacity ${
                           sentenceFocus ? 'cursor-pointer' : ''
                         } ${
@@ -358,7 +315,23 @@ export default function InteractiveStoryBody({
                           if (seg.type === 'text') return <span key={seg.key}>{seg.text}</span>;
 
                           const revealKey = `${story.index}-${sIdx}-${seg.key}`;
-                          const isHidden = readingMode === 'cloze' && !revealedKeys[revealKey];
+                          if (seg.plain) {
+                            return (
+                              <button
+                                key={seg.key}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleWordClick(seg, revealKey, e.currentTarget);
+                                }}
+                                className="rounded px-0.5 underline decoration-dotted decoration-emerald-500 underline-offset-4 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40"
+                              >
+                                {seg.text}
+                              </button>
+                            );
+                          }
+
+                          const isHidden = mode === 'cloze' && !revealedKeys[revealKey];
                           const isSelected =
                             selectedVocab && seg.vocab && selectedVocab.id === seg.vocab.id;
                           const lvl = seg.vocab ? masteryData[seg.vocab.id] || 'new' : 'new';
@@ -370,7 +343,7 @@ export default function InteractiveStoryBody({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                handleWordClick(seg, revealKey);
+                                handleWordClick(seg, revealKey, e.currentTarget);
                               }}
                               className={`mx-0.5 inline-flex items-center rounded-lg px-2 py-0.5 font-bold transition ${
                                 isHidden
@@ -390,7 +363,7 @@ export default function InteractiveStoryBody({
                                 <span className="inline-flex flex-wrap items-baseline gap-1">
                                   <span>{seg.text}</span>
                                   {inlineGlosses &&
-                                    readingMode === 'read' &&
+                                    mode === 'read' &&
                                     seg.vocab?.meaningBn && (
                                       <span className="text-[0.72em] font-semibold opacity-75">
                                         ({seg.vocab.meaningBn.split(',')[0].trim()})

@@ -32,12 +32,14 @@ export default function LessonRunner({
   onRateWord,
   onCompleteSession,
   onClose,
+  dictionary = null,
 }) {
   const { kind, lesson, unit, xpReward } = session;
   const isUnified = kind === 'unified';
 
   // Freeze target words, match pairs, and drill queue ONCE per mounted session
   const [targetWords] = useState(() => {
+    if (session.words?.length) return session.words;
     if (lesson) return lesson.stories.flatMap((s) => s.vocab);
     if (unit) return shuffle(unit.lessons.flatMap((l) => l.stories.flatMap((s) => s.vocab))).slice(0, 8);
     const studied = allWords.filter((w) => masteryData[w.id] && masteryData[w.id] !== 'new');
@@ -55,13 +57,16 @@ export default function LessonRunner({
   });
 
   const [initialDrills] = useState(() =>
-    buildDrillQueue(targetWords, allWords, storyMap, kind)
+    buildDrillQueue(targetWords, allWords, storyMap, kind, {
+      count: session.words?.length,
+      types: session.drillTypes,
+    })
   );
 
   // Unified Flow Phases: 'prep' -> 'story' -> 'match' -> 'drills' -> 'done'
   const [phase, setPhase] = useState(isUnified ? 'prep' : 'drills');
   const [prepIdx, setPrepIdx] = useState(0);
-  const [selectedVocab, setSelectedVocab] = useState(() => targetWords[0] || null);
+  const [selectedVocab, setSelectedVocab] = useState(null);
 
   // Match phase state
   const [pickedLeft, setPickedLeft] = useState(null);
@@ -81,6 +86,15 @@ export default function LessonRunner({
   const [feedback, setFeedback] = useState(null); // { ok, answer, fatal }
   const [passedResult, setPassedResult] = useState(null);
   const autoAdvanceTimer = useRef(null);
+  const sessionRatingsRef = useRef({});
+
+  const rateInSession = (id, rating) => {
+    const prev = sessionRatingsRef.current[id];
+    if (prev === 'again') return;
+    if (prev && rating !== 'again') return;
+    sessionRatingsRef.current[id] = rating;
+    onRateWord(id, rating);
+  };
 
   const isChallengeMode = kind === 'legendary' || kind === 'boss' || kind === 'jump';
   const activeHearts = isChallengeMode ? localBossHearts : hearts;
@@ -158,7 +172,7 @@ export default function LessonRunner({
     if (pickedLeft.id === item.id) {
       playCorrectSound(soundEnabled);
       speakWord(item.word, ttsLang);
-      onRateWord(item.id, 'good');
+      rateInSession(item.id, 'good');
       const next = [...matchedIds, item.id];
       setMatchedIds(next);
       setPickedLeft(null);
@@ -224,7 +238,7 @@ export default function LessonRunner({
       const nextCombo = combo + 1;
       setCombo(nextCombo);
       setBestCombo((b) => Math.max(b, nextCombo));
-      onRateWord(currentDrill.wordObj.id, 'good');
+      rateInSession(currentDrill.wordObj.id, 'good');
       // Speak the English word when option is chosen
       speakWord(currentDrill.wordObj.word, ttsLang);
       setFeedback({ ok: true, answer: expected, fatal: false });
@@ -237,13 +251,13 @@ export default function LessonRunner({
     } else {
       playWrongSound(soundEnabled);
       setCombo(0);
-      onRateWord(currentDrill.wordObj.id, 'again');
+      rateInSession(currentDrill.wordObj.id, 'again');
 
       if (isChallengeMode) {
         const nextH = localBossHearts - 1;
         setLocalBossHearts(nextH);
         setFeedback({ ok: false, answer: expected, fatal: nextH <= 0 });
-      } else if (kind !== 'refill') {
+      } else if (kind === 'unified') {
         const nextH = Math.max(0, hearts - 1);
         onLoseHeart();
         setFeedback({ ok: false, answer: expected, fatal: nextH <= 0 });
@@ -279,7 +293,13 @@ export default function LessonRunner({
         speakWord(currentDrill.wordObj.word, ttsLang, 0.88);
         return;
       }
-      if (!inInput && !feedback && (currentDrill.type === 'cloze' || currentDrill.type === 'meaning')) {
+      if (
+        !inInput &&
+        !feedback &&
+        (currentDrill.type === 'cloze' ||
+          currentDrill.type === 'meaning' ||
+          currentDrill.type === 'reverse')
+      ) {
         const opts =
           currentDrill.type === 'meaning'
             ? currentDrill.meaningOptions
@@ -316,14 +336,18 @@ export default function LessonRunner({
             {passed
               ? kind === 'refill'
                 ? 'Heart Restored! ❤️'
-                : 'পাঠ সম্পন্ন! Lesson Complete!'
+                : kind === 'practice'
+                  ? 'অনুশীলন সম্পন্ন! Practice Complete!'
+                  : 'পাঠ সম্পন্ন! Lesson Complete!'
               : 'Out of Hearts!'}
           </h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             {passed
-              ? lesson
-                ? `${targetWords.length} words practiced & saved to your Practice Vault.`
-                : 'Great focus!'
+              ? kind === 'practice'
+                ? `${initialDrills.length} words reviewed — great focus!`
+                : lesson
+                  ? `${targetWords.length} words practiced & saved to your Practice Vault.`
+                  : 'Great focus!'
               : isChallengeMode
                 ? 'That 3-Heart challenge is tough — review the story and try again!'
                 : 'Practice saved words for free to restore a heart and keep going!'}
@@ -408,7 +432,7 @@ export default function LessonRunner({
           </span>
         )}
 
-        {kind !== 'refill' && (
+        {kind !== 'refill' && kind !== 'practice' && (
           <div className="flex shrink-0 items-center gap-1 text-sm font-black text-rose-500">
             <Heart className="h-5 w-5 fill-current" />
             <span>{activeHearts}</span>
@@ -473,7 +497,7 @@ export default function LessonRunner({
                 <span>গল্প পাঠ</span>
               </div>
               <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                শব্দে ট্যাপ করলে উচ্চারণ শুনতে পাবেন।
+                শব্দে ট্যাপ করলে অর্থ ও উচ্চারণ দেখতে পাবেন।
               </p>
             </div>
 
@@ -495,6 +519,7 @@ export default function LessonRunner({
               setPaperMode={setPaperMode}
               inlineGlosses={inlineGlosses}
               setInlineGlosses={setInlineGlosses}
+              dictionary={dictionary}
             />
           </div>
         )}
@@ -676,6 +701,50 @@ export default function LessonRunner({
               </>
             )}
 
+            {currentDrill.type === 'reverse' && (
+              <>
+                <h2 className="text-lg font-black text-slate-900 dark:text-white">
+                  Choose the English word
+                </h2>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center dark:border-slate-800 dark:bg-slate-900">
+                  <div className="text-xl font-black text-slate-900 dark:text-white">
+                    {currentDrill.wordObj.meaningBn}
+                  </div>
+                </div>
+                <div className="grid gap-2.5 pt-1">
+                  {currentDrill.wordOptions.map((opt) => {
+                    const isAnswer =
+                      opt.trim().toLowerCase() === currentDrill.wordObj.word.trim().toLowerCase();
+                    const sel = selectedOpt === opt;
+
+                    let cls =
+                      'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900';
+                    if (feedback) {
+                      if (isAnswer) {
+                        cls =
+                          'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-100';
+                      } else if (sel) {
+                        cls =
+                          'border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-100';
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={Boolean(feedback)}
+                        onClick={() => submitDrill(opt)}
+                        className={`min-h-[52px] w-full rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-sm font-extrabold transition active:translate-y-[1px] ${cls}`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
             {currentDrill.type === 'spell' && (
               <>
                 <div className="flex items-center justify-between">
@@ -710,7 +779,9 @@ export default function LessonRunner({
                       {currentDrill.wordObj.meaningBn}
                     </div>
                   )}
-                  <p className="text-center text-xs text-slate-500">{currentDrill.masked}</p>
+                  {currentDrill.masked && (
+                    <p className="text-center text-xs text-slate-500">{currentDrill.masked}</p>
+                  )}
                 </div>
 
                 <input

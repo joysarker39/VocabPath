@@ -27,45 +27,51 @@ export function buildDistinctOptions(correctValue, candidatePool, count = 4) {
   return shuffle([correctValue.trim(), ...distractors]);
 }
 
-export function buildDrillQueue(targetWords, allWords, storyMap, mode) {
-  const picked = shuffle(targetWords).slice(0, mode === 'refill' ? 6 : 8);
-  const allOtherPool = shuffle(allWords);
+export function buildDrillQueue(targetWords, allWords, storyMap, mode, options = {}) {
+  const count = options.count || (mode === 'refill' ? 10 : 8);
+  const picked = shuffle(targetWords).slice(0, count);
+  const candidatePool = [...shuffle(targetWords), ...shuffle(allWords)];
 
-  return picked.map((wordObj, idx) => {
+  const queue = picked.map((wordObj, idx) => {
     const storyText = storyMap.get(`${wordObj.lessonId}-${wordObj.storyIndex}`) || '';
     const rawSentence = extractContextSentence(storyText, wordObj.word);
-    const masked =
-      maskWordInSentence(rawSentence, wordObj.word) ||
-      (wordObj.meaningBn ? `Meaning: "${wordObj.meaningBn}"` : 'Fill in the matching word');
+    const masked = maskWordInSentence(rawSentence, wordObj.word);
 
     const hasMeaning = Boolean(wordObj.meaningBn && wordObj.meaningBn.trim());
 
-    let qType =
-      mode === 'legendary' || mode === 'boss' || mode === 'jump'
-        ? idx % 3 === 2
-          ? 'spell'
-          : idx % 2 === 0
-            ? 'cloze'
-            : 'meaning'
-        : mode === 'refill'
-          ? idx % 2 === 0
-            ? 'meaning'
-            : 'cloze'
-          : idx % 4 === 3
-            ? 'spell'
-            : idx % 2 === 0
-              ? 'cloze'
-              : 'meaning';
-
-    if (qType === 'meaning' && !hasMeaning) {
-      qType = 'cloze';
+    let qType;
+    if (options.types?.length) {
+      qType = options.types[idx % options.types.length];
+    } else if (mode === 'legendary' || mode === 'boss' || mode === 'jump') {
+      qType = idx % 3 === 2 ? 'spell' : idx % 2 === 0 ? 'cloze' : 'meaning';
+    } else if (mode === 'refill') {
+      qType = idx % 2 === 0 ? 'meaning' : 'cloze';
+    } else {
+      qType = idx % 4 === 3 ? 'spell' : idx % 2 === 0 ? 'cloze' : 'meaning';
     }
 
-    const wordCandidates = allOtherPool
-      .filter((w) => w.word.toLowerCase() !== wordObj.word.toLowerCase())
+    if ((qType === 'meaning' || qType === 'reverse') && !hasMeaning) {
+      qType = 'cloze';
+    }
+    if (qType === 'cloze' && !masked) {
+      qType = hasMeaning ? 'reverse' : 'spell';
+    }
+
+    const targetKey = wordObj.word.trim().toLowerCase();
+    const targetMeaningKey = (wordObj.meaningBn || '').trim().toLowerCase();
+
+    const wordCandidates = candidatePool
+      .filter((w) => {
+        if (w.word.trim().toLowerCase() === targetKey) return false;
+        if (targetMeaningKey && (w.meaningBn || '').trim().toLowerCase() === targetMeaningKey) {
+          return false;
+        }
+        return true;
+      })
       .map((w) => w.word);
-    const meaningCandidates = allOtherPool
-      .filter((w) => w.meaningBn && w.meaningBn.trim())
+
+    const meaningCandidates = candidatePool
+      .filter((w) => w.meaningBn && w.meaningBn.trim() && w.word.trim().toLowerCase() !== targetKey)
       .map((w) => w.meaningBn);
 
     return {
@@ -80,4 +86,9 @@ export function buildDrillQueue(targetWords, allWords, storyMap, mode) {
       isRetry: false,
     };
   });
+
+  if (options.types && options.types.length > 1) {
+    return shuffle(queue);
+  }
+  return queue;
 }

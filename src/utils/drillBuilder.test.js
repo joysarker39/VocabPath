@@ -26,4 +26,56 @@ describe('drillBuilder', () => {
     expect(emptyMeaningItem.type).not.toBe('meaning');
     expect(emptyMeaningItem.wordOptions).toHaveLength(4);
   });
+
+  it('respects count option and defaults refill to up to 10 drills', () => {
+    const targetWords = Array.from({ length: 12 }, (_, i) => ({
+      id: `w${i}`,
+      lessonId: 1,
+      storyIndex: 1,
+      word: `Term${i}`,
+      meaningBn: `অর্থ${i}`,
+    }));
+    const storyMap = new Map([['1-1', targetWords.map((w) => `**${w.word}**`).join(' ')]]);
+    expect(buildDrillQueue(targetWords, targetWords, storyMap, 'practice', { count: 12 })).toHaveLength(12);
+    expect(buildDrillQueue(targetWords, targetWords, storyMap, 'refill')).toHaveLength(10);
+  });
+
+  it('supports reverse quiz type and excludes duplicate-word meanings from distractors', () => {
+    const targetWords = [
+      { id: 'w1', lessonId: 1, storyIndex: 1, word: 'Pinnacle', meaningBn: 'চূড়া' },
+    ];
+    const allWords = [
+      ...targetWords,
+      { id: 'w1-dup', lessonId: 2, storyIndex: 1, word: 'pinnacle', meaningBn: 'শিখর' },
+      { id: 'w2', lessonId: 1, storyIndex: 1, word: 'Arduous', meaningBn: 'কঠিন' },
+      { id: 'w3', lessonId: 1, storyIndex: 1, word: 'Chasm', meaningBn: 'গভীর খাদ' },
+      { id: 'w4', lessonId: 1, storyIndex: 1, word: 'Entice', meaningBn: 'প্রলুব্ধ করা' },
+      { id: 'w5', lessonId: 1, storyIndex: 1, word: 'Frail', meaningBn: 'দুর্বল' },
+    ];
+    const storyMap = new Map([['1-1', 'এভারেস্ট সর্বোচ্চ **Pinnacle**।']]);
+
+    const rev = buildDrillQueue(targetWords, allWords, storyMap, 'practice', { types: ['reverse'] });
+    expect(rev[0].type).toBe('reverse');
+    expect(rev[0].wordOptions).toContain('Pinnacle');
+
+    const mean = buildDrillQueue(targetWords, allWords, storyMap, 'practice', { types: ['meaning'] });
+    expect(mean[0].meaningOptions).toContain('চূড়া');
+    expect(mean[0].meaningOptions).not.toContain('শিখর');
+  });
+
+  it('falls back from cloze to reverse when target word is not in the story', () => {
+    const targetWords = [
+      { id: 'w1', lessonId: 1, storyIndex: 1, word: 'Air', meaningBn: 'বাতাস' },
+    ];
+    const allWords = [
+      ...targetWords,
+      { id: 'w2', lessonId: 1, storyIndex: 1, word: 'Arduous', meaningBn: 'কঠিন' },
+      { id: 'w3', lessonId: 1, storyIndex: 1, word: 'Chasm', meaningBn: 'গভীর খাদ' },
+      { id: 'w4', lessonId: 1, storyIndex: 1, word: 'Entice', meaningBn: 'প্রলুব্ধ করা' },
+    ];
+    const storyMap = new Map([['1-1', 'তার নিজের **Flair** আছে।']]);
+    const q = buildDrillQueue(targetWords, allWords, storyMap, 'practice', { types: ['cloze'] });
+    expect(q[0].type).toBe('reverse');
+    expect(q[0].masked).toBe('');
+  });
 });
