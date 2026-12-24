@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dedupeByWord, buildPracticePool } from './practicePool.js';
+import { dedupeByWord, buildPracticePool, pickDistinctMeaningBatch } from './practicePool.js';
 
 describe('practicePool', () => {
   it('deduplicates words case-insensitively keeping the first entry', () => {
@@ -59,5 +59,18 @@ describe('practicePool', () => {
     }));
     const pool = buildPracticePool({ allWords, size: 7, today: '2026-12-05' });
     expect(pool).toHaveLength(7);
+  });
+
+  it('picks distinct-meaning pairs so Match & Blitz never show duplicate Bangla cards', () => {
+    const words = [
+      { id: '1', word: 'Seemingly', meaningBn: 'আপাতদৃষ্টিতে, দৃশ্যত' },
+      { id: '2', word: 'Apparently', meaningBn: 'আপাতদৃষ্টিতে, দৃশ্যত' },
+      { id: '3', word: 'Abrupt', meaningBn: 'হঠাৎ' },
+      { id: '4', word: 'Flock', meaningBn: 'ঝাঁক' },
+    ];
+    const batch = pickDistinctMeaningBatch(words, 5);
+    expect(batch).toHaveLength(3);
+    const meanings = new Set(batch.map((w) => w.meaningBn));
+    expect(meanings.size).toBe(3);
   });
 });

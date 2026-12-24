@@ -126,7 +126,33 @@ export function buildUnits(lessons, targetPerUnit = 8) {
       .filter((g) => g.items.length > 0)
       .sort((a, b) => (b.items[0]?.easeScore || 0) - (a.items[0]?.easeScore || 0));
 
-    for (const { cfg, items } of orderedThemes) {
+    // Avoid tiny 1-2 lesson units (which break Boss pacing) by consolidating small same-tier themes
+    const regularThemes = orderedThemes.filter((g) => g.items.length >= 3);
+    const tinyThemes = orderedThemes.filter((g) => g.items.length < 3);
+    let finalGroups = orderedThemes;
+    if (regularThemes.length > 0 && tinyThemes.length > 0) {
+      const tinyLessons = tinyThemes
+        .flatMap((g) => g.items)
+        .sort((a, b) => (b.easeScore || 3) - (a.easeScore || 3) || a.id - b.id);
+      if (tinyLessons.length >= 3) {
+        finalGroups = [
+          ...regularThemes,
+          { cfg: getThemeStyle('Everyday Stories'), items: tinyLessons, customTitle: 'Everyday & Mixed Stories' },
+        ];
+      } else {
+        // Fold 1-2 stray lessons into the smallest regular theme bucket in this tier
+        finalGroups = regularThemes.map((g) => ({ ...g, items: [...g.items] }));
+        let smallest = finalGroups[0];
+        for (const g of finalGroups) {
+          if (g.items.length < smallest.items.length) smallest = g;
+        }
+        smallest.items.push(...tinyLessons);
+        smallest.items.sort((a, b) => (b.easeScore || 3) - (a.easeScore || 3) || a.id - b.id);
+      }
+    }
+
+    for (const { cfg, items, customTitle } of finalGroups) {
+      const baseTitle = customTitle || cfg.theme;
       const numParts = Math.max(1, Math.round(items.length / targetPerUnit));
       const chunkSize = Math.ceil(items.length / numParts);
 
@@ -140,7 +166,7 @@ export function buildUnits(lessons, targetPerUnit = 8) {
           tierTitle: tier.title,
           tierSubtitle: tier.subtitle,
           theme: cfg.theme,
-          title: numParts > 1 ? `${cfg.theme} · Part ${partIdx}` : cfg.theme,
+          title: numParts > 1 ? `${baseTitle} · Part ${partIdx}` : baseTitle,
           badge: cfg.badge,
           style: cfg,
           lessons: slice,
@@ -267,9 +293,39 @@ export function computeDailyQuests(dailyStats, dailyGoalXp) {
 }
 
 export function getLearnerRank(totalXp) {
-  if (totalXp >= 3000) return { title: 'Grandmaster', tier: 'Diamond' };
-  if (totalXp >= 1500) return { title: 'Lexicon Architect', tier: 'Emerald' };
-  if (totalXp >= 600) return { title: 'Story Scholar', tier: 'Gold' };
-  if (totalXp >= 200) return { title: 'Word Explorer', tier: 'Silver' };
-  return { title: 'Apprentice', tier: 'Bronze' };
+  const tiers = [
+    { minXp: 0, nextXp: 200, title: 'Apprentice', tier: 'Bronze' },
+    { minXp: 200, nextXp: 600, title: 'Word Explorer', tier: 'Silver' },
+    { minXp: 600, nextXp: 1500, title: 'Story Scholar', tier: 'Gold' },
+    { minXp: 1500, nextXp: 3000, title: 'Lexicon Architect', tier: 'Emerald' },
+    { minXp: 3000, nextXp: null, title: 'Grandmaster', tier: 'Diamond' },
+  ];
+  let current = tiers[0];
+  for (const t of tiers) {
+    if (totalXp >= t.minXp) current = t;
+  }
+  const progressPct = current.nextXp
+    ? Math.min(100, Math.round(((totalXp - current.minXp) / (current.nextXp - current.minXp)) * 100))
+    : 100;
+  return { ...current, progressPct };
+}
+
+export function computeBadges({
+  streak = 0,
+  learnedCount = 0,
+  completedLessons = 0,
+  completedUnits = 0,
+  readStoriesCount = 0,
+  blitzBest = 0,
+} = {}) {
+  return [
+    { id: 'first-lesson', emoji: '🌱', title: 'First Step', desc: 'Complete 1 lesson', earned: completedLessons >= 1 },
+    { id: 'story-reader', emoji: '📖', title: 'Story Explorer', desc: 'Read 5 stories', earned: readStoriesCount >= 5 },
+    { id: 'words-50', emoji: '✨', title: '50 Words', desc: 'Learn 50 unique words', earned: learnedCount >= 50 },
+    { id: 'words-100', emoji: '🎓', title: 'Century Scholar', desc: 'Learn 100 unique words', earned: learnedCount >= 100 },
+    { id: 'words-250', emoji: '💎', title: 'Lexicon Builder', desc: 'Learn 250 unique words', earned: learnedCount >= 250 },
+    { id: 'streak-7', emoji: '🔥', title: '7-Day Flame', desc: 'Reach a 7-day streak', earned: streak >= 7 },
+    { id: 'boss-slayer', emoji: '🏆', title: 'Unit Champion', desc: 'Clear a Unit Boss', earned: completedUnits >= 1 },
+    { id: 'blitz-15', emoji: '⚡', title: 'Blitz Sprinter', desc: 'Match 15+ in 60s Blitz', earned: blitzBest >= 15 },
+  ];
 }

@@ -11,8 +11,86 @@ function normalizeToken(str) {
     .trim();
 }
 
+function normalizeCompact(str) {
+  return normalizeToken(str).replace(/[-\s]+/g, '');
+}
+
 export function normalizeWord(str) {
   return normalizeToken(str);
+}
+
+/**
+ * Generate safe morphological root candidates for an English word token
+ * without broad prefix collisions (so e.g. `care` never matches `carpet`).
+ */
+function getMorphCandidates(word) {
+  const w = normalizeToken(word);
+  if (!w) return [];
+  const out = new Set([w]);
+  if (w.length < 3) return [w];
+
+  if (w.endsWith('ies') && w.length > 4) out.add(`${w.slice(0, -3)}y`);
+  if (w.endsWith('ied') && w.length > 4) out.add(`${w.slice(0, -3)}y`);
+  if (w.endsWith('es') && w.length > 3) out.add(w.slice(0, -2));
+  if (w.endsWith('s') && !w.endsWith('ss') && w.length > 3) out.add(w.slice(0, -1));
+  if (w.endsWith('ed') && w.length > 3) {
+    const stem = w.slice(0, -2);
+    out.add(stem);
+    out.add(`${stem}e`);
+    // Doubled consonant (e.g. stemmed -> stem, stopped -> stop)
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      out.add(stem.slice(0, -1));
+    }
+  }
+  if (w.endsWith('d') && w.length > 3) out.add(w.slice(0, -1));
+  if (w.endsWith('ing') && w.length > 4) {
+    const stem = w.slice(0, -3);
+    out.add(stem);
+    out.add(`${stem}e`);
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      out.add(stem.slice(0, -1));
+    }
+  }
+  if (w.endsWith('ly') && w.length > 4) {
+    out.add(w.slice(0, -2));
+  }
+  return Array.from(out);
+}
+
+function singleWordsMatch(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const setA = new Set(getMorphCandidates(a));
+  for (const cand of getMorphCandidates(b)) {
+    if (setA.has(cand)) return true;
+  }
+  return false;
+}
+
+function phrasesMatch(normToken, normVocab) {
+  if (!normToken || !normVocab) return false;
+  if (normToken === normVocab) return true;
+  if (normalizeCompact(normToken) === normalizeCompact(normVocab)) return true;
+
+  const tWords = normToken.replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+  const vWords = normVocab.replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+
+  if (tWords.length === 1 && vWords.length === 1) {
+    return singleWordsMatch(tWords[0], vWords[0]);
+  }
+
+  if (tWords.length === vWords.length && tWords.length >= 2) {
+    return tWords.every((tw, i) => singleWordsMatch(tw, vWords[i]));
+  }
+
+  // Handle dropped leading article in long idioms (e.g. "fairly large number of" vs "A fairly large number of")
+  if (tWords.length >= 3 && vWords.length > tWords.length) {
+    const joinedV = ` ${vWords.join(' ')} `;
+    const joinedT = ` ${tWords.join(' ')} `;
+    if (joinedV.includes(joinedT)) return true;
+  }
+
+  return false;
 }
 
 export function buildWordDictionary(words = []) {
@@ -30,19 +108,7 @@ export function lookupDictionary(token, dictionary) {
   const norm = normalizeToken(token);
   if (!norm) return null;
 
-  const candidates = [norm];
-  if (norm.length > 4) {
-    if (norm.endsWith('s')) candidates.push(norm.slice(0, -1));
-    if (norm.endsWith('es')) candidates.push(norm.slice(0, -2));
-    if (norm.endsWith('ed')) candidates.push(norm.slice(0, -2));
-    if (norm.endsWith('d')) candidates.push(norm.slice(0, -1));
-    if (norm.endsWith('ing')) {
-      candidates.push(norm.slice(0, -3));
-      candidates.push(`${norm.slice(0, -3)}e`);
-    }
-  }
-
-  for (const cand of candidates) {
+  for (const cand of getMorphCandidates(norm)) {
     if (cand && dictionary.has(cand)) return dictionary.get(cand);
   }
   return null;
@@ -50,20 +116,16 @@ export function lookupDictionary(token, dictionary) {
 
 export function findMatchingVocab(token, vocabList) {
   const norm = normalizeToken(token);
-  if (!norm) return null;
+  if (!norm || !vocabList?.length) return null;
 
   const exact = vocabList.find((v) => normalizeToken(v.word) === norm);
   if (exact) return exact;
 
-  return (
-    vocabList.find((v) => {
-      const vw = normalizeToken(v.word);
-      return (
-        (vw.length >= 4 && norm.startsWith(vw.slice(0, -1))) ||
-        (norm.length >= 4 && vw.startsWith(norm.slice(0, -1)))
-      );
-    }) || null
-  );
+  const compact = normalizeCompact(norm);
+  const compactMatch = vocabList.find((v) => normalizeCompact(v.word) === compact);
+  if (compactMatch) return compactMatch;
+
+  return vocabList.find((v) => phrasesMatch(norm, normalizeToken(v.word))) || null;
 }
 
 const PLAIN_ENGLISH_RE = /^[A-Za-z][A-Za-z'’-]*[A-Za-z]$/;
@@ -224,4 +286,41 @@ export function maskWordInSentence(sentence, targetWord) {
 
   const cleaned = result.replace(/\*\*/g, '');
   return cleaned.includes('______') ? cleaned : '';
+}
+
+/**
+ * Split a story sentence into parts where ONLY `targetWord` is marked `highlight: true`
+ * (other `**bold**` vocab markers are rendered cleanly as plain text).
+ */
+export function splitSentenceHighlightParts(sentence, targetWord) {
+  if (!sentence) return [];
+  const targetEntry = targetWord ? [{ word: targetWord }] : [];
+  const parts = sentence.split(/(\*\*[^*]+\*\*)/g);
+  let matchedAny = false;
+
+  const out = parts
+    .filter(Boolean)
+    .map((part) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        const inner = part.slice(2, -2);
+        const isTarget =
+          targetEntry.length > 0 && Boolean(findMatchingVocab(inner.trim(), targetEntry));
+        if (isTarget) matchedAny = true;
+        return { text: inner, highlight: isTarget };
+      }
+      return { text: part, highlight: false };
+    });
+
+  if (matchedAny || !targetWord) return out;
+
+  // Fallback: highlight plain occurrence of targetWord when it wasn't bolded in the story
+  const plain = out.map((p) => p.text).join('');
+  const re = new RegExp(`(\\b${escapeRegExp(targetWord)}[a-zA-Z]*\\b)`, 'gi');
+  return plain
+    .split(re)
+    .filter(Boolean)
+    .map((seg) => ({
+      text: seg,
+      highlight: new RegExp(`^${escapeRegExp(targetWord)}[a-zA-Z]*$`, 'i').test(seg),
+    }));
 }

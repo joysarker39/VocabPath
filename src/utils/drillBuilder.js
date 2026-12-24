@@ -27,10 +27,44 @@ export function buildDistinctOptions(correctValue, candidatePool, count = 4) {
   return shuffle([correctValue.trim(), ...distractors]);
 }
 
+/**
+ * Pick smart distractors: same lesson first, then similar word length from global pool,
+ * so multiple-choice options genuinely sharpen discrimination.
+ */
+function orderDistractorPool(wordObj, targetWords, allWords) {
+  const targetLen = (wordObj.word || '').length;
+  const sameLesson = shuffle(targetWords.filter((w) => w.id !== wordObj.id));
+  const similarLen = shuffle(
+    allWords.filter(
+      (w) =>
+        w.id !== wordObj.id &&
+        w.lessonId !== wordObj.lessonId &&
+        Math.abs((w.word || '').length - targetLen) <= 3
+    )
+  ).slice(0, 24);
+  const rest = shuffle(allWords).slice(0, 30);
+  return [...sameLesson, ...similarLen, ...rest];
+}
+
 export function buildDrillQueue(targetWords, allWords, storyMap, mode, options = {}) {
-  const count = options.count || (mode === 'refill' ? 10 : 8);
-  const picked = shuffle(targetWords).slice(0, count);
-  const candidatePool = [...shuffle(targetWords), ...shuffle(allWords)];
+  const defaultCount =
+    mode === 'unified'
+      ? Math.min(14, targetWords.length)
+      : mode === 'refill'
+        ? 10
+        : 8;
+  const count = options.count || defaultCount;
+
+  let orderedTargets;
+  if (options.priorityIds?.length) {
+    const pSet = new Set(options.priorityIds);
+    const prioritized = shuffle(targetWords.filter((w) => pSet.has(w.id)));
+    const others = shuffle(targetWords.filter((w) => !pSet.has(w.id)));
+    orderedTargets = [...prioritized, ...others];
+  } else {
+    orderedTargets = shuffle(targetWords);
+  }
+  const picked = orderedTargets.slice(0, count);
 
   const queue = picked.map((wordObj, idx) => {
     const storyText = storyMap.get(`${wordObj.lessonId}-${wordObj.storyIndex}`) || '';
@@ -47,10 +81,11 @@ export function buildDrillQueue(targetWords, allWords, storyMap, mode, options =
     } else if (mode === 'refill') {
       qType = idx % 2 === 0 ? 'meaning' : 'cloze';
     } else {
-      qType = idx % 4 === 3 ? 'spell' : idx % 2 === 0 ? 'cloze' : 'meaning';
+      const pattern = ['cloze', 'meaning', 'listen', 'reverse', 'spell'];
+      qType = pattern[idx % pattern.length];
     }
 
-    if ((qType === 'meaning' || qType === 'reverse') && !hasMeaning) {
+    if ((qType === 'meaning' || qType === 'reverse' || qType === 'listen') && !hasMeaning) {
       qType = 'cloze';
     }
     if (qType === 'cloze' && !masked) {
@@ -59,6 +94,7 @@ export function buildDrillQueue(targetWords, allWords, storyMap, mode, options =
 
     const targetKey = wordObj.word.trim().toLowerCase();
     const targetMeaningKey = (wordObj.meaningBn || '').trim().toLowerCase();
+    const candidatePool = orderDistractorPool(wordObj, targetWords, allWords);
 
     const wordCandidates = candidatePool
       .filter((w) => {
@@ -71,7 +107,13 @@ export function buildDrillQueue(targetWords, allWords, storyMap, mode, options =
       .map((w) => w.word);
 
     const meaningCandidates = candidatePool
-      .filter((w) => w.meaningBn && w.meaningBn.trim() && w.word.trim().toLowerCase() !== targetKey)
+      .filter(
+        (w) =>
+          w.meaningBn &&
+          w.meaningBn.trim() &&
+          w.word.trim().toLowerCase() !== targetKey &&
+          w.meaningBn.trim().toLowerCase() !== targetMeaningKey
+      )
       .map((w) => w.meaningBn);
 
     return {

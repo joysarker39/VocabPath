@@ -55,3 +55,17 @@ export function addDaysKey(days, baseDate = new Date()) {
   d.setDate(d.getDate() + days);
   return todayKey(d);
 }
+
+/** Integer day difference between two YYYY-MM-DD local date keys (`toKey - fromKey`). */
+export function diffDaysKey(fromKey, toKey) {
+  if (!fromKey || !toKey) return Infinity;
+  const parse = (k) => {
+    const parts = String(k).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+    return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  };
+  const a = parse(fromKey);
+  const b = parse(toKey);
+  if (a === null || b === null) return Infinity;
+  return Math.round((b - a) / 86400000);
+}

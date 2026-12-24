@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanBanglaText } from '../src/utils/banglaSanitize.js';
+import { buildUnits } from '../src/utils/progression.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -229,12 +230,18 @@ function parseStories(body, lessonId) {
           }
         }
 
-        pron = stripOuterDelims(pron) || '—';
+        pron = stripOuterDelims(pron)
+          .replace(/\.{2,}/g, '')
+          .replace(/([\u0980-\u09ff])\.+([\u0980-\u09ff])/g, '$1$2')
+          .replace(/\s+/g, ' ')
+          .trim() || '—';
         meaning = cleanCell(stripOuterDelims(meaning));
         // Clean stray unbalanced trailing ')' after punctuation like "শব্দ-সংশ্লিষ্ট\")"
         if ((meaning.match(/\(/g) || []).length < (meaning.match(/\)/g) || []).length) {
           meaning = meaning.replace(/\)\s*$/, '').trim();
         }
+        // Strip dangling trailing commas, semicolons, or dandas left by OCR clipping
+        meaning = meaning.replace(/[\s,;।]+$/, '').trim();
 
         vocab.push({
           id: `L${lessonId}-s${i + 1}-w${vocab.length + 1}`,
@@ -247,16 +254,78 @@ function parseStories(body, lessonId) {
       }
     }
 
-    if (storyText || vocab.length) {
+    const repairedStoryText = repairStoryBoldTokens(storyText, vocab);
+
+    if (repairedStoryText || vocab.length) {
       stories.push({
         index: i + 1,
-        text: storyText,
+        text: repairedStoryText,
         vocab,
       });
     }
   }
 
   return stories;
+}
+
+function normAlpha(str) {
+  return String(str || '').toLowerCase().replace(/[-'’]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function repairStoryBoldTokens(storyText, vocab) {
+  if (!storyText || !vocab.length) return storyText;
+  const vocabNormSet = new Set(vocab.map((v) => normAlpha(v.word)));
+
+  // 1. Re-join consecutive bold tokens that together match a multi-word or hyphenated vocab phrase
+  //    e.g. "**Far** **Right**" -> "**Far Right**", "**Mud** **slinging**" -> "**Mud-slinging**"
+  let out = storyText.replace(
+    /\*\*([^*]+)\*\*(\s*[-–]?\s*)\*\*([^*]+)\*\*/g,
+    (full, a, sep, b) => {
+      const combinedSpace = normAlpha(`${a} ${b}`);
+      if (vocabNormSet.has(combinedSpace)) {
+        const cleanSep = sep.includes('-') ? '-' : ' ';
+        return `**${a.trim()}${cleanSep}${b.trim()}**`;
+      }
+      return full;
+    }
+  );
+
+  // 2. Un-fuse adjacent red English vocab words merged by PDF span merging
+  //    e.g. "**Beverage Consume**" -> "**Beverage** **Consume**", "**Magnitude Make out**" -> "**Magnitude** **Make out**"
+  const sortedVocab = [...vocab].sort((a, b) => b.word.length - a.word.length);
+  out = out.replace(/\*\*([^*]+)\*\*/g, (full, inner) => {
+    const trimmed = inner.trim();
+    if (!trimmed.includes(' ')) return full;
+    if (vocabNormSet.has(normAlpha(trimmed))) return full;
+
+    const words = trimmed.split(/\s+/);
+    const segments = [];
+    let idx = 0;
+    while (idx < words.length) {
+      let matchedLen = 0;
+      for (const v of sortedVocab) {
+        const vWords = v.word.trim().split(/\s+/);
+        if (idx + vWords.length > words.length) continue;
+        const sliceStr = words.slice(idx, idx + vWords.length).join(' ');
+        if (normAlpha(sliceStr) === normAlpha(v.word)) {
+          matchedLen = vWords.length;
+          break;
+        }
+      }
+      if (matchedLen > 0) {
+        segments.push(words.slice(idx, idx + matchedLen).join(' '));
+        idx += matchedLen;
+      } else {
+        return full;
+      }
+    }
+    if (segments.length >= 2) {
+      return segments.map((s) => `**${s}**`).join(' ');
+    }
+    return full;
+  });
+
+  return out;
 }
 
 function extractStorySnippet(stories) {
@@ -336,16 +405,25 @@ function main() {
     });
   }
 
-  // Sort globally by easeScore descending (Easiest / highest frequency first -> GRE Mastery last)
+  // Sort globally by easeScore descending first, then align lesson numbering with Learning Path unit order
   lessons.sort((a, b) => b.easeScore - a.easeScore || a.id - b.id);
 
-  // Assign clean curriculum numbers 1..N (excluding duplicates from numbering)
+  const pathUnits = buildUnits(lessons, 8);
+  const pathOrderIds = new Map();
   let seq = 1;
+  for (const unit of pathUnits) {
+    for (const l of unit.lessons) {
+      pathOrderIds.set(l.id, seq++);
+    }
+  }
+
   for (const l of lessons) {
-    if (!l.duplicateOf) {
-      l.lessonNumber = seq;
-      l.label = `Lesson ${seq}`;
-      seq++;
+    if (!l.duplicateOf && pathOrderIds.has(l.id)) {
+      l.lessonNumber = pathOrderIds.get(l.id);
+      l.label = `Lesson ${l.lessonNumber}`;
+    } else if (!l.duplicateOf) {
+      l.lessonNumber = seq++;
+      l.label = `Lesson ${l.lessonNumber}`;
     } else {
       l.lessonNumber = null;
       l.label = `Duplicate Story`;
@@ -356,6 +434,14 @@ function main() {
       }
     }
   }
+
+  // Keep lessons.json ordered in clean curriculum path order (duplicates at the end)
+  lessons.sort((a, b) => {
+    if (a.lessonNumber && b.lessonNumber) return a.lessonNumber - b.lessonNumber;
+    if (a.lessonNumber) return -1;
+    if (b.lessonNumber) return 1;
+    return a.id - b.id;
+  });
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify({ generatedAt: new Date().toISOString(), lessons }, null, 2));

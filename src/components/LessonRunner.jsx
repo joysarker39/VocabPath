@@ -1,25 +1,49 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   X, Heart, Flame, Volume2, CheckCircle2, XCircle, Trophy,
-  RotateCcw, ArrowRight, Lightbulb, Sparkles, BookOpen, Check,
+  RotateCcw, ArrowRight, Lightbulb, Sparkles, BookOpen, Check, Turtle, Repeat, Headphones,
 } from 'lucide-react';
 import { speakWord, stopSpeaking } from '../utils/speech';
 import { playCorrectSound, playWrongSound, playCompleteSound } from '../utils/sound';
 import { shuffle, buildDrillQueue } from '../utils/drillBuilder';
+import { pickDistinctMeaningBatch } from '../utils/practicePool';
+import { getWordKey, normalizeSpellAnswer } from '../utils/wordKey';
 import InteractiveStoryBody from './InteractiveStoryBody';
 
+const CONFETTI_PIECES = [
+  { left: '12%', bg: 'bg-emerald-400', delay: '0ms' },
+  { left: '24%', bg: 'bg-amber-400', delay: '90ms' },
+  { left: '38%', bg: 'bg-sky-400', delay: '40ms' },
+  { left: '50%', bg: 'bg-rose-400', delay: '130ms' },
+  { left: '64%', bg: 'bg-violet-400', delay: '70ms' },
+  { left: '78%', bg: 'bg-amber-300', delay: '160ms' },
+  { left: '88%', bg: 'bg-emerald-500', delay: '110ms' },
+];
+
+function buildSpellPlaceholder(word) {
+  const clean = String(word || '').trim();
+  const parts = clean.split(/[\s-]+/).filter(Boolean);
+  if (parts.length > 1) {
+    return `${parts.length} words · starts with "${clean[0]}"`;
+  }
+  return `Starts with "${clean[0]}" (${clean.length} letters)`;
+}
+
 export default function LessonRunner({
-  session, // { sessionKey, kind: 'unified'|'legendary'|'boss'|'jump'|'refill', lesson?, unit?, title, xpReward }
+  session, // { sessionKey, kind: 'unified'|'legendary'|'boss'|'jump'|'refill'|'practice', lesson?, unit?, title, xpReward }
   allWords,
   storyMap,
   wordEchoMap,
+  wordSentencesMap,
   masteryData,
   difficultIds,
+  wordNotes = {},
+  onSaveNote,
   onToggleDifficult,
   onSetMastery,
   hearts,
+  relaxedMode = false,
   onLoseHeart,
-  onRefillHeart,
   onSwitchToRefill,
   ttsLang,
   soundEnabled,
@@ -37,18 +61,17 @@ export default function LessonRunner({
   const { kind, lesson, unit, xpReward } = session;
   const isUnified = kind === 'unified';
 
-  // Freeze target words, match pairs, and drill queue ONCE per mounted session
+  // Freeze target words & distinct-meaning match pairs ONCE per mounted session
   const [targetWords] = useState(() => {
     if (session.words?.length) return session.words;
     if (lesson) return lesson.stories.flatMap((s) => s.vocab);
     if (unit) return shuffle(unit.lessons.flatMap((l) => l.stories.flatMap((s) => s.vocab))).slice(0, 8);
-    const studied = allWords.filter((w) => masteryData[w.id] && masteryData[w.id] !== 'new');
-    return shuffle(studied.length >= 6 ? studied : allWords).slice(0, 12);
+    return shuffle(allWords).slice(0, 12);
   });
 
+  // Deduplicate Match batch by BOTH word AND meaningBn so two right-hand cards never show identical Bangla text!
   const [matchState] = useState(() => {
-    const validForMatch = targetWords.filter((w) => w.meaningBn && w.meaningBn.trim());
-    const batch = shuffle(validForMatch).slice(0, 5);
+    const batch = pickDistinctMeaningBatch(targetWords, 5);
     return {
       batch,
       left: shuffle(batch),
@@ -56,12 +79,18 @@ export default function LessonRunner({
     };
   });
 
-  const [initialDrills] = useState(() =>
-    buildDrillQueue(targetWords, allWords, storyMap, kind, {
+  // Prioritize words NOT covered in Match so 100% of typical lessons are actively quizzed
+  const [initialDrills] = useState(() => {
+    const matchedSet = new Set(matchState.batch.map((w) => w.id));
+    const priorityIds = isUnified
+      ? targetWords.filter((w) => !matchedSet.has(w.id)).map((w) => w.id)
+      : [];
+    return buildDrillQueue(targetWords, allWords, storyMap, kind, {
       count: session.words?.length,
       types: session.drillTypes,
-    })
-  );
+      priorityIds,
+    });
+  });
 
   // Unified Flow Phases: 'prep' -> 'story' -> 'match' -> 'drills' -> 'done'
   const [phase, setPhase] = useState(isUnified ? 'prep' : 'drills');
@@ -85,35 +114,53 @@ export default function LessonRunner({
   const [hintLen, setHintLen] = useState(0);
   const [feedback, setFeedback] = useState(null); // { ok, answer, fatal }
   const [passedResult, setPassedResult] = useState(null);
-  const autoAdvanceTimer = useRef(null);
-  const sessionRatingsRef = useRef({});
 
-  const rateInSession = (id, rating) => {
-    const prev = sessionRatingsRef.current[id];
+  const autoAdvanceTimer = useRef(null);
+  const matchPhaseTimer = useRef(null);
+  const wrongPairTimer = useRef(null);
+  const sessionRatingsRef = useRef({});
+  const spellInputRef = useRef(null);
+  const keyHandlerRef = useRef(null);
+
+  const rateInSession = (wordObj, rating) => {
+    const key = getWordKey(wordObj);
+    if (!key) return;
+    const prev = sessionRatingsRef.current[key];
     if (prev === 'again') return;
     if (prev && rating !== 'again') return;
-    sessionRatingsRef.current[id] = rating;
-    onRateWord(id, rating);
+    sessionRatingsRef.current[key] = rating;
+    onRateWord(wordObj, rating);
   };
 
   const isChallengeMode = kind === 'legendary' || kind === 'boss' || kind === 'jump';
+  const showHearts =
+    kind !== 'refill' && kind !== 'practice' && (isChallengeMode || !relaxedMode);
   const activeHearts = isChallengeMode ? localBossHearts : hearts;
   const currentDrill = queue[0];
 
   useEffect(() => {
-    return () => clearTimeout(autoAdvanceTimer.current);
+    return () => {
+      clearTimeout(autoAdvanceTimer.current);
+      clearTimeout(matchPhaseTimer.current);
+      clearTimeout(wrongPairTimer.current);
+      stopSpeaking();
+    };
   }, []);
 
-  // Auto-speak current word in Prep or Spell drill
+  // Auto-speak current word in Prep, Spell, or Listen drill & auto-focus Spell input
   useEffect(() => {
     if (phase === 'prep' && targetWords[prepIdx]) {
       speakWord(targetWords[prepIdx].word, ttsLang, 0.9);
-    } else if (phase === 'drills' && currentDrill?.type === 'spell') {
-      speakWord(currentDrill.wordObj.word, ttsLang, 0.86);
+    } else if (phase === 'drills' && currentDrill) {
+      if (currentDrill.type === 'spell' || currentDrill.type === 'listen') {
+        speakWord(currentDrill.wordObj.word, ttsLang, 0.86);
+      }
+      if (currentDrill.type === 'spell') {
+        setTimeout(() => spellInputRef.current?.focus(), 40);
+      }
     }
-  }, [phase, prepIdx, currentDrill?.key, ttsLang, targetWords]);
+  }, [phase, prepIdx, currentDrill?.key, currentDrill?.type, currentDrill?.wordObj?.word, ttsLang, targetWords]);
 
-  // Clear accurate step tracking + (X/X) label for every phase
   const progressMeta = useMemo(() => {
     if (phase === 'done') {
       return { pct: 100, label: `${initialDrills.length}/${initialDrills.length}` };
@@ -127,8 +174,6 @@ export default function LessonRunner({
       };
     }
 
-    // Unified lesson weights: Prep (20%), Story (15%), Match (20%), Drills (45%)
-    // Count only TRUE completions (`correctCount` only advances when answered right!)
     if (phase === 'prep') {
       const done = prepIdx + 1;
       const total = Math.max(1, targetWords.length);
@@ -138,10 +183,7 @@ export default function LessonRunner({
       };
     }
     if (phase === 'story') {
-      return {
-        pct: 35,
-        label: 'Story',
-      };
+      return { pct: 35, label: 'Story' };
     }
     if (phase === 'match') {
       const done = matchedIds.length;
@@ -169,20 +211,25 @@ export default function LessonRunner({
 
   const handleMatchRight = (item) => {
     if (!pickedLeft || matchedIds.includes(item.id) || wrongPair) return;
-    if (pickedLeft.id === item.id) {
+    const isSameMeaning =
+      String(pickedLeft.meaningBn || '').trim().toLowerCase() ===
+      String(item.meaningBn || '').trim().toLowerCase();
+    if (pickedLeft.id === item.id || isSameMeaning) {
       playCorrectSound(soundEnabled);
-      speakWord(item.word, ttsLang);
-      rateInSession(item.id, 'good');
-      const next = [...matchedIds, item.id];
+      speakWord(pickedLeft.word, ttsLang);
+      rateInSession(pickedLeft, 'good');
+      const next = Array.from(new Set([...matchedIds, pickedLeft.id, item.id]));
       setMatchedIds(next);
       setPickedLeft(null);
-      if (next.length === matchState.batch.length) {
-        setTimeout(() => setPhase('drills'), 450);
+      if (next.length >= matchState.batch.length) {
+        clearTimeout(matchPhaseTimer.current);
+        matchPhaseTimer.current = setTimeout(() => setPhase('drills'), 450);
       }
     } else {
       playWrongSound(soundEnabled);
       setWrongPair([pickedLeft.id, item.id]);
-      setTimeout(() => {
+      clearTimeout(wrongPairTimer.current);
+      wrongPairTimer.current = setTimeout(() => {
         setWrongPair(null);
         setPickedLeft(null);
       }, 380);
@@ -211,7 +258,6 @@ export default function LessonRunner({
 
     if (nextQueue.length === 0) {
       playCompleteSound(soundEnabled);
-      if (kind === 'refill') onRefillHeart();
       setPassedResult(true);
       setPhase('done');
     } else {
@@ -223,11 +269,15 @@ export default function LessonRunner({
     if (!currentDrill || feedback) return;
     clearTimeout(autoAdvanceTimer.current);
 
-    const expected =
-      currentDrill.type === 'meaning'
-        ? currentDrill.wordObj.meaningBn || '—'
-        : currentDrill.wordObj.word;
-    const isOk = given.trim().toLowerCase() === expected.trim().toLowerCase();
+    const isMeaningTarget = currentDrill.type === 'meaning' || currentDrill.type === 'listen';
+    const expected = isMeaningTarget
+      ? currentDrill.wordObj.meaningBn || '—'
+      : currentDrill.wordObj.word;
+
+    const isOk =
+      currentDrill.type === 'spell'
+        ? normalizeSpellAnswer(given) === normalizeSpellAnswer(expected)
+        : given.trim().toLowerCase() === expected.trim().toLowerCase();
 
     setSelectedOpt(given);
     setAttemptCount((a) => a + 1);
@@ -238,26 +288,27 @@ export default function LessonRunner({
       const nextCombo = combo + 1;
       setCombo(nextCombo);
       setBestCombo((b) => Math.max(b, nextCombo));
-      rateInSession(currentDrill.wordObj.id, 'good');
-      // Speak the English word when option is chosen
+      // If learner needed 2+ hints on spelling, rate 'hard' so SRS reinforces it sooner
+      const rating = currentDrill.type === 'spell' && hintLen >= 2 ? 'hard' : 'good';
+      rateInSession(currentDrill.wordObj, rating);
       speakWord(currentDrill.wordObj.word, ttsLang);
       setFeedback({ ok: true, answer: expected, fatal: false });
 
-      // Smooth auto-advance after speaking & brief green flash
+      // Give speech & learner enough time (1150ms) so TTS isn't clipped before the next drill
       const snapshotDrill = currentDrill;
       autoAdvanceTimer.current = setTimeout(() => {
         moveQueueForward(true, false, snapshotDrill);
-      }, 750);
+      }, 1150);
     } else {
       playWrongSound(soundEnabled);
       setCombo(0);
-      rateInSession(currentDrill.wordObj.id, 'again');
+      rateInSession(currentDrill.wordObj, 'again');
 
       if (isChallengeMode) {
         const nextH = localBossHearts - 1;
         setLocalBossHearts(nextH);
         setFeedback({ ok: false, answer: expected, fatal: nextH <= 0 });
-      } else if (kind === 'unified') {
+      } else if (kind === 'unified' && !relaxedMode) {
         const nextH = Math.max(0, hearts - 1);
         onLoseHeart();
         setFeedback({ ok: false, answer: expected, fatal: nextH <= 0 });
@@ -273,46 +324,69 @@ export default function LessonRunner({
     moveQueueForward(feedback.ok, feedback.fatal, currentDrill);
   };
 
-  // Keyboard support in drills: 1-4 immediately choose & check option, Enter submits spell or continues wrong banner, S speaks
-  useEffect(() => {
+  // Always keep latest keyboard handler in ref to eliminate stale closures
+  keyHandlerRef.current = (e) => {
     if (phase !== 'drills' || !currentDrill) return;
-    const onKey = (e) => {
-      const inInput = e.target.tagName === 'INPUT';
-      if (e.key === 'Enter') {
-        if (feedback && !feedback.ok) {
-          e.preventDefault();
-          advanceManual();
-        } else if (!feedback && currentDrill.type === 'spell' && typedInput.trim()) {
-          e.preventDefault();
-          submitDrill(typedInput);
-        }
-        return;
-      }
-      if (!inInput && e.key.toLowerCase() === 's') {
+    const inInput = e.target.tagName === 'INPUT';
+    if (e.key === 'Enter') {
+      if (feedback) {
         e.preventDefault();
-        speakWord(currentDrill.wordObj.word, ttsLang, 0.88);
-        return;
+        advanceManual();
+      } else if (currentDrill.type === 'spell' && typedInput.trim()) {
+        e.preventDefault();
+        submitDrill(typedInput);
       }
-      if (
-        !inInput &&
-        !feedback &&
-        (currentDrill.type === 'cloze' ||
-          currentDrill.type === 'meaning' ||
-          currentDrill.type === 'reverse')
-      ) {
-        const opts =
-          currentDrill.type === 'meaning'
-            ? currentDrill.meaningOptions
-            : currentDrill.wordOptions;
-        const idx = Number(e.key) - 1;
-        if (idx >= 0 && idx < opts.length) {
-          submitDrill(opts[idx]);
-        }
+      return;
+    }
+    if (!inInput && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      speakWord(currentDrill.wordObj.word, ttsLang, 0.88);
+      return;
+    }
+    if (
+      !inInput &&
+      !feedback &&
+      (currentDrill.type === 'cloze' ||
+        currentDrill.type === 'meaning' ||
+        currentDrill.type === 'listen' ||
+        currentDrill.type === 'reverse')
+    ) {
+      const opts =
+        currentDrill.type === 'meaning' || currentDrill.type === 'listen'
+          ? currentDrill.meaningOptions
+          : currentDrill.wordOptions;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < opts.length) {
+        submitDrill(opts[idx]);
       }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [phase, currentDrill, feedback, typedInput, ttsLang]);
+    }
+  };
+
+  useEffect(() => {
+    const listener = (e) => keyHandlerRef.current?.(e);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
+
+  const handleSpellHint = () => {
+    if (!currentDrill || feedback) return;
+    const target = currentDrill.wordObj.word;
+    const cur = typedInput;
+    // Preserve any correct prefix the learner already typed instead of wiping their answer!
+    let matchedPrefix = 0;
+    while (
+      matchedPrefix < cur.length &&
+      matchedPrefix < target.length &&
+      normalizeSpellAnswer(cur[matchedPrefix]) === normalizeSpellAnswer(target[matchedPrefix])
+    ) {
+      matchedPrefix++;
+    }
+    const maxAllowedHint = Math.max(1, target.length - 1);
+    const nextLen = Math.min(maxAllowedHint, Math.max(matchedPrefix, hintLen) + 1);
+    setHintLen(nextLen);
+    setTypedInput(target.slice(0, nextLen));
+    spellInputRef.current?.focus();
+  };
 
   if (phase === 'done') {
     const passed = Boolean(passedResult);
@@ -321,7 +395,19 @@ export default function LessonRunner({
 
     return (
       <div className="safe-top safe-bottom fixed inset-0 z-50 flex flex-col justify-between bg-slate-50 px-5 py-8 dark:bg-slate-950">
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center text-center">
+        {passed && (
+          <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-12 mx-auto h-36 max-w-md overflow-hidden">
+            {CONFETTI_PIECES.map((c, idx) => (
+              <span
+                key={idx}
+                style={{ left: c.left, animationDelay: c.delay }}
+                className={`vp-confetti absolute top-0 h-3 w-2 rounded-xs ${c.bg}`}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="vp-pop mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center text-center">
           {passed ? (
             <div className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-100 text-amber-500 shadow-inner dark:bg-amber-950/60">
               <Trophy className="h-12 w-12" />
@@ -350,7 +436,7 @@ export default function LessonRunner({
                   : 'Great focus!'
               : isChallengeMode
                 ? 'That 3-Heart challenge is tough — review the story and try again!'
-                : 'Practice saved words for free to restore a heart and keep going!'}
+                : 'Practice saved words for free to restore a heart (or switch on Relaxed Mode in Profile).'}
           </p>
 
           <div className="mt-6 grid w-full grid-cols-3 gap-3">
@@ -398,14 +484,24 @@ export default function LessonRunner({
     );
   }
 
+  const prepWord = phase === 'prep' ? targetWords[prepIdx] : null;
+  const prepEchoes =
+    prepWord && wordEchoMap
+      ? (wordEchoMap.get(getWordKey(prepWord)) || []).filter((e) => e.lessonId !== lesson?.id)
+      : [];
+  const prepNote = prepWord ? wordNotes[getWordKey(prepWord)] : '';
+
   return (
     <div className="safe-top safe-bottom fixed inset-0 z-50 flex h-[100dvh] flex-col bg-white dark:bg-slate-950">
-      {/* Top Duolingo Progress Bar with Clear (X/X) Counter */}
+      {/* Top Progress Bar */}
       <div className="mx-auto flex w-full max-w-lg items-center gap-2.5 px-4 py-3">
         <button
           type="button"
+          aria-label="Exit session"
           onClick={() => {
             clearTimeout(autoAdvanceTimer.current);
+            clearTimeout(matchPhaseTimer.current);
+            clearTimeout(wrongPairTimer.current);
             stopSpeaking();
             onClose();
           }}
@@ -432,7 +528,7 @@ export default function LessonRunner({
           </span>
         )}
 
-        {kind !== 'refill' && kind !== 'practice' && (
+        {showHearts && (
           <div className="flex shrink-0 items-center gap-1 text-sm font-black text-rose-500">
             <Heart className="h-5 w-5 fill-current" />
             <span>{activeHearts}</span>
@@ -442,7 +538,7 @@ export default function LessonRunner({
 
       {/* Main Scrollable Stage Content */}
       <div className="mx-auto w-full max-w-lg flex-1 overflow-y-auto px-4 pb-6">
-        {phase === 'prep' && targetWords[prepIdx] && (
+        {phase === 'prep' && prepWord && (
           <div className="flex h-full flex-col justify-between py-2">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -455,26 +551,49 @@ export default function LessonRunner({
             </div>
 
             <div className="my-4 rounded-3xl border-2 border-slate-200 bg-slate-50 p-7 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
-              <button
-                type="button"
-                onClick={() => speakWord(targetWords[prepIdx].word, ttsLang, 0.88)}
-                className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
-              >
-                <Volume2 className="h-7 w-7" />
-              </button>
+              {prepEchoes.length > 0 && (
+                <div className="mb-3 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-extrabold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <Repeat className="h-3 w-3" />
+                  <span>Also seen in {prepEchoes[0].lessonLabel}</span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  aria-label="Pronounce word"
+                  onClick={() => speakWord(prepWord.word, ttsLang, 0.9)}
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
+                >
+                  <Volume2 className="h-7 w-7" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Pronounce slowly"
+                  title="Slow pronunciation (0.65x)"
+                  onClick={() => speakWord(prepWord.word, ttsLang, 0.65)}
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-white text-sky-600 active:scale-95 dark:border-sky-800 dark:bg-slate-800 dark:text-sky-300"
+                >
+                  <Turtle className="h-5 w-5" />
+                </button>
+              </div>
 
               <h2 className="mt-5 text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                {targetWords[prepIdx].word}
+                {prepWord.word}
               </h2>
-              {targetWords[prepIdx].pronunciationBn &&
-                targetWords[prepIdx].pronunciationBn !== '—' && (
-                  <div className="mt-1.5 text-sm font-bold text-slate-500 dark:text-slate-400">
-                    ({targetWords[prepIdx].pronunciationBn})
-                  </div>
-                )}
+              {prepWord.pronunciationBn && prepWord.pronunciationBn !== '—' && (
+                <div className="mt-1.5 text-sm font-bold text-slate-500 dark:text-slate-400">
+                  ({prepWord.pronunciationBn})
+                </div>
+              )}
               <div className="mt-5 rounded-2xl bg-white p-4 text-xl font-extrabold text-emerald-700 shadow-2xs dark:bg-slate-800 dark:text-emerald-300">
-                {targetWords[prepIdx].meaningBn || '—'}
+                {prepWord.meaningBn || '—'}
               </div>
+              {prepNote && (
+                <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                  💡 {prepNote}
+                </div>
+              )}
             </div>
 
             <div className="text-center">
@@ -497,7 +616,7 @@ export default function LessonRunner({
                 <span>গল্প পাঠ</span>
               </div>
               <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                শব্দে ট্যাপ করলে অর্থ ও উচ্চারণ দেখতে পাবেন।
+                শব্দে ট্যাপ করলে অর্থ, উচ্চারণ ও নোট দেখতে পাবেন।
               </p>
             </div>
 
@@ -508,9 +627,12 @@ export default function LessonRunner({
               onSelectVocab={setSelectedVocab}
               masteryData={masteryData}
               difficultIds={difficultIds}
+              wordNotes={wordNotes}
+              onSaveNote={onSaveNote}
               onToggleDifficult={onToggleDifficult}
-              onQuickMastered={(id) => onSetMastery?.(id, 'mastered')}
+              onQuickMastered={(w) => onSetMastery?.(w, 'mastered')}
               wordEchoMap={wordEchoMap}
+              wordSentencesMap={wordSentencesMap}
               ttsLang={ttsLang}
               readingMode="read"
               fontSize={fontSize}
@@ -641,31 +763,64 @@ export default function LessonRunner({
               </>
             )}
 
-            {currentDrill.type === 'meaning' && (
+            {(currentDrill.type === 'meaning' || currentDrill.type === 'listen') && (
               <>
                 <h2 className="text-lg font-black text-slate-900 dark:text-white">
-                  Select the correct meaning
+                  {currentDrill.type === 'listen'
+                    ? 'Listen & select the meaning'
+                    : 'Select the correct meaning'}
                 </h2>
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-                  <button
-                    type="button"
-                    onClick={() => speakWord(currentDrill.wordObj.word, ttsLang)}
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
-                  >
-                    <Volume2 className="h-6 w-6" />
-                  </button>
-                  <div>
-                    <div className="text-xl font-black text-slate-900 dark:text-white">
-                      {currentDrill.wordObj.word}
+
+                {currentDrill.type === 'listen' ? (
+                  <div className="flex flex-col items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 p-5 dark:border-sky-900/60 dark:bg-sky-950/30">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        aria-label="Play word audio"
+                        onClick={() => speakWord(currentDrill.wordObj.word, ttsLang, 0.88)}
+                        className="flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
+                      >
+                        <Headphones className="h-7 w-7" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Play slowly"
+                        onClick={() => speakWord(currentDrill.wordObj.word, ttsLang, 0.65)}
+                        className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-white text-sky-600 dark:border-sky-800 dark:bg-slate-900 dark:text-sky-300"
+                      >
+                        <Turtle className="h-5 w-5" />
+                      </button>
                     </div>
-                    {currentDrill.wordObj.pronunciationBn &&
-                      currentDrill.wordObj.pronunciationBn !== '—' && (
-                        <div className="text-xs font-semibold text-slate-500">
-                          ({currentDrill.wordObj.pronunciationBn})
-                        </div>
-                      )}
+                    <div className="text-xs font-bold text-sky-700 dark:text-sky-300">
+                      {feedback
+                        ? currentDrill.wordObj.word
+                        : 'Tap to replay audio (or press S)'}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <button
+                      type="button"
+                      aria-label="Pronounce word"
+                      onClick={() => speakWord(currentDrill.wordObj.word, ttsLang)}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
+                    >
+                      <Volume2 className="h-6 w-6" />
+                    </button>
+                    <div>
+                      <div className="text-xl font-black text-slate-900 dark:text-white">
+                        {currentDrill.wordObj.word}
+                      </div>
+                      {currentDrill.wordObj.pronunciationBn &&
+                        currentDrill.wordObj.pronunciationBn !== '—' && (
+                          <div className="text-xs font-semibold text-slate-500">
+                            ({currentDrill.wordObj.pronunciationBn})
+                          </div>
+                        )}
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid gap-2.5">
                   {currentDrill.meaningOptions.map((opt) => {
                     const isAnswer =
@@ -753,27 +908,33 @@ export default function LessonRunner({
                   </h2>
                   <button
                     type="button"
-                    disabled={Boolean(feedback)}
-                    onClick={() => {
-                      const w = currentDrill.wordObj.word;
-                      const next = Math.min(w.length, hintLen + 1);
-                      setHintLen(next);
-                      setTypedInput(w.slice(0, next));
-                    }}
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-600"
+                    disabled={Boolean(feedback) || hintLen >= Math.max(1, currentDrill.wordObj.word.length - 1)}
+                    onClick={handleSpellHint}
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-600 disabled:opacity-40"
                   >
                     <Lightbulb className="h-4 w-4" /> Hint
                   </button>
                 </div>
 
                 <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
-                  <button
-                    type="button"
-                    onClick={() => speakWord(currentDrill.wordObj.word, ttsLang, 0.85)}
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
-                  >
-                    <Volume2 className="h-7 w-7" />
-                  </button>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      aria-label="Play pronunciation"
+                      onClick={() => speakWord(currentDrill.wordObj.word, ttsLang, 0.85)}
+                      className="flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white active:translate-y-[2px]"
+                    >
+                      <Volume2 className="h-7 w-7" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Play slowly"
+                      onClick={() => speakWord(currentDrill.wordObj.word, ttsLang, 0.62)}
+                      className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-white text-sky-600 dark:border-sky-800 dark:bg-slate-800 dark:text-sky-300"
+                    >
+                      <Turtle className="h-5 w-5" />
+                    </button>
+                  </div>
                   {currentDrill.wordObj.meaningBn && (
                     <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
                       {currentDrill.wordObj.meaningBn}
@@ -785,11 +946,17 @@ export default function LessonRunner({
                 </div>
 
                 <input
+                  ref={spellInputRef}
                   type="text"
                   value={typedInput}
                   disabled={Boolean(feedback)}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="done"
                   onChange={(e) => setTypedInput(e.target.value)}
-                  placeholder={`Starts with "${currentDrill.wordObj.word[0]}" (${currentDrill.wordObj.word.length} letters)`}
+                  placeholder={buildSpellPlaceholder(currentDrill.wordObj.word)}
                   className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 py-3.5 text-center text-base font-black outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
               </>
@@ -856,7 +1023,10 @@ export default function LessonRunner({
             )}
 
             {phase === 'drills' && feedback && (
-              <div className="space-y-3">
+              <div
+                onClick={() => feedback.ok && advanceManual()}
+                className={`space-y-3 ${feedback.ok ? 'cursor-pointer' : ''}`}
+              >
                 <div className="flex items-center gap-2.5">
                   {feedback.ok ? (
                     <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" />
@@ -871,7 +1041,7 @@ export default function LessonRunner({
                           : 'text-rose-800 dark:text-rose-200'
                       }`}
                     >
-                      {feedback.ok ? 'চমৎকার! Moving on…' : `সঠিক উত্তর: ${feedback.answer}`}
+                      {feedback.ok ? 'চমৎকার! Tap or press Enter…' : `সঠিক উত্তর: ${feedback.answer}`}
                     </div>
                     <div className="truncate text-xs opacity-80">
                       {currentDrill?.wordObj.word} — {currentDrill?.wordObj.meaningBn}

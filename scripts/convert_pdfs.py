@@ -35,9 +35,7 @@ from PIL import Image, ImageDraw, ImageOps  # noqa: E402
 import pytesseract  # noqa: E402
 from pytesseract import Output  # noqa: E402
 
-DEFAULT_PDF_ROOT = Path(
-    "/home/primex/Downloads/Vocabulary Trainer _ PDF-20261204T160908Z-1-001/Vocabulary Trainer _ PDF"
-)
+DEFAULT_PDF_ROOT = Path(os.environ.get("VOCAB_PDF_ROOT", str(PROJECT_ROOT / "pdfs")))
 DEFAULT_MD_DIR = PROJECT_ROOT / "docs" / "lessons-md"
 DEFAULT_REPORT_PATH = PROJECT_ROOT / "docs" / "conversion-report.json"
 
@@ -644,80 +642,6 @@ def ocr_story_fused(
         joined_lines.append(line_str)
 
     return " ".join(joined_lines).strip()
-
-
-def ocr_glossary_entry(
-    page: pymupdf.Page,
-    entry_rect: pymupdf.Rect,
-    word_rect: pymupdf.Rect,
-    word_text: str,
-    footer_rects: list[pymupdf.Rect],
-    border_lines: list[pymupdf.Rect],
-) -> VocabEntry:
-    """
-    Keep the English headword unmasked in the high-contrast padded grayscale crop so
-    Tesseract keeps line continuity, then filter out tokens overlapping `word_rect`.
-    """
-    pad = 24
-    img, scale = render_clean_crop(
-        page, entry_rect, dpi=350, mask_rects=footer_rects, border_lines=border_lines, pad=pad
-    )
-
-    wx0 = (word_rect.x0 - entry_rect.x0) * scale + pad
-    wy0 = (word_rect.y0 - entry_rect.y0) * scale + pad
-    wx1 = (word_rect.x1 - entry_rect.x0) * scale + pad
-    wy1 = (word_rect.y1 - entry_rect.y0) * scale + pad
-
-    data = pytesseract.image_to_data(
-        img, lang="ben", config="--psm 6 --oem 1", output_type=Output.DICT
-    )
-
-    kept_tokens: list[tuple[float, float, float, str]] = []
-    for i, raw_txt in enumerate(data["text"]):
-        t = raw_txt.strip()
-        if not t:
-            continue
-        x, y, w, h = data["left"][i], data["top"][i], data["width"][i], data["height"][i]
-        cx, cy = x + w / 2.0, y + h / 2.0
-        # Drop tokens belonging to the English headword itself
-        if (wx0 - 8 <= cx <= wx1 + 8) and (wy0 - 6 <= cy <= wy1 + 6):
-            continue
-        kept_tokens.append((y, y + h, x, t))
-
-    kept_tokens.sort(key=lambda it: ((it[0] + it[1]) / 2.0, it[2]))
-    g_lines: list[dict] = []
-    for it in kept_tokens:
-        cy = (it[0] + it[1]) / 2.0
-        if not g_lines or abs(cy - g_lines[-1]["cy"]) > 24:
-            g_lines.append({"cy": cy, "items": [it]})
-        else:
-            g_lines[-1]["items"].append(it)
-    ordered_words = []
-    for gl in g_lines:
-        gl["items"].sort(key=lambda it: it[2])
-        ordered_words.extend(it[3] for it in gl["items"])
-    joined = " ".join(ordered_words).strip()
-    joined = re.sub(r"^[\s\-–—=:|]+", "", joined).strip()
-
-    pron = "—"
-    meaning = joined
-
-    m = re.match(r"^\(([^)]+)\)\s*[-–—=:]?\s*(.*)$", joined)
-    if m:
-        pron = m.group(1).strip() or "—"
-        meaning = m.group(2).strip()
-    else:
-        # Handle slight OCR drop of opening/closing paren when first token looks like pronunciation before '-'
-        m2 = re.match(r"^\(?([^()\-–—=]{2,35})\)?\s*[-–—=:]+\s*(.+)$", joined)
-        if m2 and ("(" in joined[:3] or ")" in m2.group(1)):
-            pron = m2.group(1).replace(")", "").replace("(", "").strip() or "—"
-            meaning = m2.group(2).strip()
-        else:
-            meaning = re.sub(r"^[-–—=:]+\s*", "", joined).strip()
-
-    pron = re.sub(r"[|]+", "", pron).strip() or "—"
-    meaning = re.sub(r"[|]+", "", meaning).strip()
-    return VocabEntry(word=word_text, pronunciation=pron, meaning=meaning)
 
 
 def extract_vocab_from_box(

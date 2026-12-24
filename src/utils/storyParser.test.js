@@ -5,6 +5,8 @@ import {
   parseStorySegments,
   extractContextSentence,
   maskWordInSentence,
+  findMatchingVocab,
+  splitSentenceHighlightParts,
 } from './storyParser.js';
 
 describe('storyParser extended', () => {
@@ -52,5 +54,28 @@ describe('storyParser extended', () => {
   it('masks repeated occurrences of the target word', () => {
     const masked = maskWordInSentence('একটি **gourd** কিনলাম, **gourd** খুব সস্তা।', 'gourd');
     expect(masked).toBe('একটি ______ কিনলাম, ______ খুব সস্তা।');
+  });
+
+  it('prevents broad prefix false positives while matching inflected multi-word phrases', () => {
+    const vocab = [
+      { id: '1', word: 'Care' },
+      { id: '2', word: 'Pass Away' },
+      { id: '3', word: 'Stem from' },
+      { id: '4', word: 'Even-handed' },
+    ];
+    expect(findMatchingVocab('Carpet', vocab)).toBeNull();
+    expect(findMatchingVocab('Passed Away', vocab)?.word).toBe('Pass Away');
+    expect(findMatchingVocab('Stemmed From', vocab)?.word).toBe('Stem from');
+    expect(findMatchingVocab('Evenhanded', vocab)?.word).toBe('Even-handed');
+  });
+
+  it('highlights only the active target word in a multi-word story sentence', () => {
+    const parts = splitSentenceHighlightParts(
+      'বিমানটি **Glide** করছিলো এবং **Plummet** হয়ে পড়ে।',
+      'Plummet'
+    );
+    const highlighted = parts.filter((p) => p.highlight).map((p) => p.text);
+    expect(highlighted).toEqual(['Plummet']);
+    expect(parts.map((p) => p.text).join('')).not.toContain('**');
   });
 });

@@ -78,4 +78,23 @@ describe('drillBuilder', () => {
     expect(q[0].type).toBe('reverse');
     expect(q[0].masked).toBe('');
   });
+
+  it('supports listen drill type and quizzes full 12-word unified lessons', () => {
+    const targetWords = Array.from({ length: 12 }, (_, i) => ({
+      id: `w${i}`,
+      lessonId: 1,
+      storyIndex: 1,
+      word: `Vocab${i}`,
+      meaningBn: `বাংলা অর্থ ${i}`,
+    }));
+    const storyMap = new Map([['1-1', targetWords.map((w) => `**${w.word}**`).join(' ')]]);
+    const listenQ = buildDrillQueue(targetWords.slice(0, 2), targetWords, storyMap, 'practice', {
+      count: 2,
+      types: ['listen'],
+    });
+    expect(listenQ.every((d) => d.type === 'listen' && d.meaningOptions.length === 4)).toBe(true);
+
+    const unifiedQ = buildDrillQueue(targetWords, targetWords, storyMap, 'unified');
+    expect(unifiedQ).toHaveLength(12);
+  });
 });

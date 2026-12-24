@@ -13,9 +13,7 @@ function getCtx() {
   return audioCtx;
 }
 
-function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.08) {
-  const ctx = getCtx();
-  if (!ctx) return;
+function scheduleTone(ctx, freq, startOffset, duration, type, gainVal) {
   try {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -30,6 +28,16 @@ function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.08) {
     osc.stop(ctx.currentTime + startOffset + duration + 0.02);
   } catch {
     // ignore audio restrictions
+  }
+}
+
+function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.08) {
+  const ctx = getCtx();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(() => scheduleTone(ctx, freq, startOffset, duration, type, gainVal)).catch(() => {});
+  } else {
+    scheduleTone(ctx, freq, startOffset, duration, type, gainVal);
   }
 }
 

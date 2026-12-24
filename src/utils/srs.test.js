@@ -5,7 +5,7 @@ import {
   extractContextSentence,
   maskWordInSentence,
 } from './storyParser.js';
-import { applySrsRating, isWordDue } from './srs.js';
+import { applySrsRating, isWordDue, getWordMemoryStrength } from './srs.js';
 
 describe('storyParser', () => {
   const vocab = [
@@ -52,5 +52,19 @@ describe('srs', () => {
     expect(r.level).toBe('learning');
     expect(r.review.interval).toBe(1);
     expect(isWordDue({ next: '2026-12-04' }, '2026-12-04')).toBe(true);
+  });
+
+  it('promotes missed new words to learning so they stay visible in Word Vault', () => {
+    const base = new Date('2026-12-04T10:00:00');
+    const r = applySrsRating('new', null, 'again', base);
+    expect(r.level).toBe('learning');
+    expect(r.review.interval).toBe(1);
+  });
+
+  it('computes memory strength status for overdue, due, fading, and strong reviews', () => {
+    expect(getWordMemoryStrength({ next: '2026-12-02', interval: 6 }, '2026-12-05').status).toBe('overdue');
+    expect(getWordMemoryStrength({ next: '2026-12-05', interval: 6 }, '2026-12-05').status).toBe('due');
+    expect(getWordMemoryStrength({ next: '2026-12-06', interval: 6 }, '2026-12-05').status).toBe('fading');
+    expect(getWordMemoryStrength({ next: '2026-12-18', interval: 14 }, '2026-12-05').status).toBe('strong');
   });
 });

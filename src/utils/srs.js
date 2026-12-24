@@ -1,5 +1,6 @@
 /** Spaced Repetition & Mastery helpers for Vocabulary Trainer. */
-import { todayKey, addDaysKey } from './storage.js';
+import { todayKey, addDaysKey, diffDaysKey } from './storage.js';
+import { getMasteryForWord } from './wordKey.js';
 
 export const MASTERY_LEVELS = ['new', 'learning', 'familiar', 'mastered'];
 
@@ -27,7 +28,8 @@ export function applySrsRating(currentLevel = 'new', currentReview = null, ratin
   let nextInterval = 1;
 
   if (rating === 'again') {
-    nextIdx = Math.max(0, idx - 1);
+    // Once a learner encounters and misses a word, keep it in 'learning' so it remains visible in the Vault
+    nextIdx = idx <= 1 ? 1 : Math.max(1, idx - 1);
     nextInterval = 1;
   } else if (rating === 'hard') {
     nextIdx = idx === 0 ? 1 : idx;
@@ -61,13 +63,36 @@ export function isWordDue(review, today = todayKey()) {
   return review.next <= today;
 }
 
+/**
+ * Estimate visual memory freshness for a reviewed word so learners can spot fading vocabulary.
+ */
+export function getWordMemoryStrength(review, today = todayKey()) {
+  if (!review || !review.next) {
+    return { status: 'new', label: 'New', pct: 0, daysUntilDue: null };
+  }
+  const daysUntilDue = diffDaysKey(today, review.next);
+  const interval = Math.max(1, review.interval || 1);
+  if (daysUntilDue < 0) {
+    return { status: 'overdue', label: `${Math.abs(daysUntilDue)}d overdue`, pct: 12, daysUntilDue };
+  }
+  if (daysUntilDue === 0) {
+    return { status: 'due', label: 'Due today', pct: 30, daysUntilDue: 0 };
+  }
+  const ratio = Math.min(1, daysUntilDue / interval);
+  const pct = Math.max(35, Math.round(35 + ratio * 65));
+  if (daysUntilDue <= 1 || ratio <= 0.35) {
+    return { status: 'fading', label: `Due in ${daysUntilDue}d`, pct, daysUntilDue };
+  }
+  return { status: 'strong', label: `Strong (${daysUntilDue}d)`, pct, daysUntilDue };
+}
+
 export function getLessonStats(lesson, masteryData) {
   const words = lesson.stories.flatMap((s) => s.vocab);
   let mastered = 0;
   let familiar = 0;
   let learning = 0;
   for (const w of words) {
-    const lvl = masteryData[w.id] || 'new';
+    const lvl = getMasteryForWord(masteryData, w);
     if (lvl === 'mastered') mastered++;
     else if (lvl === 'familiar') familiar++;
     else if (lvl === 'learning') learning++;
