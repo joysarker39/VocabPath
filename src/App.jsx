@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BellRing, BookOpen, Download, X } from 'lucide-react';
+import { BellRing, BookOpen, Download, Smartphone, X } from 'lucide-react';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style as StatusBarStyle } from '@capacitor/status-bar';
@@ -31,6 +31,7 @@ import {
 } from './utils/wordKey';
 import { buildBackupPayload, parseAndValidateBackup } from './utils/backup';
 import { stopSpeaking } from './utils/speech';
+import { ANDROID_APK_DOWNLOAD_URL } from './utils/appLinks';
 import {
   buildCalendarReminderIcs,
   formatReminderTimeLabel,
@@ -139,9 +140,13 @@ export default function App() {
   const lastTouchedDateRef = useRef(lastStudyDate);
   const migratedRef = useRef(false);
 
-  // PWA Install Prompt
+  // PWA Install Prompt & Web Android APK Banner
   const [deferredInstall, setDeferredInstall] = useState(null);
   const [installDismissed, setInstallDismissed] = useLocalStorage('vt_installDismissed', false);
+  const [apkBannerDismissed, setApkBannerDismissed] = useLocalStorage(
+    'vt_apkBannerDismissed',
+    false
+  );
 
   const showToast = useCallback((message, tone = 'info') => {
     clearTimeout(toastTimerRef.current);
@@ -1155,25 +1160,38 @@ export default function App() {
         </div>
       )}
 
-      {/* Subtle Offline PWA Install Nudge after first lesson */}
-      {deferredInstall && !installDismissed && completedLessonsCount >= 1 && !activeSession && (
+      {/* Direct Android APK Download Banner (Web only, hidden inside native Android app) */}
+      {!Capacitor.isNativePlatform() && !apkBannerDismissed && !activeSession && !showOnboarding && (
         <div className="mx-auto max-w-lg px-3 pt-3 sm:px-4">
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/50">
-            <div className="min-w-0 text-xs font-bold text-emerald-900 dark:text-emerald-100">
-              Install VocabPath for instant offline study!
+          <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/50">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                <Smartphone className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <div className="truncate text-xs font-black text-emerald-950 dark:text-emerald-100">
+                  {uiLang === 'bn' ? 'VocabPath অ্যান্ড্রয়েড অ্যাপ' : 'VocabPath Android App'}
+                </div>
+                <div className="truncate text-[11px] font-semibold text-emerald-800/80 dark:text-emerald-300/80">
+                  {uiLang === 'bn'
+                    ? 'অফলাইন রিমাইন্ডার, উইজেট ও অডিও'
+                    : 'Offline reminders, widgets & audio'}
+                </div>
+              </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleTriggerInstallPwa}
-                className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-[11px] font-black text-white"
+              <a
+                href={ANDROID_APK_DOWNLOAD_URL}
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-black text-white shadow-2xs transition hover:bg-emerald-700 active:scale-95"
               >
-                <Download className="h-3 w-3" /> Install
-              </button>
+                <Download className="h-3.5 w-3.5" />
+                <span>{uiLang === 'bn' ? 'APK ডাউনলোড' : 'Get APK'}</span>
+              </a>
               <button
                 type="button"
-                onClick={() => setInstallDismissed(true)}
-                aria-label="Dismiss install banner"
+                onClick={() => setApkBannerDismissed(true)}
+                aria-label="Dismiss Android app banner"
                 className="rounded-lg p-1 text-emerald-700/70 hover:text-emerald-900 dark:text-emerald-300"
               >
                 <X className="h-3.5 w-3.5" />
@@ -1182,6 +1200,38 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Subtle Offline PWA Install Nudge after first lesson (only when APK banner is dismissed) */}
+      {deferredInstall &&
+        apkBannerDismissed &&
+        !installDismissed &&
+        completedLessonsCount >= 1 &&
+        !activeSession && (
+          <div className="mx-auto max-w-lg px-3 pt-3 sm:px-4">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/50">
+              <div className="min-w-0 text-xs font-bold text-emerald-900 dark:text-emerald-100">
+                Install VocabPath for instant offline study!
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleTriggerInstallPwa}
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-[11px] font-black text-white"
+                >
+                  <Download className="h-3 w-3" /> Install
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInstallDismissed(true)}
+                  aria-label="Dismiss install banner"
+                  className="rounded-lg p-1 text-emerald-700/70 hover:text-emerald-900 dark:text-emerald-300"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
       {/* Subtle Android Daily Reminder Nudge after first lesson */}
       {isNativeNotificationsSupported() &&

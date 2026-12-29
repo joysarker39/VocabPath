@@ -8,6 +8,7 @@ import { computeDailyQuests, getLearnerRank } from '../utils/progression';
 import { addDaysKey } from '../utils/storage';
 import { speakWord } from '../utils/speech';
 import { formatReminderTimeLabel } from '../utils/notifications';
+import { ANDROID_APK_DOWNLOAD_URL, ANDROID_RELEASES_URL } from '../utils/appLinks';
 import { getMasteryForWord, getWordKey, isWordInList } from '../utils/wordKey';
 import WordPopover from './WordPopover';
 
@@ -639,6 +640,45 @@ export default function ProfileTab({
           </div>
         )}
       </section>
+
+      {/* Android App Download Card (Web visitors only) */}
+      {!nativeNotificationsSupported && (
+        <section className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-4 dark:border-emerald-900/60 dark:from-emerald-950/50 dark:to-slate-900">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs">
+              <Smartphone className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-sm font-black text-slate-900 dark:text-white">
+                {uiLang === 'bn' ? 'VocabPath অ্যান্ড্রয়েড অ্যাপ' : 'VocabPath for Android'}
+              </div>
+              <p className="mt-0.5 text-[11px] font-medium leading-relaxed text-slate-600 dark:text-slate-300">
+                {uiLang === 'bn'
+                  ? 'অফলাইন দৈনিক রিমাইন্ডার, হোম স্ক্রিন শব্দ ও স্ট্রিক উইজেট এবং অফলাইন উচ্চারণ সহ।'
+                  : 'Get offline daily reminders, Word Card & Streak home screen widgets, and native offline pronunciation.'}
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            <a
+              href={ANDROID_APK_DOWNLOAD_URL}
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-black text-white shadow-xs transition hover:bg-emerald-700 active:scale-[0.99]"
+            >
+              <Download className="h-4 w-4" />
+              <span>{uiLang === 'bn' ? 'অ্যান্ড্রয়েড APK ডাউনলোড করুন' : 'Download Android APK'}</span>
+            </a>
+            <a
+              href={ANDROID_RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-[11px] font-extrabold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300"
+            >
+              {uiLang === 'bn' ? 'বিস্তারিত' : 'Release'}
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* App Preferences & Data */}
       <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
