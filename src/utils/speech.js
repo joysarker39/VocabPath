@@ -1,7 +1,18 @@
-/** Web Speech API helper for pronouncing English vocabulary words reliably across browsers. */
+/** Cross-platform TTS helper: native Android/iOS TextToSpeech via Capacitor, Web Speech API on web. */
+import { Capacitor } from '@capacitor/core';
+import { QueueStrategy, TextToSpeech } from '@capacitor-community/text-to-speech';
 
 let cachedVoices = [];
 let speechTimer = null;
+let nativeSpeakSeq = 0;
+
+function isNativePlatform() {
+  try {
+    return Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+}
 
 function refreshVoices() {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -19,11 +30,53 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 }
 
 export function isSpeechSupported() {
+  if (isNativePlatform()) return true;
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
 export function speakWord(text, lang = 'en-US', rate = 0.92, { onEnd } = {}) {
-  if (!isSpeechSupported() || !text) {
+  if (!text) {
+    onEnd?.();
+    return false;
+  }
+
+  if (isNativePlatform()) {
+    clearTimeout(speechTimer);
+    const seq = ++nativeSpeakSeq;
+    TextToSpeech.speak({
+      text: String(text),
+      lang,
+      rate,
+      pitch: 1.0,
+      volume: 1.0,
+      queueStrategy: QueueStrategy.Flush,
+    })
+      .then(() => {
+        if (seq === nativeSpeakSeq) onEnd?.();
+      })
+      .catch(() => {
+        // Fallback to en-US if a device lacks en-GB voice data
+        if (lang !== 'en-US' && seq === nativeSpeakSeq) {
+          TextToSpeech.speak({
+            text: String(text),
+            lang: 'en-US',
+            rate,
+            pitch: 1.0,
+            volume: 1.0,
+            queueStrategy: QueueStrategy.Flush,
+          })
+            .catch(() => {})
+            .finally(() => {
+              if (seq === nativeSpeakSeq) onEnd?.();
+            });
+        } else if (seq === nativeSpeakSeq) {
+          onEnd?.();
+        }
+      });
+    return true;
+  }
+
+  if (!isSpeechSupported()) {
     onEnd?.();
     return false;
   }
@@ -65,7 +118,12 @@ export function speakWord(text, lang = 'en-US', rate = 0.92, { onEnd } = {}) {
 
 export function stopSpeaking() {
   clearTimeout(speechTimer);
-  if (isSpeechSupported()) {
+  nativeSpeakSeq += 1;
+  if (isNativePlatform()) {
+    TextToSpeech.stop().catch(() => {});
+    return;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
     } catch {

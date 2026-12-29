@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VocabPath</string>
+    <string name="title_activity_main">VocabPath</string>
+    <string name="package_name">com.vocabpath.app</string>
+    <string name="custom_url_scheme">com.vocabpath.app</string>
+    <string name="widget_word_card_label">VocabPath · Word Card</string>
+    <string name="widget_word_card_desc">Review due English words with Bangla meaning &amp; pronunciation right from your home screen.</string>
+    <string name="widget_streak_label">VocabPath · Streak &amp; Goal</string>
+    <string name="widget_streak_desc">Track your daily study streak, XP progress, and due word reviews at a glance.</string>
+</resources>

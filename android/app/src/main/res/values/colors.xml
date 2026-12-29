@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#059669</color>
+    <color name="colorPrimaryDark">#047857</color>
+    <color name="colorAccent">#10b981</color>
+
+    <!-- Widget Light Theme Palette -->
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_border">#E2E8F0</color>
+    <color name="widget_surface_subtle">#F1F5F9</color>
+    <color name="widget_text_primary">#0F172A</color>
+    <color name="widget_text_secondary">#475569</color>
+    <color name="widget_text_muted">#64748B</color>
+    <color name="widget_emerald">#059669</color>
+    <color name="widget_emerald_bg">#ECFDF5</color>
+    <color name="widget_emerald_text">#047857</color>
+    <color name="widget_rose_bg">#FFF1F2</color>
+    <color name="widget_rose_text">#BE123C</color>
+    <color name="widget_orange_bg">#FFF7ED</color>
+    <color name="widget_orange_text">#EA580C</color>
+    <color name="widget_progress_track">#E2E8F0</color>
+    <color name="widget_progress_fill">#10B981</color>
+</resources>

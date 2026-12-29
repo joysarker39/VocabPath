@@ -1,0 +1,18 @@
+{
+  "appId": "com.vocabpath.app",
+  "appName": "VocabPath",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f8fafc",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_vocabpath",
+      "iconColor": "#10b981"
+    }
+  }
+}

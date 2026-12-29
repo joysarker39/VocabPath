@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Download, X } from 'lucide-react';
+import { BellRing, BookOpen, Download, X } from 'lucide-react';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
+import { StatusBar, Style as StatusBarStyle } from '@capacitor/status-bar';
 import { TopHud, BottomNav } from './components/Navbar';
 import LearningPath from './components/LearningPath';
 import LessonRunner from './components/LessonRunner';
@@ -27,6 +30,25 @@ import {
   migrateLegacyWordStorage,
 } from './utils/wordKey';
 import { buildBackupPayload, parseAndValidateBackup } from './utils/backup';
+import { stopSpeaking } from './utils/speech';
+import {
+  buildCalendarReminderIcs,
+  formatReminderTimeLabel,
+  getReminderPermissionState,
+  isNativeNotificationsSupported,
+  registerNotificationTapListener,
+  requestReminderPermission,
+  sendTestReminder,
+  syncStudyReminders,
+} from './utils/notifications';
+import {
+  buildWidgetSnapshot,
+  consumePendingWidgetAction,
+  isNativeWidgetsSupported,
+  registerWidgetActionListener,
+  requestPinAndroidWidget,
+  syncAndroidWidgets,
+} from './utils/widgetBridge';
 
 const MAX_HEARTS = 5;
 const HEART_REGEN_MS = 30 * 60 * 1000; // +1 heart every 30 minutes
@@ -73,6 +95,15 @@ export default function App() {
   const [relaxedMode, setRelaxedMode] = useLocalStorage('vt_relaxedMode', false);
   const [onboarded, setOnboarded] = useLocalStorage('vt_onboarded', false);
   const [learningGoal, setLearningGoal] = useLocalStorage('vt_learningGoal', 'general');
+  const [reminderEnabled, setReminderEnabled] = useLocalStorage('vt_reminderEnabled', false);
+  const [reminderTime, setReminderTime] = useLocalStorage('vt_reminderTime', '20:00');
+  const [reminderNudgeDismissed, setReminderNudgeDismissed] = useLocalStorage(
+    'vt_reminderNudgeDismissed',
+    false
+  );
+  const [reminderPermission, setReminderPermission] = useState(() =>
+    isNativeNotificationsSupported() ? 'prompt' : 'unsupported'
+  );
 
   // SRS, Word Vault & Personal Notes (canonical word-keyed)
   const [masteryData, setMasteryData] = useLocalStorage('vt_masteryData', {});
@@ -126,6 +157,17 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', Boolean(darkMode));
+    if (Capacitor.isNativePlatform()) {
+      SystemBars.setStyle({
+        style: darkMode ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      }).catch(() => {});
+      StatusBar.setStyle({
+        style: darkMode ? StatusBarStyle.Dark : StatusBarStyle.Light,
+      }).catch(() => {});
+      StatusBar.setBackgroundColor({
+        color: darkMode ? '#0f172a' : '#ffffff',
+      }).catch(() => {});
+    }
   }, [darkMode]);
 
   // Listen for PWA beforeinstallprompt
@@ -639,6 +681,8 @@ export default function App() {
       relaxedMode,
       uiLang,
       learningGoal,
+      reminderEnabled,
+      reminderTime,
     });
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -694,6 +738,10 @@ export default function App() {
         if (typeof p.freeExplore === 'boolean') setFreeExplore(p.freeExplore);
         if (typeof p.relaxedMode === 'boolean') setRelaxedMode(p.relaxedMode);
         if (p.uiLang === 'en' || p.uiLang === 'bn') setUiLang(p.uiLang);
+        if (typeof p.reminderEnabled === 'boolean') setReminderEnabled(p.reminderEnabled);
+        if (typeof p.reminderTime === 'string' && /^\d{1,2}:\d{2}$/.test(p.reminderTime)) {
+          setReminderTime(p.reminderTime);
+        }
       }
 
       setOnboarded(true);
@@ -744,6 +792,283 @@ export default function App() {
       }),
     [displayStreak, learnedUniqueCount, completedLessonsCount, bossPassedUnitIds.length, readStoryIds.length, blitzBest]
   );
+
+  const handleToggleReminder = useCallback(async () => {
+    if (!isNativeNotificationsSupported()) return;
+    if (reminderEnabled) {
+      setReminderEnabled(false);
+      showToast(
+        uiLang === 'bn' ? 'দৈনিক রিমাইন্ডার বন্ধ করা হয়েছে।' : 'Daily study reminders turned off.',
+        'info'
+      );
+      return;
+    }
+    const perm = await requestReminderPermission();
+    setReminderPermission(perm);
+    if (perm === 'granted') {
+      setReminderEnabled(true);
+      setReminderNudgeDismissed(true);
+      const label = formatReminderTimeLabel(reminderTime);
+      showToast(
+        uiLang === 'bn'
+          ? `🔔 প্রতিদিন ${label}-এ রিমাইন্ডার সেট হয়েছে!`
+          : `🔔 Daily reminder set for ${label}!`,
+        'success'
+      );
+    } else {
+      showToast(
+        uiLang === 'bn'
+          ? 'ফোনের Settings থেকে VocabPath-এর Notification চালু করুন।'
+          : 'Notification permission denied. Enable it in Android App Settings.',
+        'warn'
+      );
+    }
+  }, [
+    reminderEnabled,
+    reminderTime,
+    uiLang,
+    setReminderEnabled,
+    setReminderNudgeDismissed,
+    showToast,
+  ]);
+
+  const handleTestReminder = useCallback(async () => {
+    const res = await sendTestReminder({
+      uiLang,
+      streak: displayStreak,
+      dueCount,
+    });
+    if (res.ok) {
+      setReminderPermission('granted');
+      showToast(
+        uiLang === 'bn' ? '🔔 টেস্ট নোটিফিকেশন পাঠানো হয়েছে!' : '🔔 Test notification sent!',
+        'success'
+      );
+    } else if (res.reason === 'denied') {
+      setReminderPermission('denied');
+      showToast(
+        uiLang === 'bn'
+          ? 'নোটিফিকেশন অনুমতি দেওয়া হয়নি।'
+          : 'Notification permission is required to send reminders.',
+        'warn'
+      );
+    } else {
+      showToast('Could not send test notification.', 'error');
+    }
+  }, [uiLang, displayStreak, dueCount, showToast]);
+
+  const handleDownloadCalendarReminder = useCallback(() => {
+    const ics = buildCalendarReminderIcs({ time: reminderTime, uiLang });
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'vocabpath-daily-reminder.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(
+      uiLang === 'bn'
+        ? '📅 ক্যালেন্ডার রিমাইন্ডার ডাউনলোড হয়েছে!'
+        : `📅 Calendar reminder (${formatReminderTimeLabel(reminderTime)}) downloaded!`,
+      'success'
+    );
+  }, [reminderTime, uiLang, showToast]);
+
+  const handlePinWidget = useCallback(
+    async (kind) => {
+      const res = await requestPinAndroidWidget(kind);
+      if (res.requested) {
+        showToast(
+          uiLang === 'bn'
+            ? 'হোম স্ক্রিনে উইজেট যোগ করার অনুরোধ পাঠানো হয়েছে!'
+            : 'Follow the prompt to place the widget on your home screen!',
+          'success'
+        );
+      } else {
+        showToast(
+          uiLang === 'bn'
+            ? 'হোম স্ক্রিনে লং-প্রেস করে Widgets → VocabPath থেকে উইজেট যোগ করুন।'
+            : 'Long-press your home screen → Widgets → VocabPath to add it.',
+          'info'
+        );
+      }
+    },
+    [uiLang, showToast]
+  );
+
+  // Route taps from Android notifications or home screen widgets straight to the right view
+  const handleExternalTarget = useCallback((target) => {
+    setActiveSession(null);
+    if (target === 'due') {
+      setPracticeLaunchRequest({ mode: 'due', ts: Date.now() });
+      setActiveTab('practice');
+    } else if (target === 'practice') {
+      setActiveTab('practice');
+    } else if (target === 'readflow') {
+      setActiveTab('readflow');
+    } else {
+      setActiveTab('path');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  // Android hardware back button handling (closes session/story before minimizing)
+  const navStateRef = useRef({ activeSession, activeTab, activeReadFlowId });
+  useEffect(() => {
+    navStateRef.current = { activeSession, activeTab, activeReadFlowId };
+  }, [activeSession, activeTab, activeReadFlowId]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let active = true;
+    let backHandle = null;
+    let stateHandle = null;
+
+    CapApp.addListener('backButton', () => {
+      const state = navStateRef.current;
+      if (state.activeSession) {
+        stopSpeaking();
+        setActiveSession(null);
+      } else if (state.activeTab === 'readflow' && state.activeReadFlowId !== null) {
+        setActiveReadFlowId(null);
+      } else if (state.activeTab !== 'path') {
+        setActiveTab('path');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        CapApp.minimizeApp().catch(() => {});
+      }
+    })
+      .then((h) => {
+        if (active) backHandle = h;
+        else h?.remove?.();
+      })
+      .catch(() => {});
+
+    CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) {
+        getReminderPermissionState()
+          .then((p) => {
+            if (active) setReminderPermission(p);
+          })
+          .catch(() => {});
+      }
+    })
+      .then((h) => {
+        if (active) stateHandle = h;
+        else h?.remove?.();
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+      backHandle?.remove?.();
+      stateHandle?.remove?.();
+    };
+  }, []);
+
+  // Register notification & widget tap listeners and check cold-start widget launch action
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let active = true;
+    let cleanupNotif = () => {};
+    let cleanupWidget = () => {};
+
+    getReminderPermissionState()
+      .then((p) => {
+        if (active) setReminderPermission(p);
+      })
+      .catch(() => {});
+
+    registerNotificationTapListener(handleExternalTarget).then((fn) => {
+      if (active) cleanupNotif = fn;
+      else fn();
+    });
+
+    registerWidgetActionListener(handleExternalTarget).then((fn) => {
+      if (active) cleanupWidget = fn;
+      else fn();
+    });
+
+    consumePendingWidgetAction().then((action) => {
+      if (active && action) handleExternalTarget(action);
+    });
+
+    return () => {
+      active = false;
+      cleanupNotif();
+      cleanupWidget();
+    };
+  }, [handleExternalTarget]);
+
+  // Debounced sync of offline Android daily study reminders
+  useEffect(() => {
+    if (!isNativeNotificationsSupported()) return undefined;
+    const timer = setTimeout(() => {
+      syncStudyReminders({
+        enabled: reminderEnabled,
+        time: reminderTime,
+        uiLang,
+        streak: displayStreak,
+        dueCount,
+        dailyXp: dailyStats.xp,
+        dailyGoalXp,
+        lastStudyDate,
+      }).catch(() => {});
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [
+    reminderEnabled,
+    reminderTime,
+    reminderPermission,
+    uiLang,
+    displayStreak,
+    dueCount,
+    dailyStats.xp,
+    dailyGoalXp,
+    lastStudyDate,
+  ]);
+
+  // Debounced sync of learner stats + prioritized word deck into Android home screen widgets
+  const widgetSnapshot = useMemo(() => {
+    if (!isNativeWidgetsSupported() || uniqueWords.length === 0) return null;
+    return buildWidgetSnapshot({
+      uniqueWords,
+      masteryData,
+      reviewData,
+      difficultIds,
+      streak: displayStreak,
+      dailyXp: dailyStats.xp,
+      dailyGoalXp,
+      dueCount,
+      learnedCount: learnedUniqueCount,
+      lastStudyDate,
+      uiLang,
+      today,
+    });
+  }, [
+    uniqueWords,
+    masteryData,
+    reviewData,
+    difficultIds,
+    displayStreak,
+    dailyStats.xp,
+    dailyGoalXp,
+    dueCount,
+    learnedUniqueCount,
+    lastStudyDate,
+    uiLang,
+    today,
+  ]);
+
+  useEffect(() => {
+    if (!widgetSnapshot) return undefined;
+    const timer = setTimeout(() => {
+      syncAndroidWidgets(widgetSnapshot).catch(() => {});
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [widgetSnapshot]);
 
   const showOnboarding =
     Boolean(dataset) && !onboarded && totalXp === 0 && completedLessonsCount === 0;
@@ -857,6 +1182,40 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Subtle Android Daily Reminder Nudge after first lesson */}
+      {isNativeNotificationsSupported() &&
+        !reminderEnabled &&
+        !reminderNudgeDismissed &&
+        completedLessonsCount >= 1 &&
+        !activeSession && (
+          <div className="mx-auto max-w-lg px-3 pt-3 sm:px-4">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 dark:border-indigo-900/60 dark:bg-indigo-950/50">
+              <div className="min-w-0 text-xs font-bold text-indigo-950 dark:text-indigo-100">
+                {uiLang === 'bn'
+                  ? 'প্রতিদিন স্ট্রিক ও শব্দ রিভিউ রিমাইন্ডার চালু করবেন?'
+                  : 'Turn on daily streak & review reminders?'}
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleToggleReminder}
+                  className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-2.5 py-1.5 text-[11px] font-black text-white"
+                >
+                  <BellRing className="h-3 w-3" /> {uiLang === 'bn' ? 'চালু' : 'Enable'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReminderNudgeDismissed(true)}
+                  aria-label="Dismiss reminder banner"
+                  className="rounded-lg p-1 text-indigo-700/70 hover:text-indigo-900 dark:text-indigo-300"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
       <main className="px-3 pt-4 sm:px-4">
         {activeTab === 'path' && (
@@ -979,6 +1338,16 @@ export default function App() {
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
             onOpenStory={openStoryInReadFlow}
+            nativeNotificationsSupported={isNativeNotificationsSupported()}
+            nativeWidgetsSupported={isNativeWidgetsSupported()}
+            reminderEnabled={reminderEnabled}
+            reminderTime={reminderTime}
+            setReminderTime={setReminderTime}
+            reminderPermission={reminderPermission}
+            onToggleReminder={handleToggleReminder}
+            onTestReminder={handleTestReminder}
+            onDownloadCalendarReminder={handleDownloadCalendarReminder}
+            onPinWidget={handlePinWidget}
           />
         )}
       </main>

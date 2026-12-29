@@ -45,6 +45,8 @@ export function buildBackupPayload(state) {
       relaxedMode: Boolean(state.relaxedMode),
       uiLang: state.uiLang || 'en',
       learningGoal: state.learningGoal || 'general',
+      reminderEnabled: Boolean(state.reminderEnabled),
+      reminderTime: state.reminderTime || '20:00',
     },
   };
 }
